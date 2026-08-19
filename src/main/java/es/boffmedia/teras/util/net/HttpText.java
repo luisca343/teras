@@ -14,6 +14,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -42,6 +43,14 @@ public final class HttpText {
     private static final Pattern VALID_IDENTIFIER = Pattern.compile("[A-Za-z0-9_-]+");
 
     private static final ConcurrentHashMap<String, CacheEntry> TEXT_CACHE = new ConcurrentHashMap<>();
+
+    /**
+     * Authed requests already warned about for want of a token, so a route says it once instead of
+     * once per purchase. Bounded because some authed URLs interpolate a player id, and a warning
+     * memory that grows with the player base is a leak.
+     */
+    private static final Set<String> TOKENLESS_WARNED = ConcurrentHashMap.newKeySet();
+    private static final int TOKENLESS_WARN_LIMIT = 32;
 
     private record CacheEntry(String body, long expiresAt) {}
 
@@ -128,6 +137,28 @@ public final class HttpText {
     private static final Response FAILED = new Response(false, null);
 
     /**
+     * Says, once per authed route, that a request is going out with no {@code Authorization} header
+     * because {@code apiToken} is blank.
+     *
+     * <p>It warns rather than refuses on purpose. Dropping the request would make the money writes
+     * fail <i>today</i>, while the backend's {@code ENFORCE_MONEY_AUTH} is still off and the legacy
+     * {@code server} tripwire still accepts them unauthenticated — trading a loud future failure for
+     * an immediate one. Once the flag flips the backend answers 401 and that is logged too, so the
+     * outcome of sending is identical to the outcome of refusing, minus a lost purchase in between.
+     * What was actually missing was this line: without it a blank token is invisible.</p>
+     */
+    private static void warnTokenless(String method, String urlString) {
+        if (TOKENLESS_WARNED.size() >= TOKENLESS_WARN_LIMIT || !TOKENLESS_WARNED.add(method + " " + urlString)) {
+            return;
+        }
+        Teras.LOGGER.error("[Teras HTTP] {} {} is going out UNAUTHENTICATED: config/teras/config.yml has no "
+                + "'apiToken', so no Authorization header is sent. The backend's guarded routes reject "
+                + "this — the money writes /smartrotom/starbank/shop and /smartrotom/starbank/trainerdefeat "
+                + "401 as soon as ENFORCE_MONEY_AUTH is on, and dungeons/caja/set-balance 401 already. "
+                + "Set apiToken to the backend's TERAS_API_TOKEN.", method, urlString);
+    }
+
+    /**
      * The one request path: URL parse, HTTPS policy, headers, optional body, status handling and
      * logging. The four public methods differ only in method, auth, body and what they do with the
      * result, so keeping one implementation is what stops those policies drifting apart.
@@ -150,6 +181,9 @@ public final class HttpText {
 
         String token = authed ? TerasConfig.getApiToken() : null;
         boolean hasToken = token != null && !token.isEmpty();
+        if (authed && !hasToken) {
+            warnTokenless(method, urlString);
+        }
         if (jsonBody == null) {
             Teras.LOGGER.info("[Teras HTTP] --> {} {} (auth={})", method, urlString, hasToken ? "bearer" : "none");
         } else {

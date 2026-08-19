@@ -357,6 +357,8 @@ public final class TerasConfig {
                 sql = SqlSettings.sqliteDefault();
             }
 
+            warnIfApiTokenMissing();
+
             Teras.LOGGER.info("Teras config loaded (id={}, home={}, plots={})", id, home, sql.describe());
         } catch (Exception e) {
             Teras.LOGGER.error("Failed to load Teras config", e);
@@ -607,6 +609,37 @@ public final class TerasConfig {
     public static String getHome() { return home; }
     public static String getApiUrl() { return apiUrl; }
     public static String getApiToken() { return apiToken; }
+    /**
+     * True when an {@code apiToken} is configured — i.e. when outbound calls will actually carry
+     * {@code Authorization: Bearer …}. Blank is not a mode, it is a misconfiguration: see
+     * {@link #warnIfApiTokenMissing()}.
+     */
+    public static boolean hasApiToken() {
+        return apiToken != null && !apiToken.isEmpty();
+    }
+
+    /**
+     * Shouts, at startup, when {@code apiToken} is blank.
+     *
+     * <p>This is the one misconfiguration in this file that produces no error of its own:
+     * {@code HttpText} omits the {@code Authorization} header when the token is empty and sends the
+     * request anyway, so the only symptom is the backend's rejection — and until the backend's
+     * {@code ENFORCE_MONEY_AUTH} flips there is not even that, because the money routes still accept
+     * the legacy {@code server} tripwire. The day that flag flips, every shop purchase and every
+     * trainer reward starts 401ing with nothing in this log pointing at the cause. Hence the noise
+     * here, and the matching per-route warning on the request path ({@code HttpText#execute}).</p>
+     */
+    public static void warnIfApiTokenMissing() {
+        if (hasApiToken()) {
+            return;
+        }
+        Teras.LOGGER.error("config/teras/config.yml has no 'apiToken': outbound API calls will carry NO "
+                + "Authorization header. The backend rejects them on every guarded route — "
+                + "/smartrotom/starbank/shop and /smartrotom/starbank/trainerdefeat (money writes: 401 as "
+                + "soon as the backend's ENFORCE_MONEY_AUTH is on), /smartrotom/starbank/set-balance, "
+                + "/smartrotom/caja/* and /smartrotom/dungeons/run (401 already). Set apiToken to the "
+                + "backend's TERAS_API_TOKEN and restart.");
+    }
     public static boolean isRequireHttps() { return requireHttps; }
 
     public static boolean isHttpEnabled() { return httpEnabled; }
