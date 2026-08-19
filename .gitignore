@@ -33,3 +33,10 @@ replay_pid*
 
 docs
 .horus/
+
+# Windows "mark of the web" sidecars. WSL/Explorer materialise the NTFS
+# Zone.Identifier alternate data stream as a literal `<file>:Zone.Identifier`
+# file. Committing one makes the branch un-checkoutable on Windows — a colon is
+# an illegal path character there, so `git checkout` aborts with "invalid path"
+# and the whole worktree stays empty.
+*:Zone.Identifier
