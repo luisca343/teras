@@ -140,7 +140,7 @@ public final class HttpText {
      * Says, once per authed route, that a request is going out with no {@code Authorization} header
      * because {@code apiToken} is blank.
      *
-     * <p>It warns rather than refuses on purpose. Dropping the request would make the money writes
+     * <p>It warns rather than refuses on purpose. Dropping the request would make the tripwire routes
      * fail <i>today</i>, while the backend's {@code ENFORCE_MONEY_AUTH} is still off and the legacy
      * {@code server} tripwire still accepts them unauthenticated — trading a loud future failure for
      * an immediate one. Once the flag flips the backend answers 401 and that is logged too, so the
@@ -152,10 +152,11 @@ public final class HttpText {
             return;
         }
         Teras.LOGGER.error("[Teras HTTP] {} {} is going out UNAUTHENTICATED: config/teras/config.yml has no "
-                + "'apiToken', so no Authorization header is sent. The backend's guarded routes reject "
-                + "this — the money writes /smartrotom/starbank/shop and /smartrotom/starbank/trainerdefeat "
-                + "401 as soon as ENFORCE_MONEY_AUTH is on, and dungeons/caja/set-balance 401 already. "
-                + "Set apiToken to the backend's TERAS_API_TOKEN.", method, urlString);
+                + "'apiToken', so no Authorization header is sent. The backend rejects this — dungeons, "
+                + "karts, caja and set-balance 401 already; starbank/shop, starbank/trainerdefeat, "
+                + "pokemon/register and achievement/battle-achievement are accepted today only by the "
+                + "legacy 'server' tripwire and 401 the moment ENFORCE_MONEY_AUTH is turned on. Set "
+                + "apiToken to the backend's TERAS_API_TOKEN.", method, urlString);
     }
 
     /**
