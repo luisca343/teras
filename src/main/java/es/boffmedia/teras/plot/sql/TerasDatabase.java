@@ -2,6 +2,7 @@ package es.boffmedia.teras.plot.sql;
 
 import com.mysql.cj.jdbc.MysqlDataSource;
 import es.boffmedia.teras.Teras;
+import es.boffmedia.teras.region.model.RegionType;
 import es.boffmedia.teras.util.TerasConfig;
 import org.sqlite.SQLiteDataSource;
 
@@ -9,8 +10,12 @@ import javax.sql.DataSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The one database the mod owns, and the schema it keeps up to date. Regions, plots, plot members
@@ -30,7 +35,7 @@ import java.sql.Statement;
 public final class TerasDatabase implements AutoCloseable {
 
     /** Bump alongside a new case in {@link #applyMigration}; migrations are forward-only. */
-    private static final int SCHEMA_VERSION = 2;
+    private static final int SCHEMA_VERSION = 3;
 
     /** Region, dimension and player names; UUIDs are 36. MySQL cannot index a bare TEXT. */
     public static final int NAME_LENGTH = 128;
@@ -190,6 +195,7 @@ public final class TerasDatabase implements AutoCloseable {
         switch (version) {
             case 1 -> createPlotTables(connection);
             case 2 -> createRegionTables(connection);
+            case 3 -> addRegionType(connection);
             default -> { }
         }
     }
@@ -263,6 +269,66 @@ public final class TerasDatabase implements AutoCloseable {
         createIndex(connection, "CREATE INDEX " + ifNotExists() + "idx_" + prefix + "region_dimension ON "
                 + table("region") + "(dimension)");
         addPlotRegionForeignKey(connection);
+    }
+
+    /**
+     * v3 — {@code region.type}. Until now "is this a town / a road / a plot" was re-derived from
+     * the region's name at every call site, in two codebases, from the same {@code pueblo_} /
+     * {@code __} convention. They disagreed: a parcela is named {@code pueblo_mizu__parcela_1},
+     * which starts with {@code pueblo_}, so the prefix test called it a town.
+     *
+     * <p>Every existing row is backfilled through {@link RegionType#fromName}, in Java rather than
+     * in SQL — the classifier has to strip a {@code __} segment before testing prefixes, which is
+     * awkward to express portably in {@code LIKE} and would then exist twice, in the two spellings
+     * MySQL and SQLite want. Running the real classifier guarantees the stored value and the
+     * runtime fallback can never drift.</p>
+     */
+    private void addRegionType(Connection connection) throws SQLException {
+        if (!columnExists(connection, table("region"), "type")) {
+            try (Statement statement = connection.createStatement()) {
+                statement.execute("ALTER TABLE " + table("region") + " ADD COLUMN type "
+                        + dialect.text(16) + " NOT NULL DEFAULT '" + RegionType.ESPECIAL.key() + "' "
+                        + "CHECK (type IN (" + RegionType.sqlKeyList() + "))");
+            }
+        }
+
+        List<String> names = new ArrayList<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("SELECT name FROM " + table("region")
+                     + " WHERE type = '" + RegionType.ESPECIAL.key() + "'")) {
+            while (rows.next()) names.add(rows.getString(1));
+        }
+        if (names.isEmpty()) return;
+
+        try (PreparedStatement statement = connection.prepareStatement(
+                "UPDATE " + table("region") + " SET type = ? WHERE name = ?")) {
+            for (String name : names) {
+                RegionType type = RegionType.fromName(name);
+                if (type == RegionType.ESPECIAL) continue;
+                statement.setString(1, type.key());
+                statement.setString(2, name);
+                statement.addBatch();
+            }
+            statement.executeBatch();
+        }
+        Teras.LOGGER.info("TerasDatabase: classified {} region(s) by name convention", names.size());
+    }
+
+    /** Idempotency probe for {@link #addRegionType}: both engines answer this through JDBC. */
+    private boolean columnExists(Connection connection, String table, String column)
+            throws SQLException {
+        try (ResultSet columns = connection.getMetaData().getColumns(null, null, table, column)) {
+            if (columns.next()) return true;
+        }
+        // MySQL matches table names case-sensitively here on some platforms; SQLite stores them
+        // as written. A second look with the unqualified name costs nothing and avoids a false
+        // negative turning into a duplicate-column failure.
+        try (ResultSet columns = connection.getMetaData().getColumns(null, null, table, null)) {
+            while (columns.next()) {
+                if (column.equalsIgnoreCase(columns.getString("COLUMN_NAME"))) return true;
+            }
+        }
+        return false;
     }
 
     /**

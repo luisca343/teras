@@ -6,6 +6,7 @@ import com.google.gson.reflect.TypeToken;
 import es.boffmedia.teras.Teras;
 import es.boffmedia.teras.plot.sql.TerasDatabase;
 import es.boffmedia.teras.region.model.RegionPoint;
+import es.boffmedia.teras.region.model.RegionType;
 import es.boffmedia.teras.region.model.TerasRegion;
 
 import java.lang.reflect.Type;
@@ -54,7 +55,7 @@ public final class RegionDatabase {
              Statement statement = connection.createStatement();
              ResultSet rows = statement.executeQuery("SELECT name, dimension, shape, priority, "
                      + "purchasable, price, fill_color, stroke_color, banner, geometry, flags, "
-                     + "created_by, created_at FROM " + table())) {
+                     + "created_by, created_at, type FROM " + table())) {
             while (rows.next()) {
                 TerasRegion region = read(rows);
                 if (region == null) continue;
@@ -135,11 +136,11 @@ public final class RegionDatabase {
         try (PreparedStatement statement = connection.prepareStatement(
                 "INSERT INTO " + table() + " (name, dimension, shape, priority, purchasable, price, "
                         + "fill_color, stroke_color, banner, geometry, flags, created_by, created_at, "
-                        + "updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                        + "updated_at, type) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
                         + database.dialect().upsert(new String[]{"name"},
                                 "dimension", "shape", "priority", "purchasable", "price",
                                 "fill_color", "stroke_color", "banner", "geometry", "flags",
-                                "created_by", "created_at", "updated_at"))) {
+                                "created_by", "created_at", "updated_at", "type"))) {
             statement.setString(1, region.getName());
             statement.setString(2, region.getDimension());
             statement.setString(3, region.getShape().name());
@@ -154,6 +155,7 @@ public final class RegionDatabase {
             statement.setString(12, region.getCreatedBy());
             statement.setLong(13, region.getCreatedAt());
             statement.setLong(14, now);
+            statement.setString(15, region.getType().key());
             statement.executeUpdate();
         }
     }
@@ -208,6 +210,9 @@ public final class RegionDatabase {
             }
             region.setCreatedBy(rows.getString(12));
             region.setCreatedAt(rows.getLong(13));
+            // A value the enum does not know leaves this null, and normalize() then seeds it from
+            // the name — the same answer the code gave before the column existed.
+            region.setType(RegionType.fromKey(rows.getString(14)));
 
             region.normalize();
             String error = region.validationError();

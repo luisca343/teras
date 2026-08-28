@@ -21,8 +21,6 @@ public final class TerasRegion {
     public enum Shape { CUBOID, POLYGON }
 
     public static final String NAME_PATTERN = "[a-z0-9_]+";
-    public static final String TOWN_PREFIX = "pueblo_";
-    public static final String ROAD_PREFIX = "carretera_";
     /** Explicit banner value meaning "never show a banner for this region". */
     public static final String BANNER_NONE = "none";
 
@@ -71,6 +69,12 @@ public final class TerasRegion {
      * decided by the ownership row, not by this flag — clearing it withdraws the offer without
      * evicting the current owner.
      */
+    /**
+     * What this region is. Nullable only for rows written before the v3 migration and for json
+     * that predates the field; {@link #getType()} falls back to the name convention so a missing
+     * value can never be silently wrong.
+     */
+    private RegionType type;
     private boolean purchasable;
     private long price;
 
@@ -165,12 +169,28 @@ public final class TerasRegion {
         return flags != null && Boolean.FALSE.equals(flags.get(flag.key()));
     }
 
+    /**
+     * The stored type, or the name convention when this region predates the column. Never null.
+     */
+    public RegionType getType() {
+        return type != null ? type : RegionType.fromName(name);
+    }
+
+    public void setType(RegionType type) {
+        this.type = type;
+    }
+
     public boolean isTown() {
-        return name.startsWith(TOWN_PREFIX);
+        return getType() == RegionType.PUEBLO;
     }
 
     public boolean isRoad() {
-        return name.startsWith(ROAD_PREFIX);
+        return getType() == RegionType.CARRETERA;
+    }
+
+    /** Whether this region can be owned at all — i.e. may appear in {@code teras_plot}. */
+    public boolean isOwnable() {
+        return getType().isOwnable();
     }
 
     /**
@@ -229,6 +249,10 @@ public final class TerasRegion {
             minY = maxY;
             maxY = tmp;
         }
+        // Json written before `type` existed, or by a client that does not send it, arrives with
+        // a null here. Seeding from the name keeps that region classified the way it already
+        // behaved rather than dropping it into ESPECIAL.
+        if (type == null) type = RegionType.fromName(name);
         bboxComputed = false;
     }
 
