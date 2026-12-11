@@ -195,6 +195,7 @@ public final class TerasNet {
             // advertising and it sends {objetos} after its legacy path already spent the rewards.
             // Either way the player loses them.
             json.addProperty("cajaProtocol", "source");
+            es.boffmedia.teras.util.WorldContext.addTo(json, sp);
             PacketDistributor.sendToPlayer(sp, McefResponsePayload.ok(payload.requestId(), GSON.toJson(json)));
         });
     }
