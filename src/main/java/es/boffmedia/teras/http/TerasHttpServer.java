@@ -81,6 +81,8 @@ import java.util.function.Supplier;
  * POST /updatebattleteam   -> {data:{updated:true}}   body {uuid, name, teamSlot,
  *                                                          pokemon:{box, slot}}
  * POST /stats              -> {data:{stats:{...}, DataVersion}}   body {uuid}
+ * POST /quests/start|stop|finish -> {ok, questId, status}   body {uuid, questId}   (bearer required
+ *                             even when httpToken is blank; see {@link QuestActions} for the bodies)
  * GET  /regions            -> [{name, points, fillColor, strokeColor, dimension, shape, ...}]
  *                             (bare array — the shape the old backend itself served at /regions;
  *                             the mod is now the source of truth, the backend/web map the consumer)
@@ -233,6 +235,11 @@ public final class TerasHttpServer {
             server.createContext(TAXI_TELEPORT_PATH, exchange -> handleTaxiTeleport(exchange, mc));
             server.createContext(MESSAGE_PATH, exchange -> handleMessage(exchange, mc));
             server.createContext(POSITION_PATH, exchange -> handlePosition(exchange, mc));
+            // Exact contexts for the quest write routes: they out-match the read-only "/quests"
+            // prefix above (longest prefix wins), the same trick as /pc/move.
+            for (QuestActions.Action action : QuestActions.Action.values()) {
+                server.createContext(action.path(), exchange -> QuestActionHandler.handle(exchange, mc, action));
+            }
             server.setExecutor(Teras.EXECUTOR);
             server.start();
 
@@ -243,7 +250,7 @@ public final class TerasHttpServer {
                             + "GET /performance, POST /globalchat, POST /updatedex, "
                             + "POST /getallbattleteams, POST /updatebattleteam, POST /stats, "
                             + "GET /regions, GET /taxi/stops, POST /taxi/teleport, POST /message, "
-                            + "POST /position)",
+                            + "POST /position, POST /quests/start, POST /quests/stop, POST /quests/finish)",
                     TerasConfig.getHttpBind(), TerasConfig.getHttpPort());
             warnAboutExposure();
         } catch (IOException e) {
@@ -482,6 +489,9 @@ public final class TerasHttpServer {
         } catch (IllegalStateException e) {
             Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
             respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
         }
     }
 
@@ -509,6 +519,9 @@ public final class TerasHttpServer {
         } catch (IllegalStateException e) {
             Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
             respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
         }
     }
 
@@ -567,6 +580,9 @@ public final class TerasHttpServer {
         } catch (IllegalStateException e) {
             Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
             respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
         }
     }
 
@@ -607,6 +623,9 @@ public final class TerasHttpServer {
         } catch (IllegalStateException e) {
             Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
             respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
         }
     }
 
@@ -649,6 +668,9 @@ public final class TerasHttpServer {
         } catch (IllegalStateException e) {
             Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
             respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
         }
     }
 
@@ -737,6 +759,9 @@ public final class TerasHttpServer {
         } catch (IllegalStateException e) {
             Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
             respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
         }
     }
 
@@ -1148,14 +1173,20 @@ public final class TerasHttpServer {
      * Runs {@code work} on the server thread and waits. Quest state is game state; reading it from an
      * HTTP thread would race the tick loop.
      */
-    private static <T> T onServerThread(MinecraftServer mc, Supplier<T> work, long timeoutSeconds) {
+    static <T> T onServerThread(MinecraftServer mc, Supplier<T> work, long timeoutSeconds) {
         try {
             return mc.submit(work).get(timeoutSeconds, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Interrupted waiting for the server thread", e);
-        } catch (Exception e) {
+        } catch (ExecutionException e) {
+            // The work itself threw: a bug, not a busy server. Not an IllegalStateException, so the
+            // routes answer 500 (their generic catch logs the cause) rather than 503 server_busy.
+            throw new RuntimeException("Work on the server thread failed", e.getCause() != null ? e.getCause() : e);
+        } catch (TimeoutException e) {
             throw new IllegalStateException("Timed out waiting for the server thread", e);
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not run on the server thread", e);
         }
     }
 
