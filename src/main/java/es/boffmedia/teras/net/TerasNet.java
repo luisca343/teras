@@ -180,6 +180,9 @@ public final class TerasNet {
             json.addProperty("uuid", sp.getUUID().toString());
             json.addProperty("username", sp.getGameProfile().getName());
             json.addProperty("world", es.boffmedia.teras.util.TerasConfig.getId());
+            // The dimension the player is in (e.g. minecraft:overworld) — distinct from `world`, which is
+            // the server id. Lets the web match quest NPC locations to the player's current dimension.
+            json.addProperty("dimension", sp.level().dimension().location().toString());
             json.addProperty("x", sp.getX());
             json.addProperty("y", sp.getY());
             json.addProperty("z", sp.getZ());
