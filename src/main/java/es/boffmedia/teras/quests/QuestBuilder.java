@@ -13,6 +13,7 @@ import noppes.npcs.api.handler.data.IQuest;
 import noppes.npcs.api.handler.data.IQuestObjective;
 import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.controllers.data.Availability;
+import noppes.npcs.controllers.data.Quest;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +46,16 @@ public final class QuestBuilder {
                 quest.getType(),
                 quest.getNextQuest() != null ? quest.getNextQuest().getId() : -1,
                 quest.getCategory() != null ? quest.getCategory().getName() : "",
-                requirements(dialog));
+                requirements(dialog),
+                completion(quest));
+    }
+
+    /**
+     * {@code "Npc"} or {@code "Instant"}, read off the concrete {@code Quest.completion} field
+     * ({@code IQuest} has no accessor). Null when it cannot be read, so the wire omits it.
+     */
+    private static String completion(IQuest quest) {
+        return quest instanceof Quest q && q.completion != null ? q.completion.name() : null;
     }
 
     /** A dialog, including its text — the thing the board's "Bitácora" renders. */

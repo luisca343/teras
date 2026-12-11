@@ -65,6 +65,22 @@ class QuestWireShapeTest {
         assertFalse(json.has("npcName"), "npcName must come from /quests/user");
     }
 
+    @Test
+    void completionRidesTheCatalogAndMergedShapesButNotProgress() {
+        QuestInfo npc = QuestInfo.definition(1, "n", "l", "c", false, 0, -1, "X",
+                new QuestRequirement(), "Npc");
+        QuestInfo instant = QuestInfo.definition(2, "n", "l", "c", false, 0, -1, "X",
+                new QuestRequirement(), "Instant");
+
+        assertEquals("Npc", GSON.toJsonTree(npc).getAsJsonObject().get("completion").getAsString());
+        assertEquals("Instant", GSON.toJsonTree(instant.mergedWith(progress())).getAsJsonObject()
+                .get("completion").getAsString());
+        // Unknown completion is omitted, never null-over-good-data.
+        assertFalse(GSON.toJsonTree(definition()).getAsJsonObject().has("completion"));
+        // The progress half must not carry it (the backend spreads userQuest last).
+        assertFalse(GSON.toJsonTree(progress()).getAsJsonObject().has("completion"));
+    }
+
     // ---- /quests/user/{uuid} : the live progress half ----
 
     @Test

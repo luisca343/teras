@@ -26,6 +26,8 @@ public class QuestInfo extends QuestProgress {
     private int nextQuest;
     private String category;
     private QuestRequirement requirements;
+    /** {@code "Npc"} (turn in at the NPC) or {@code "Instant"}; null when unknown, so Gson omits it. */
+    private String completion;
 
     private QuestInfo() {}
 
@@ -36,6 +38,14 @@ public class QuestInfo extends QuestProgress {
     public static QuestInfo definition(int id, String name, String logText, String completeText,
                                        boolean repeatable, int type, int nextQuest, String category,
                                        QuestRequirement requirements) {
+        return definition(id, name, logText, completeText, repeatable, type, nextQuest, category,
+                requirements, null);
+    }
+
+    /** As above, plus how the quest is completed ({@code "Npc"} | {@code "Instant"}, null if unknown). */
+    public static QuestInfo definition(int id, String name, String logText, String completeText,
+                                       boolean repeatable, int type, int nextQuest, String category,
+                                       QuestRequirement requirements, String completion) {
         QuestInfo info = new QuestInfo();
         info.id = id;
         info.status = QuestStatus.NOT_STARTED;
@@ -47,13 +57,14 @@ public class QuestInfo extends QuestProgress {
         info.nextQuest = nextQuest;
         info.category = category;
         info.requirements = requirements;
+        info.completion = completion;
         return info;
     }
 
     /** Copies this definition and overlays a player's progress — the merge the backend would do. */
     public QuestInfo mergedWith(QuestProgress progress) {
         QuestInfo merged = definition(id, name, logText, completeText, repeatable, type, nextQuest,
-                category, requirements);
+                category, requirements, completion);
         if (progress != null) {
             merged.status = progress.getStatus();
             merged.objectives = progress.getObjectives();
@@ -72,4 +83,5 @@ public class QuestInfo extends QuestProgress {
     public int getNextQuest() { return nextQuest; }
     public String getCategory() { return category; }
     public QuestRequirement getRequirements() { return requirements; }
+    public String getCompletion() { return completion; }
 }
