@@ -32,6 +32,7 @@ enum QueryType {
     SET_ZOOM_LEVEL,
     GET_FLASHLIGHT,
     SET_FLASHLIGHT,
+    GET_PLAYER_POSITION,
     /** Mojang identity handshake, step 2. See {@code client.auth.MinecraftJoinQueries}. */
     MC_JOIN_SERVER;
 

@@ -71,6 +71,8 @@ public final class QueryHelper {
                 es.boffmedia.teras.client.camera.CameraQueries.handleGetFlashlight(cb));
         HANDLERS.put(QueryType.SET_FLASHLIGHT, (json, raw, cb) ->
                 es.boffmedia.teras.client.camera.CameraQueries.handleSetFlashlight(raw, cb));
+        HANDLERS.put(QueryType.GET_PLAYER_POSITION, (json, raw, cb) ->
+                es.boffmedia.teras.client.capture.PlayerPositionQuery.handle(cb));
         // Async off the client thread: proves this player's Minecraft identity to Mojang so the page
         // can trade the result for an in-game session that was verified rather than asserted.
         HANDLERS.put(QueryType.MC_JOIN_SERVER, (json, raw, cb) ->
