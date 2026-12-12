@@ -3,6 +3,7 @@ package es.boffmedia.teras.storage.pixelmon;
 import com.pixelmonmod.pixelmon.api.pokemon.Pokemon;
 import es.boffmedia.teras.pixelmon.PokemonFields;
 import es.boffmedia.teras.storage.model.StoredMon;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Locale;
@@ -35,7 +36,14 @@ public final class PixelmonMons {
                 pokemon.getHealth(),
                 pokemon.getGender() != null
                         ? pokemon.getGender().name().toLowerCase(Locale.ROOT) : "none",
-                status(pokemon));
+                status(pokemon),
+                capturedAt(pokemon));
+    }
+
+    /** The arrival stamp, or null for a Pokémon from before it existed. */
+    private static Long capturedAt(Pokemon pokemon) {
+        CompoundTag data = pokemon.getPersistentData();
+        return data.contains(CapturedAtStamper.KEY, 4) ? data.getLong(CapturedAtStamper.KEY) : null;
     }
 
     /** Description id, not registry key — see {@link StoredMon}. */

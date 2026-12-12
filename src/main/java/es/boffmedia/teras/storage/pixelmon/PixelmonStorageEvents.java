@@ -28,6 +28,7 @@ public final class PixelmonStorageEvents {
         // Pixelmon's own bus, not NeoForge.EVENT_BUS: both are IEventBus and the event is a plain
         // neoforged Event, so the wrong bus compiles and silently never fires.
         Pixelmon.EVENT_BUS.register(PixelmonStorageEvents.class);
+        Pixelmon.EVENT_BUS.register(CapturedAtStamper.class);
         Teras.LOGGER.info("Teras storage sync installed (pixelmon)");
     }
 

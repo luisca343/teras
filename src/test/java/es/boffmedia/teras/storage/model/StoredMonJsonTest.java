@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -25,7 +26,7 @@ class StoredMonJsonTest {
                 "item.minecraft.air", "Lightning Rod",
                 List.of("Fake Out", "Nuzzle", "Thunderbolt", "Spiky Shield"),
                 List.of(17, 10, 19, 30, 9, 23), List.of(252, 0, 3, 252, 3, 0),
-                List.of(320, 211, 150, 178, 160, 220), 320, "female", "none");
+                List.of(320, 211, 150, 178, 160, 220), 320, "female", "none", null);
     }
 
     @Test
@@ -47,6 +48,22 @@ class StoredMonJsonTest {
         for (String key : Arrays.asList("ivs", "evs", "stats")) {
             assertEquals(6, json.getAsJsonArray(key).size(), key + " is [HP, ATK, DEF, SPA, SPD, SPE]");
         }
+    }
+
+    @Test
+    void omitsCapturedAtWhenUnstamped() {
+        JsonObject json = JsonParser.parseString(GSON.toJson(togedemaru())).getAsJsonObject();
+        assertFalse(json.has("capturedAt"));
+    }
+
+    @Test
+    void sendsCapturedAtAsEpochMsWhenStamped() {
+        StoredMon t = togedemaru();
+        StoredMon stamped = new StoredMon(t.dex(), t.nature(), t.species(), t.form(), t.palette(),
+                t.name(), t.level(), t.item(), t.ability(), t.moves(), t.ivs(), t.evs(), t.stats(),
+                t.hp(), t.gender(), t.status(), 1765500000000L);
+        JsonObject json = JsonParser.parseString(GSON.toJson(stamped)).getAsJsonObject();
+        assertEquals(1765500000000L, json.get("capturedAt").getAsLong());
     }
 
     /** The web PC tests emptiness against the literal {@code item.minecraft.air}. */

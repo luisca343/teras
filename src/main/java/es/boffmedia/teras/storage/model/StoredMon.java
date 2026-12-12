@@ -12,6 +12,9 @@ import java.util.List;
  *
  * <p>Stat arrays are {@code [HP, ATK, DEF, SPA, SPD, SPE]}. No {@code types}: the web PC looks those
  * up on the species itself.</p>
+ *
+ * <p>{@code capturedAt} is epoch ms, null (and so absent from the JSON) for a Pokémon that carries
+ * no arrival stamp.</p>
  */
 public record StoredMon(
         int dex,
@@ -29,5 +32,6 @@ public record StoredMon(
         List<Integer> stats,
         int hp,
         String gender,
-        String status) {
+        String status,
+        Long capturedAt) {
 }
