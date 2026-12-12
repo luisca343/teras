@@ -1,6 +1,7 @@
 package es.boffmedia.teras.http;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
@@ -80,6 +81,7 @@ import java.util.function.Supplier;
  * POST /getallbattleteams  -> {data:{teams:[{id, name, pokemon}], maxTeams}}   body {uuid}
  * POST /updatebattleteam   -> {data:{updated:true}}   body {uuid, name, teamSlot,
  *                                                          pokemon:{box, slot}}
+ *                             {@code "pokemon": null} clears the slot; a missing key is a 400
  * POST /stats              -> {data:{stats:{...}, DataVersion}}   body {uuid}
  * POST /quests/start|stop|finish -> {ok, questId, status}   body {uuid, questId}   (bearer required
  *                             even when httpToken is blank; see {@link QuestActions} for the bodies)
@@ -897,10 +899,8 @@ public final class TerasHttpServer {
     private static final int MAX_BATTLE_TEAMS = 6;
 
     /**
-     * Copies one Pokémon from the party or a PC box into a team slot.
-     *
-     * <p>No live caller yet — the PC's teams panel is read-only pending its own API controller — but
-     * the backend already routes {@code battleteams/update} here, so the pair is complete.</p>
+     * Copies one Pokémon from the party or a PC box into a team slot, or clears the slot when
+     * {@code pokemon} is an explicit JSON null.
      */
     private static void handleUpdateTeam(HttpExchange exchange, MinecraftServer mc) throws IOException {
         if (!beginWrite(exchange)) {
@@ -914,22 +914,19 @@ public final class TerasHttpServer {
         try {
             JsonObject body = JsonBody.object(readBody(exchange));
             UUID uuid = JsonBody.uuid(body);
-            String name = JsonBody.string(body, "name");
-            JsonObject source = body.getAsJsonObject("pokemon");
-            if (source == null) {
-                respond(exchange, 400, error("'pokemon' is required"));
-                return;
+            int status = applyTeamUpdate(new TeamOps() {
+                @Override public boolean clear(String team, int slot) throws Exception {
+                    return provider.clearSlot(mc, uuid, team, slot);
+                }
+                @Override public boolean update(String team, int slot, int box, int src) throws Exception {
+                    return provider.updateSlot(mc, uuid, team, slot, box, src);
+                }
+            }, body);
+            switch (status) {
+                case 200 -> respond(exchange, 200, "{\"data\":{\"updated\":true}}");
+                case 409 -> respond(exchange, 409, error("No Pokémon at that slot"));
+                default -> respond(exchange, 400, error("'pokemon' is required"));
             }
-            boolean updated = provider.updateSlot(mc, uuid,
-                    name == null || name.isBlank() ? DEFAULT_TEAM_NAME : name.trim(),
-                    JsonBody.integer(body, "teamSlot"),
-                    JsonBody.integer(source, "box"),
-                    JsonBody.integer(source, "slot"));
-            if (!updated) {
-                respond(exchange, 409, error("No Pokémon at that slot"));
-                return;
-            }
-            respond(exchange, 200, "{\"data\":{\"updated\":true}}");
         } catch (JsonBody.BadRequest | IllegalArgumentException e) {
             respond(exchange, 400, error(e.getMessage()));
         } catch (TimeoutException e) {
@@ -941,6 +938,37 @@ public final class TerasHttpServer {
             Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
             respond(exchange, 500, error("Internal error"));
         }
+    }
+
+    /** The two writes of a battle-team update, bound to one player; keeps the decision engine-free. */
+    interface TeamOps {
+        boolean clear(String team, int slot) throws Exception;
+
+        boolean update(String team, int slot, int box, int src) throws Exception;
+    }
+
+    /**
+     * Decides a battle-team update: 200 written or cleared, 409 nothing to write or clear, 400 when
+     * {@code pokemon} is absent. An explicit JSON null is the clear request; a null reaching
+     * {@code getAsJsonObject} used to fall through to the 500 handler.
+     */
+    static int applyTeamUpdate(TeamOps ops, JsonObject body) throws Exception {
+        JsonElement pokemon = body.get("pokemon");
+        if (pokemon == null || !(pokemon.isJsonNull() || pokemon.isJsonObject())) {
+            return 400;
+        }
+        String name = JsonBody.string(body, "name");
+        String team = name == null || name.isBlank() ? DEFAULT_TEAM_NAME : name.trim();
+        int teamSlot = JsonBody.integer(body, "teamSlot");
+        boolean done;
+        if (pokemon.isJsonNull()) {
+            done = ops.clear(team, teamSlot);
+        } else {
+            JsonObject source = pokemon.getAsJsonObject();
+            done = ops.update(team, teamSlot,
+                    JsonBody.integer(source, "box"), JsonBody.integer(source, "slot"));
+        }
+        return done ? 200 : 409;
     }
 
     /** 1.16.5's fallback when the caller names no team. */

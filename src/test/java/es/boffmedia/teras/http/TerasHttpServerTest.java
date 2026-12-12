@@ -103,4 +103,60 @@ class TerasHttpServerTest {
         assertFalse(TerasHttpServer.isTokenValid(null, "s3cret"));
         assertTrue(TerasHttpServer.isTokenValid("Bearer s3cret", "s3cret"));
     }
+
+    // ---- applyTeamUpdate ----
+
+    private static final class FakeTeams implements TerasHttpServer.TeamOps {
+        String calls = "";
+        boolean result = true;
+
+        @Override public boolean clear(String team, int slot) {
+            calls += "clear:" + team + ":" + slot;
+            return result;
+        }
+
+        @Override public boolean update(String team, int slot, int box, int src) {
+            calls += "update:" + team + ":" + slot + ":" + box + ":" + src;
+            return result;
+        }
+    }
+
+    private static com.google.gson.JsonObject json(String raw) {
+        return com.google.gson.JsonParser.parseString(raw).getAsJsonObject();
+    }
+
+    @Test
+    void nullPokemonClearsTheSlot() throws Exception {
+        FakeTeams teams = new FakeTeams();
+        int status = TerasHttpServer.applyTeamUpdate(teams,
+                json("{\"name\":\"a\",\"teamSlot\":2,\"pokemon\":null}"));
+        assertEquals(200, status);
+        assertEquals("clear:a:2", teams.calls);
+    }
+
+    @Test
+    void missingPokemonIsA400AndTouchesNothing() throws Exception {
+        FakeTeams teams = new FakeTeams();
+        int status = TerasHttpServer.applyTeamUpdate(teams,
+                json("{\"name\":\"a\",\"teamSlot\":2}"));
+        assertEquals(400, status);
+        assertEquals("", teams.calls);
+    }
+
+    @Test
+    void objectPokemonStillSaves() throws Exception {
+        FakeTeams teams = new FakeTeams();
+        int status = TerasHttpServer.applyTeamUpdate(teams,
+                json("{\"teamSlot\":0,\"pokemon\":{\"box\":-1,\"slot\":3}}"));
+        assertEquals(200, status);
+        assertEquals("update:battleteam:0:-1:3", teams.calls);
+    }
+
+    @Test
+    void clearingWhereNothingExistsIsA409() throws Exception {
+        FakeTeams teams = new FakeTeams();
+        teams.result = false;
+        assertEquals(409, TerasHttpServer.applyTeamUpdate(teams,
+                json("{\"name\":\"a\",\"teamSlot\":2,\"pokemon\":null}")));
+    }
 }

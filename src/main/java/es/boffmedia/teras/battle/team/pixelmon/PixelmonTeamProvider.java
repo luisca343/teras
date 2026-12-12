@@ -96,6 +96,26 @@ public final class PixelmonTeamProvider implements TeamProvider {
         return true;
     }
 
+    @Override
+    public boolean clearSlot(MinecraftServer server, UUID player, String teamName, int teamSlot)
+            throws Exception {
+        if (teamSlot < 0 || teamSlot >= BattleTeam.SIZE) {
+            return false;
+        }
+        Path file = teamsDir(server, player).resolve(safeName(teamName) + TEAM_SUFFIX);
+        if (!Files.exists(file)) {
+            return false;
+        }
+        CompoundTag team = readTag(file);
+        if (team == null) {
+            return false;
+        }
+        // No game state involved, so unlike updateSlot this needs no server-thread hop.
+        team.remove(String.valueOf(teamSlot));
+        NbtIo.writeCompressed(team, file);
+        return true;
+    }
+
     /** Server thread: reads the live storage the Pokémon is sitting in. */
     private static CompoundTag writePokemon(PlayerPartyStorage party, PCStorage pc,
                                             int sourceBox, int sourceSlot,

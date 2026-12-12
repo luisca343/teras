@@ -10,7 +10,7 @@ import java.util.UUID;
  * A player's saved battle teams, for the SmartRotom PC's teams panel. One implementation per engine;
  * chosen by {@link TeamProviders}.
  *
- * <p>Both methods <b>block and must not be called on the server thread</b>: they read and write files,
+ * <p>All methods <b>block and must not be called on the server thread</b>: they read and write files,
  * and reach into Pokémon storage that an engine may load onto that thread. Implementations hop to the
  * server thread themselves for the parts that touch game state.</p>
  */
@@ -33,4 +33,12 @@ public interface TeamProvider {
      */
     boolean updateSlot(MinecraftServer server, UUID player, String teamName, int teamSlot,
                        int sourceBox, int sourceSlot) throws Exception;
+
+    /**
+     * Removes the snapshot in {@code teamSlot} of {@code teamName}. Returns false when the team does
+     * not exist or the slot is out of range; clearing an already empty slot is a success.
+     *
+     * <p>Only the team's copy goes: the player's party and PC are never touched.</p>
+     */
+    boolean clearSlot(MinecraftServer server, UUID player, String teamName, int teamSlot) throws Exception;
 }
