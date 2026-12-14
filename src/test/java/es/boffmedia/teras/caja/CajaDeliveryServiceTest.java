@@ -34,6 +34,7 @@ class CajaDeliveryServiceTest {
         final List<String> actions = new ArrayList<>();
         boolean online = true;
         int pokemonDelivered;
+        boolean giveFails;
 
         @Override
         public boolean isOnline(UUID playerId) {
@@ -43,6 +44,9 @@ class CajaDeliveryServiceTest {
         @Override
         public int giveItems(UUID playerId, CajaGrant grant) {
             actions.add("giveItems:" + grant.objetos().size());
+            if (giveFails) {
+                return CajaDeliveryService.GIVE_FAILED;
+            }
             return grant.objetos().size();
         }
 
@@ -140,6 +144,44 @@ class CajaDeliveryServiceTest {
         assertFalse(runtime.confirmed());
         assertFalse(runtime.replied());
         assertTrue(runtime.actions.isEmpty());
+    }
+
+    @Test
+    void aFailedSkinStampNeverConfirmsAndNeverGivesPokemon() {
+        // A skin that will not stamp hands over nothing; confirming would spend a worthless claim.
+        runtime.giveFails = true;
+
+        deliver(reservation("res-1", 1, 1));
+
+        assertEquals(List.of("giveItems:1", "replyError:item delivery failed"), runtime.actions);
+        assertFalse(runtime.confirmed());
+    }
+
+    @Test
+    void aSkinObjectKeepsItsSkinAndName() {
+        ObjetoMC skinned = new ObjetoMC("armourers_workshop:skin", 3,
+                new ObjetoMC.SkinRef("ws:/bidkea/sofa", "block_multi"), "Sofa");
+
+        assertEquals("ws:/bidkea/sofa", skinned.skin().id());
+        assertEquals("block_multi", skinned.skin().type());
+        assertEquals("Sofa", skinned.name());
+        assertEquals(3, skinned.cantidad());
+    }
+
+    @Test
+    void aPlainObjectHasNoSkinAndNoName() {
+        ObjetoMC plain = new ObjetoMC("minecraft:diamond", 1);
+
+        assertEquals(null, plain.skin());
+        assertEquals(null, plain.name());
+        assertEquals(new ObjetoMC("minecraft:diamond", 1, null, null), plain);
+    }
+
+    @Test
+    void countsSplitByMaxStackSize() {
+        assertEquals(List.of(64, 64, 2), ObjetoMC.splitCounts(130, 64));
+        assertEquals(List.of(1, 1, 1), ObjetoMC.splitCounts(3, 1));
+        assertEquals(List.of(1), ObjetoMC.splitCounts(0, 64));
     }
 
     @Test

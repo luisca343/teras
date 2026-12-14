@@ -52,6 +52,32 @@ public final class GearSkins {
     }
 
     /**
+     * Stamps {@code stack} with an arbitrary skin, the way AW's own skinning table would. Unlike
+     * {@link #apply} this reports whether it worked: false when AW is absent, the type name is
+     * unknown or the component refuses it, so a delivery that must carry the skin can refuse to
+     * confirm. {@code typeName} is the bare lowercase AW name ({@code block}, {@code block_multi},
+     * {@code head}); {@code skinId} is the library id ({@code ws:/...} or {@code db:...}).
+     */
+    public static boolean applySkin(ItemStack stack, String skinId, String typeName) {
+        if (stack == null || skinId == null || skinId.isBlank() || typeName == null || typeName.isBlank()
+                || !available()) {
+            return false;
+        }
+        try {
+            SkinType type = SkinTypes.byName(typeName);
+            if (type == null || type == SkinTypes.UNKNOWN) {
+                Teras.LOGGER.warn("Skin delivery: unknown skin type '{}' for '{}'", typeName, skinId);
+                return false;
+            }
+            ModDataComponents.SKIN.get().set(stack, new SkinDescriptor(skinId, type));
+            return true;
+        } catch (Throwable e) {
+            Teras.LOGGER.warn("Skin delivery: could not stamp '{}' ({}): {}", skinId, typeName, e.toString());
+            return false;
+        }
+    }
+
+    /**
      * Brings {@code stack}'s skin in line with {@code def}: attaches it, or strips one a previous
      * catalog put there — a skin retuned away in {@code gear.json} has to come off pieces already
      * carrying it. Silently does nothing when AW is absent; a piece without a skin still fights

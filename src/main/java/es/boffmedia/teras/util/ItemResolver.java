@@ -51,6 +51,26 @@ public final class ItemResolver {
         return new ItemStack(item, Math.max(1, Math.min(MAX_ITEM_COUNT, count)));
     }
 
+    /**
+     * The registered item for {@code id}, or {@code null} if malformed or unregistered. Lets a caller
+     * read {@code getDefaultMaxStackSize()} before splitting a count; {@link #resolve} is unchanged.
+     */
+    public static Item item(String id) {
+        if (id == null || id.isEmpty()) {
+            return null;
+        }
+        ResourceLocation key = ResourceLocation.tryParse(id);
+        if (key == null) {
+            Teras.LOGGER.warn("Item id '{}' is malformed; skipping", id);
+            return null;
+        }
+        Item item = BuiltInRegistries.ITEM.getOptional(key).orElse(null);
+        if (item == null) {
+            Teras.LOGGER.warn("Item id '{}' is not a registered item; skipping", id);
+        }
+        return item;
+    }
+
     /** Applies an optional display name and lore, both of which the backend may omit. */
     public static void applyDisplay(ItemStack stack, String displayName, List<String> lore) {
         if (displayName != null && !displayName.isBlank()) {

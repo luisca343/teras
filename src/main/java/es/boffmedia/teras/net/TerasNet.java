@@ -198,6 +198,12 @@ public final class TerasNet {
             // advertising and it sends {objetos} after its legacy path already spent the rewards.
             // Either way the player loses them.
             json.addProperty("cajaProtocol", "source");
+            // The jar can stamp an Armourer's Workshop skin on a delivered item. Present only when AW
+            // is loaded: the page must never claim a skin source without it, because a stamp that
+            // cannot happen leaves the claim unconfirmed and the player stuck on retries.
+            if (es.boffmedia.teras.dungeon.gear.GearSkins.available()) {
+                json.addProperty("cajaSkinDelivery", true);
+            }
             PacketDistributor.sendToPlayer(sp, McefResponsePayload.ok(payload.requestId(), GSON.toJson(json)));
         });
     }

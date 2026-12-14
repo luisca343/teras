@@ -64,7 +64,9 @@ public final class ServerCajaRuntime implements CajaDeliveryService.Runtime {
         if (sp == null || grant.objetos().isEmpty()) {
             return 0;
         }
-        ChestCreationHelper.createAndGiveChests(sp, grant.objetos());
+        if (!ChestCreationHelper.createAndGiveChests(sp, grant.objetos())) {
+            return CajaDeliveryService.GIVE_FAILED;
+        }
         return grant.objetos().size();
     }
 

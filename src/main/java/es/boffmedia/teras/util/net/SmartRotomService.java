@@ -398,9 +398,27 @@ public final class SmartRotomService {
             if (id == null || !id.isJsonPrimitive() || id.getAsString().isEmpty()) {
                 continue;
             }
-            result.add(new ObjetoMC(id.getAsString(), intOrDefault(entry.get("cantidad"), 0)));
+            result.add(new ObjetoMC(id.getAsString(), intOrDefault(entry.get("cantidad"), 0),
+                    parseSkin(entry.get("skin")), stringOrNull(entry.get("name"))));
         }
         return result;
+    }
+
+    /** An optional {@code skin {id, type}}; anything incomplete is treated as no skin at all. */
+    private static ObjetoMC.SkinRef parseSkin(JsonElement skin) {
+        if (skin == null || !skin.isJsonObject()) {
+            return null;
+        }
+        String id = stringOrNull(skin.getAsJsonObject().get("id"));
+        String type = stringOrNull(skin.getAsJsonObject().get("type"));
+        return id == null || type == null ? null : new ObjetoMC.SkinRef(id, type);
+    }
+
+    private static String stringOrNull(JsonElement element) {
+        if (element == null || !element.isJsonPrimitive() || element.getAsString().isBlank()) {
+            return null;
+        }
+        return element.getAsString();
     }
 
     /** Entries missing a {@code spec} are dropped; a missing {@code cantidad} means one. */
