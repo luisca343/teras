@@ -14,6 +14,7 @@ import es.boffmedia.teras.dex.api.DexProvider;
 import es.boffmedia.teras.dex.api.DexProviders;
 import es.boffmedia.teras.dex.api.DexSnapshot;
 import es.boffmedia.teras.economy.EconomyStore;
+import es.boffmedia.teras.gobierno.AuctionCloser;
 import es.boffmedia.teras.storage.api.StorageProvider;
 import es.boffmedia.teras.storage.api.StorageProviders;
 import es.boffmedia.teras.storage.api.StorageSession;
@@ -85,6 +86,9 @@ import java.util.function.Supplier;
  * POST /stats              -> {data:{stats:{...}, DataVersion}}   body {uuid}
  * POST /quests/start|stop|finish -> {ok, questId, status}   body {uuid, questId}   (bearer required
  *                             even when httpToken is blank; see {@link QuestActions} for the bodies)
+ * POST /plotOwner          -> {data:{changed}}   body {regionId, ownerUuid|null, kind: auction|grant|revoke,
+ *                             price}   (404 unknown region, 503 store unavailable; same owner is
+ *                             200 changed:false — Gobierno auctions and grants, see AuctionCloser)
  * GET  /regions            -> [{name, points, fillColor, strokeColor, dimension, shape, ...}]
  *                             (bare array — the shape the old backend itself served at /regions;
  *                             the mod is now the source of truth, the backend/web map the consumer)
@@ -151,6 +155,7 @@ public final class TerasHttpServer {
     private static final String TAXI_TELEPORT_PATH = "/taxi/teleport";
     private static final String MESSAGE_PATH = "/message";
     private static final String POSITION_PATH = "/position";
+    private static final String PLOT_OWNER_PATH = "/plotOwner";
     private static final String BEARER_PREFIX = "Bearer ";
     /** Section sign, kept as an escape so the source stays ASCII. */
     private static final char SECTION = '\u00a7';
@@ -237,6 +242,7 @@ public final class TerasHttpServer {
             server.createContext(TAXI_TELEPORT_PATH, exchange -> handleTaxiTeleport(exchange, mc));
             server.createContext(MESSAGE_PATH, exchange -> handleMessage(exchange, mc));
             server.createContext(POSITION_PATH, exchange -> handlePosition(exchange, mc));
+            server.createContext(PLOT_OWNER_PATH, exchange -> handlePlotOwner(exchange, mc));
             // Exact contexts for the quest write routes: they out-match the read-only "/quests"
             // prefix above (longest prefix wins), the same trick as /pc/move.
             for (QuestActions.Action action : QuestActions.Action.values()) {
@@ -252,7 +258,7 @@ public final class TerasHttpServer {
                             + "GET /performance, POST /globalchat, POST /updatedex, "
                             + "POST /getallbattleteams, POST /updatebattleteam, POST /stats, "
                             + "GET /regions, GET /taxi/stops, POST /taxi/teleport, POST /message, "
-                            + "POST /position, POST /quests/start, POST /quests/stop, POST /quests/finish)",
+                            + "POST /position, POST /plotOwner, POST /quests/start, POST /quests/stop, POST /quests/finish)",
                     TerasConfig.getHttpBind(), TerasConfig.getHttpPort());
             warnAboutExposure();
         } catch (IOException e) {
@@ -674,6 +680,97 @@ public final class TerasHttpServer {
             Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
             respond(exchange, 500, error("Internal error"));
         }
+    }
+
+    /**
+     * Sets or clears a plot's owner — the Gobierno town hall's way to hand a plot over (auction won,
+     * officer grant or revoke). {@code PlotStore} mutations are server-thread only, so the write hops
+     * there. Same owner is a 200 {@code changed:false}, so a replay is harmless.
+     */
+    private static void handlePlotOwner(HttpExchange exchange, MinecraftServer mc) throws IOException {
+        if (!beginWrite(exchange)) {
+            return;
+        }
+        try {
+            String raw = readBody(exchange);
+            JsonObject body = JsonBody.object(raw);
+            PlotOwnerReply reply = applyPlotOwner(body,
+                    (region, owner, kind, price) -> onServerThread(mc,
+                            () -> AuctionCloser.applyOwner(AuctionCloser.PlotOwners.LIVE, region, owner, kind, price),
+                            WEATHER_TIMEOUT_SECONDS));
+            respond(exchange, reply.status(), plotOwnerBody(reply));
+        } catch (JsonBody.BadRequest e) {
+            respond(exchange, 400, error(e.getMessage()));
+        } catch (IllegalStateException e) {
+            Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
+            respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
+        }
+    }
+
+    /** The outcome of {@code /plotOwner}: an HTTP status and, for 200, whether the owner moved. */
+    record PlotOwnerReply(int status, boolean changed) {}
+
+    private static String plotOwnerBody(PlotOwnerReply reply) {
+        return switch (reply.status()) {
+            case 200 -> data("{\"changed\":" + reply.changed() + "}");
+            case 404 -> error("Unknown region");
+            default -> error("Plot store unavailable");
+        };
+    }
+
+    /**
+     * Parses and applies a {@code /plotOwner} body: 200 (changed or not), 400 via
+     * {@link JsonBody.BadRequest}, 404 unknown region, 503 store unavailable or the write failed.
+     */
+    static PlotOwnerReply applyPlotOwner(JsonObject body, AuctionCloser.OwnerApplier applier) {
+        String region = JsonBody.string(body, "regionId");
+        if (region == null || region.isBlank()) {
+            throw new JsonBody.BadRequest("'regionId' is required");
+        }
+        UUID owner = null;
+        JsonElement rawOwner = body.get("ownerUuid");
+        if (rawOwner != null && !rawOwner.isJsonNull()) {
+            String text = JsonBody.string(body, "ownerUuid");
+            try {
+                owner = UUID.fromString(text == null ? "" : text);
+            } catch (IllegalArgumentException e) {
+                throw new JsonBody.BadRequest("'ownerUuid' is malformed");
+            }
+        }
+        String kindRaw = JsonBody.string(body, "kind");
+        es.boffmedia.teras.plot.model.PlotTransaction.Kind kind;
+        if ("auction".equals(kindRaw)) {
+            kind = owner == null ? es.boffmedia.teras.plot.model.PlotTransaction.Kind.REVOKE
+                    : es.boffmedia.teras.plot.model.PlotTransaction.Kind.PURCHASE;
+        } else if ("grant".equals(kindRaw)) {
+            kind = es.boffmedia.teras.plot.model.PlotTransaction.Kind.ADMIN_GRANT;
+        } else if ("revoke".equals(kindRaw)) {
+            kind = es.boffmedia.teras.plot.model.PlotTransaction.Kind.REVOKE;
+        } else {
+            throw new JsonBody.BadRequest("'kind' must be auction, grant or revoke");
+        }
+        if (("grant".equals(kindRaw) && owner == null) || ("revoke".equals(kindRaw) && owner != null)) {
+            throw new JsonBody.BadRequest("'ownerUuid' does not match 'kind'");
+        }
+        long price = 0;
+        JsonElement rawPrice = body.get("price");
+        if (rawPrice != null && !rawPrice.isJsonNull()) {
+            if (!rawPrice.isJsonPrimitive() || !rawPrice.getAsJsonPrimitive().isNumber()
+                    || rawPrice.getAsDouble() < 0 || rawPrice.getAsDouble() != Math.floor(rawPrice.getAsDouble())) {
+                throw new JsonBody.BadRequest("'price' must be a whole number >= 0");
+            }
+            price = rawPrice.getAsLong();
+        }
+        AuctionCloser.Applied applied = applier.apply(region, owner, kind, price);
+        return switch (applied) {
+            case NOT_FOUND -> new PlotOwnerReply(404, false);
+            case UNAVAILABLE, FAILED -> new PlotOwnerReply(503, false);
+            case UNCHANGED -> new PlotOwnerReply(200, false);
+            case CHANGED -> new PlotOwnerReply(200, true);
+        };
     }
 
     /**

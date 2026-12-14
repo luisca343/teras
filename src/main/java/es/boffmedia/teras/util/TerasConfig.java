@@ -92,6 +92,8 @@ public final class TerasConfig {
 
     // ---- Inbound HTTP API (see http/TerasHttpServer). Server-side only; off by default. ----
     private static boolean httpEnabled = false;
+    /** Kill switch for the Gobierno auction closer (gobierno.AuctionCloser). Read at server start. */
+    private static boolean gobiernoAuctionCloser = true;
     private static String httpBind = DEFAULT_HTTP_BIND;
     private static int httpPort = DEFAULT_HTTP_PORT;
     /**
@@ -245,6 +247,7 @@ public final class TerasConfig {
      */
     public static List<String> reload() {
         boolean wasHttpEnabled = httpEnabled;
+        boolean wasAuctionCloser = gobiernoAuctionCloser;
         String wasHttpBind = httpBind;
         int wasHttpPort = httpPort;
         String wasHttpToken = httpToken;
@@ -257,6 +260,9 @@ public final class TerasConfig {
         List<String> restartOnly = new ArrayList<>();
         if (httpEnabled != wasHttpEnabled) {
             restartOnly.add("httpEnabled");
+        }
+        if (gobiernoAuctionCloser != wasAuctionCloser) {
+            restartOnly.add("gobiernoAuctionCloser");
         }
         if (!Objects.equals(httpBind, wasHttpBind)) {
             restartOnly.add("httpBind");
@@ -311,6 +317,7 @@ public final class TerasConfig {
             apiToken = yaml.string("apiToken", apiToken);
             requireHttps = yaml.bool("requireHttps", requireHttps);
             httpEnabled = yaml.bool("httpEnabled", httpEnabled);
+            gobiernoAuctionCloser = yaml.bool("gobiernoAuctionCloser", gobiernoAuctionCloser);
             httpBind = yaml.string("httpBind", httpBind);
             httpPort = yaml.integer("httpPort", httpPort);
             httpToken = yaml.string("httpToken", httpToken);
@@ -372,6 +379,7 @@ public final class TerasConfig {
         apiToken = "";
         requireHttps = false;
         httpEnabled = false;
+        gobiernoAuctionCloser = true;
         httpBind = DEFAULT_HTTP_BIND;
         httpPort = DEFAULT_HTTP_PORT;
         httpToken = "";
@@ -421,6 +429,7 @@ public final class TerasConfig {
         if (has(json, "apiToken")) apiToken = json.get("apiToken").getAsString();
         if (has(json, "requireHttps")) requireHttps = json.get("requireHttps").getAsBoolean();
         if (has(json, "httpEnabled")) httpEnabled = json.get("httpEnabled").getAsBoolean();
+        if (has(json, "gobiernoAuctionCloser")) gobiernoAuctionCloser = json.get("gobiernoAuctionCloser").getAsBoolean();
         if (has(json, "httpBind")) httpBind = json.get("httpBind").getAsString();
         if (has(json, "httpPort")) httpPort = json.get("httpPort").getAsInt();
         if (has(json, "httpToken")) httpToken = json.get("httpToken").getAsString();
@@ -497,6 +506,12 @@ public final class TerasConfig {
                 # SmartRotom backend currently expects — it sends no Authorization header.
                 httpToken: "%s"
 
+                # Gobierno: this server closes the town hall's auctions when their time is up
+                # (checks every 60 s, and once at start for the last 7 days) and hands the plot to
+                # the winner. false = it never runs; auctions then stay open until an officer closes
+                # them. Takes effect on restart.
+                gobiernoAuctionCloser: %s
+
                 # ---------------------------------------------------------------------------
                 # Plot storage — ownership and the money ledger. Region geometry always stays in
                 # regions.json. See docs/PARCELAS.md.
@@ -552,7 +567,7 @@ public final class TerasConfig {
                   particles: %s
                   volume: %s
                 """.formatted(id, home, apiUrl, apiToken, requireHttps, httpEnabled, httpBind,
-                httpPort, httpToken, sql.use(), sql.dsn(), sql.username(), sql.password(),
+                httpPort, httpToken, gobiernoAuctionCloser, sql.use(), sql.dsn(), sql.username(), sql.password(),
                 sql.tablePrefix(), shiny.enabled(), shiny.range(), shiny.repeatSeconds(),
                 shiny.requireLineOfSight(), shiny.viewConeDegrees(), shiny.particles(),
                 shiny.volume());
@@ -647,6 +662,7 @@ public final class TerasConfig {
     public static boolean isRequireHttps() { return requireHttps; }
 
     public static boolean isHttpEnabled() { return httpEnabled; }
+    public static boolean isGobiernoAuctionCloser() { return gobiernoAuctionCloser; }
     public static String getHttpBind() { return httpBind; }
     public static int getHttpPort() { return httpPort; }
     public static String getHttpToken() { return httpToken; }
