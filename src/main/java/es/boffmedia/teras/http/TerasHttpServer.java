@@ -13,6 +13,7 @@ import es.boffmedia.teras.battle.team.api.TeamProviders;
 import es.boffmedia.teras.dex.api.DexProvider;
 import es.boffmedia.teras.dex.api.DexProviders;
 import es.boffmedia.teras.dex.api.DexSnapshot;
+import es.boffmedia.teras.dungeon.run.DungeonHealth;
 import es.boffmedia.teras.economy.EconomyStore;
 import es.boffmedia.teras.storage.api.StorageProvider;
 import es.boffmedia.teras.storage.api.StorageProviders;
@@ -642,6 +643,10 @@ public final class TerasHttpServer {
      *
      * <p>Offline is a <b>200 with {@code online:false}</b>, not a 404: to every caller it is an
      * ordinary state of the world, not a failure of the request.</p>
+     *
+     * <p>{@code inDungeonRun} says whether the player is inside a dungeon run, the same predicate
+     * {@code TaxiTeleport.travel} uses to refuse with BUSY, so the web can warn before the player
+     * pays. Absent on offline answers and on jars older than this field.</p>
      */
     private static void handlePosition(HttpExchange exchange, MinecraftServer mc) throws IOException {
         if (!beginWrite(exchange)) {
@@ -662,6 +667,7 @@ public final class TerasHttpServer {
                 json.addProperty("y", player.getY());
                 json.addProperty("z", player.getZ());
                 json.addProperty("dimension", player.level().dimension().location().toString());
+                json.addProperty("inDungeonRun", DungeonHealth.isInRun(player));
                 return json;
             }, WEATHER_TIMEOUT_SECONDS);
             respond(exchange, 200, data(GSON.toJson(position)));
