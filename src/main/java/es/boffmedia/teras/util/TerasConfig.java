@@ -92,6 +92,8 @@ public final class TerasConfig {
 
     // ---- Inbound HTTP API (see http/TerasHttpServer). Server-side only; off by default. ----
     private static boolean httpEnabled = false;
+    /** Registers POST /takepokemon and /takeitems. OFF by default: see {@link #isWigglypopTakeRoutes()}. */
+    private static boolean wigglypopTakeRoutes = false;
     private static String httpBind = DEFAULT_HTTP_BIND;
     private static int httpPort = DEFAULT_HTTP_PORT;
     /**
@@ -245,6 +247,7 @@ public final class TerasConfig {
      */
     public static List<String> reload() {
         boolean wasHttpEnabled = httpEnabled;
+        boolean wasWigglypopTakeRoutes = wigglypopTakeRoutes;
         String wasHttpBind = httpBind;
         int wasHttpPort = httpPort;
         String wasHttpToken = httpToken;
@@ -257,6 +260,9 @@ public final class TerasConfig {
         List<String> restartOnly = new ArrayList<>();
         if (httpEnabled != wasHttpEnabled) {
             restartOnly.add("httpEnabled");
+        }
+        if (wigglypopTakeRoutes != wasWigglypopTakeRoutes) {
+            restartOnly.add("wigglypopTakeRoutes");
         }
         if (!Objects.equals(httpBind, wasHttpBind)) {
             restartOnly.add("httpBind");
@@ -311,6 +317,7 @@ public final class TerasConfig {
             apiToken = yaml.string("apiToken", apiToken);
             requireHttps = yaml.bool("requireHttps", requireHttps);
             httpEnabled = yaml.bool("httpEnabled", httpEnabled);
+            wigglypopTakeRoutes = yaml.bool("wigglypopTakeRoutes", wigglypopTakeRoutes);
             httpBind = yaml.string("httpBind", httpBind);
             httpPort = yaml.integer("httpPort", httpPort);
             httpToken = yaml.string("httpToken", httpToken);
@@ -372,6 +379,7 @@ public final class TerasConfig {
         apiToken = "";
         requireHttps = false;
         httpEnabled = false;
+        wigglypopTakeRoutes = false;
         httpBind = DEFAULT_HTTP_BIND;
         httpPort = DEFAULT_HTTP_PORT;
         httpToken = "";
@@ -488,6 +496,13 @@ public final class TerasConfig {
 
                 httpEnabled: %s
 
+                # Wigglypop automatic custody. true registers POST /takepokemon and /takeitems, which
+                # REMOVE a Pokemon from a player's PC / items from their inventory. false (the default)
+                # leaves both answering 404, which the backend reads as "no custody here" and rolls the
+                # order back without charging. Turn it on only together with WIGGLYPOP_ATOMIC_CUSTODY
+                # on the backend. Needs a restart.
+                wigglypopTakeRoutes: %s
+
                 # 127.0.0.1 only accepts connections from this machine. Use 0.0.0.0 to accept from
                 # anywhere, and only behind a firewall or reverse proxy.
                 httpBind: "%s"
@@ -551,7 +566,7 @@ public final class TerasConfig {
                   # Stars per burst, and the chime's volume (0 keeps the stars, drops the sound).
                   particles: %s
                   volume: %s
-                """.formatted(id, home, apiUrl, apiToken, requireHttps, httpEnabled, httpBind,
+                """.formatted(id, home, apiUrl, apiToken, requireHttps, httpEnabled, wigglypopTakeRoutes, httpBind,
                 httpPort, httpToken, sql.use(), sql.dsn(), sql.username(), sql.password(),
                 sql.tablePrefix(), shiny.enabled(), shiny.range(), shiny.repeatSeconds(),
                 shiny.requireLineOfSight(), shiny.viewConeDegrees(), shiny.particles(),
@@ -647,6 +662,9 @@ public final class TerasConfig {
     public static boolean isRequireHttps() { return requireHttps; }
 
     public static boolean isHttpEnabled() { return httpEnabled; }
+
+    /** Whether {@code /takepokemon} and {@code /takeitems} are registered. Read once at server start. */
+    public static boolean isWigglypopTakeRoutes() { return wigglypopTakeRoutes; }
     public static String getHttpBind() { return httpBind; }
     public static int getHttpPort() { return httpPort; }
     public static String getHttpToken() { return httpToken; }
