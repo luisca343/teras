@@ -404,14 +404,22 @@ public final class SmartRotomService {
         return result;
     }
 
-    /** An optional {@code skin {id, type}}; anything incomplete is treated as no skin at all. */
+    /**
+     * An optional {@code skin {id, type}}. Absent (or JSON null) is no skin. Present but incomplete (no
+     * id, no type, not an object) is NOT read as no skin: that would hand over the bare carrier item and
+     * confirm it. It comes back with blank fields ({@link ObjetoMC.SkinRef#complete()} false), and the
+     * delivery refuses the whole grant.
+     */
     private static ObjetoMC.SkinRef parseSkin(JsonElement skin) {
-        if (skin == null || !skin.isJsonObject()) {
+        if (skin == null || skin.isJsonNull()) {
             return null;
+        }
+        if (!skin.isJsonObject()) {
+            return new ObjetoMC.SkinRef("", "");
         }
         String id = stringOrNull(skin.getAsJsonObject().get("id"));
         String type = stringOrNull(skin.getAsJsonObject().get("type"));
-        return id == null || type == null ? null : new ObjetoMC.SkinRef(id, type);
+        return new ObjetoMC.SkinRef(id == null ? "" : id, type == null ? "" : type);
     }
 
     private static String stringOrNull(JsonElement element) {

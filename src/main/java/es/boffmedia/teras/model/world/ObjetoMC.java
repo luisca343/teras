@@ -2,6 +2,7 @@ package es.boffmedia.teras.model.world;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.ToIntFunction;
 
 /**
  * One entry in a darCaja grant. Port of the 1.16.5 {@code model.world.ObjetoMC}.
@@ -16,8 +17,17 @@ import java.util.List;
  */
 public record ObjetoMC(String id, int cantidad, SkinRef skin, String name) {
 
-    /** An Armourer's Workshop skin: its library id ({@code ws:/...} or {@code db:...}) and bare type name ({@code block}, {@code head}). */
-    public record SkinRef(String id, String type) {}
+    /**
+     * An Armourer's Workshop skin: its library id ({@code ws:/...} or {@code db:...}) and bare type name
+     * ({@code block}, {@code head}). A skin the payload named but left incomplete is kept with blank
+     * fields, so the object fails as a whole instead of travelling as a blank carrier.
+     */
+    public record SkinRef(String id, String type) {
+        /** Both the id and the type are present: the only skin that may be delivered. */
+        public boolean complete() {
+            return id != null && !id.isBlank() && type != null && !type.isBlank();
+        }
+    }
 
     /** A plain item with no skin and no name; the shape every pre-skin caller and source uses. */
     public ObjetoMC(String id, int cantidad) {
@@ -38,5 +48,28 @@ public record ObjetoMC(String id, int cantidad, SkinRef skin, String name) {
             left -= n;
         }
         return parts;
+    }
+
+    /**
+     * Why a grant must not be delivered at all, or null when it may: a skin object with an incomplete
+     * skin (it would arrive as a blank carrier), or a skin object whose stacks would land past
+     * {@code cap} and be truncated (a partial delivery the Caja would then confirm). Plain items past
+     * the cap keep the old truncation. {@code stacksOf} is how many stacks an object becomes.
+     */
+    public static String skinnedRefusal(List<ObjetoMC> objetos, ToIntFunction<ObjetoMC> stacksOf, int cap) {
+        int total = 0;
+        for (ObjetoMC objeto : objetos) {
+            if (objeto == null) {
+                continue;
+            }
+            if (objeto.skin() != null && !objeto.skin().complete()) {
+                return "object '" + objeto.id() + "' carries an incomplete skin";
+            }
+            total += stacksOf.applyAsInt(objeto);
+            if (objeto.skin() != null && total > cap) {
+                return "skin '" + objeto.skin().id() + "' would fall past the " + cap + "-stack cap";
+            }
+        }
+        return null;
     }
 }
