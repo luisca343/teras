@@ -79,12 +79,12 @@ dependencies {
     compileOnly "com.cinemamod:mcef:${mcef_version}"
     runtimeOnly "com.cinemamod:mcef-neoforge:${mcef_version}"
 
-    // WaterMedia 3.0.0.21 (CurseForge file 8342332) — the media engine behind the PictureFrame
-    // in-world displays: MRL + MediaPlayer + GLEngine (FFMPEG-backed, no VLC install). compileOnly:
-    // the player installs WaterMedia as its own mod (the user runs it for FancyMenu compat), so we
-    // compile against org.watermedia.api.* and it is present at runtime. transitive=false — cursemaven
-    // synthesises the POM from CurseForge relations and would otherwise drag in arbitrary versions.
-    compileOnly("curse.maven:watermedia-869524:8342332") { transitive = false }
+    // Match the WaterMedia JAR used by the Wingull client.
+    if (project.hasProperty('watermediaJar')) {
+        compileOnly files(project.property('watermediaJar'))
+    } else {
+        compileOnly("maven.modrinth:watermedia:FdCZ5Rxq") { transitive = false }
+    }
     // Deliberately NOT on the dev runtime. WaterMedia's CodecsAPI/PlatformAPI/MediaAPI all fail to
     // start under runServer — it wants native FFMPEG binaries unpacked beside a real installation —
     // and the failures abort server startup. Frames have to be tested on a real server.

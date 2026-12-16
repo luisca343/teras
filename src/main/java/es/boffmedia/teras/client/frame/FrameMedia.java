@@ -7,9 +7,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLPaths;
 import org.watermedia.api.media.MRL;
 import org.watermedia.api.media.MediaAPI;
-import org.watermedia.api.media.engines.ALEngine;
 import org.watermedia.api.media.engines.GFXEngine;
-import org.watermedia.api.media.engines.SFXEngine;
 import org.watermedia.api.media.players.MediaPlayer;
 
 import java.util.concurrent.Executor;
@@ -42,8 +40,15 @@ final class FrameMedia {
     /** Drift (ms) tolerated before re-seeking to the shared clock — avoids constant corrections. */
     private static final long SYNC_THRESHOLD_MS = 750L;
 
+    private final net.minecraft.resources.ResourceLocation board;
+
     FrameMedia(String rawUrl) {
         this.rawUrl = rawUrl;
+        // Static bundled signs need neither a decoder nor an OpenAL source.
+        String prefix = "minecraft://wingullroads/";
+        board = rawUrl.matches("minecraft://wingullroads/boards/[a-z_]+[.]png")
+                ? net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("wingullroads", rawUrl.substring(prefix.length()))
+                : null;
     }
 
     /**
@@ -52,6 +57,9 @@ final class FrameMedia {
      * gain for this viewer. Call only on the render thread.
      */
     long texture(boolean playing, boolean loop, int volume, long expectedMs) {
+        if (board != null) {
+            return Minecraft.getInstance().getTextureManager().getTexture(board).getId();
+        }
         if (player == null && !createPlayer(playing, loop)) {
             return 0L;
         }
@@ -111,7 +119,7 @@ final class FrameMedia {
                 retryAfterMs = now + RETRY_COOLDOWN_MS;
                 return false;
             }
-            mrl = MediaAPI.getMRL(resolved);
+            mrl = MediaAPI.mrl(resolved);
         }
         MRL.Status status = mrl.status();
         if (status.failed()) {
@@ -134,7 +142,7 @@ final class FrameMedia {
         Thread renderThread = Thread.currentThread();
         Executor renderThreadEx = FrameGLEngine.renderThreadExecutor();
         Supplier<GFXEngine> gfx = () -> FrameGLEngine.create(renderThread, renderThreadEx);
-        player = MediaAPI.createPlayer(mrl, gfx, audioSupplier());
+        player = MediaAPI.createPlayer(mrl, gfx, MediaAPI::alEngine);
         player.repeat(loop);
         lastLoop = loop;
         if (playing) {
@@ -143,26 +151,6 @@ final class FrameMedia {
             player.startPaused();
         }
         return true;
-    }
-
-    /**
-     * An OpenAL audio engine for sources that carry sound (never for a static image, which would
-     * waste an AL source). Built eagerly and guarded: if OpenAL is unavailable the frame just plays
-     * silently rather than failing the whole player.
-     */
-    private Supplier<SFXEngine> audioSupplier() {
-        boolean hasSound = mrl.videoSource() != null || mrl.audioSource() != null;
-        if (!hasSound) {
-            return null;
-        }
-        ALEngine engine;
-        try {
-            engine = ALEngine.buildDefault();
-        } catch (Throwable t) {
-            Teras.LOGGER.warn("Frame audio engine unavailable for {}; playing silent: {}", rawUrl, t.toString());
-            return null;
-        }
-        return () -> engine;
     }
 
     private void syncState(boolean playing, boolean loop, int volume) {
@@ -204,8 +192,13 @@ final class FrameMedia {
                     .replace("$(uuid)", mc.player.getStringUUID());
         }
         if (url.startsWith("minecraft://")) {
-            String gameDir = FMLPaths.GAMEDIR.get().toAbsolutePath().toString().replace("\\", "/");
-            url = "file:///" + gameDir + "/" + url.substring("minecraft://".length());
+            try {
+                var root = FMLPaths.GAMEDIR.get().toRealPath();
+                var file = root.resolve(url.substring("minecraft://".length())).toRealPath();
+                return file.startsWith(root) ? file.toUri().toASCIIString() : null;
+            } catch (java.io.IOException | java.nio.file.InvalidPathException ex) {
+                return null;
+            }
         }
         return url;
     }
