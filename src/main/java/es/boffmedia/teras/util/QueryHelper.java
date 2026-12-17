@@ -44,6 +44,20 @@ public final class QueryHelper {
     private static final Map<QueryType, Handler> HANDLERS = new EnumMap<>(QueryType.class);
 
     static {
+        HANDLERS.put(QueryType.OPEN_GARAGE, (json, raw, cb) -> Minecraft.getInstance().execute(() -> {
+            if (Minecraft.getInstance().screen instanceof es.boffmedia.teras.client.gui.PantallaSmartRotom phone) {
+                phone.openGarage();
+                cb.success(SUCCESS);
+            } else cb.failure(409, "Abre SmartRotom");
+        }));
+        HANDLERS.put(QueryType.ROAD_MAP_GET, (json, raw, cb) -> roadMap("", cb));
+        HANDLERS.put(QueryType.ROAD_MAP_APPLY, (json, raw, cb) -> {
+            if (!json.has("edit") || !json.get("edit").isJsonObject()) {
+                cb.failure(400, "Invalid road edit");
+                return;
+            }
+            roadMap(json.get("edit").toString(), cb);
+        });
         HANDLERS.put(QueryType.GET_PLAYERS, (json, raw, cb) -> handleGetPlayers(cb));
         HANDLERS.put(QueryType.CHAT_MESSAGE, (json, raw, cb) -> {
             es.boffmedia.teras.net.TerasNet.sendChatToServer(raw);
@@ -77,6 +91,24 @@ public final class QueryHelper {
         // can trade the result for an in-game session that was verified rather than asserted.
         HANDLERS.put(QueryType.MC_JOIN_SERVER, (json, raw, cb) ->
                 es.boffmedia.teras.client.auth.MinecraftJoinQueries.handleJoinServer(json, cb));
+        // SmartRotom garage and route (CONTRATO.md). Each answers once, on the game thread.
+        HANDLERS.put(QueryType.ROAD_CAPABILITIES, (json, raw, cb) ->
+                roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.capabilities(), false));
+        HANDLERS.put(QueryType.ROAD_GARAGE_GET, (json, raw, cb) ->
+                roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.garage(), false));
+        HANDLERS.put(QueryType.ROAD_MARK_SET, (json, raw, cb) ->
+                roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.markSet(json), false));
+        // Preview and start need the GPS network loaded (and current), which only a running route keeps fresh.
+        HANDLERS.put(QueryType.ROAD_ROUTE_PREVIEW, (json, raw, cb) -> Minecraft.getInstance().execute(() ->
+                es.boffmedia.teras.client.roads.RoadGps.withNetwork(destinationVersion(json),
+                        () -> roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.preview(json), false))));
+        HANDLERS.put(QueryType.ROAD_ROUTE_START, (json, raw, cb) -> Minecraft.getInstance().execute(() ->
+                es.boffmedia.teras.client.roads.RoadGps.withNetwork(null,
+                        () -> roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.start(json), true))));
+        HANDLERS.put(QueryType.ROAD_ROUTE_STATE, (json, raw, cb) ->
+                roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.routeState(), false));
+        HANDLERS.put(QueryType.ROAD_ROUTE_STOP, (json, raw, cb) ->
+                roadOp(cb, () -> es.boffmedia.teras.client.roads.RoadPhoneApi.stop(json), false));
         HANDLERS.put(QueryType.DAR_CAJA, QueryHelper::handleDarCaja);
         HANDLERS.put(QueryType.SET_CALL, QueryHelper::handleSetCall);
         // Async: the server removes this player from any voice group and replies under the id.
@@ -103,6 +135,38 @@ public final class QueryHelper {
         });
     }
 
+    /**
+     * Runs a SmartRotom road operation on the game thread and answers once. A domain refusal is a 409 with its
+     * stable code; any other failure is reported as bad_request. A successful start closes the phone after answering.
+     */
+    /** The network version a node destination was chosen from, or null. */
+    private static String destinationVersion(JsonObject json) {
+        try {
+            JsonObject d = json.getAsJsonObject("destination");
+            return d != null && d.has("version") && d.get("version").isJsonPrimitive() ? d.get("version").getAsString() : null;
+        } catch (RuntimeException invalid) {
+            return null;
+        }
+    }
+
+    private static void roadOp(JsQueryCallback cb, java.util.function.Supplier<JsonObject> op, boolean closePhone) {
+        Minecraft.getInstance().execute(() -> {
+            final JsonObject answer;
+            try {
+                answer = op.get();
+            } catch (es.boffmedia.teras.client.roads.RoadPhoneApi.Refused refused) {
+                cb.failure(409, refused.code);
+                return;
+            } catch (RuntimeException failure) {
+                Teras.LOGGER.error("Road query failed", failure);
+                cb.failure(409, "bad_request");
+                return;
+            }
+            cb.success(answer.toString());
+            if (closePhone) Minecraft.getInstance().setScreen(null);
+        });
+    }
+
     /** The {@code source} of a darCaja query, or {@code null} if absent or not a plain string. */
     static String readSource(JsonObject json) {
         JsonElement source = json.get("source");
@@ -124,6 +188,16 @@ public final class QueryHelper {
             }
         }
         return ids;
+    }
+
+    // Optional client integration. Only the server can authorize an edit.
+    private static void roadMap(String edit, JsQueryCallback cb) {
+        if (edit.length() > 2000) {
+            cb.failure(413, "Road edit too large");
+            return;
+        }
+        Minecraft.getInstance().execute(() ->
+            es.boffmedia.teras.client.roads.RoadNetwork.request(edit, cb::success, cb::failure));
     }
 
     public static boolean handleQuery(CefBrowser browser, long id, String query,

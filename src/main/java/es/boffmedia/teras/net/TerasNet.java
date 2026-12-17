@@ -64,6 +64,10 @@ public final class TerasNet {
                 (payload, context) -> es.boffmedia.teras.client.ClientNetHandler.onRegionBanner(payload, context));
         registrar.playToClient(RegionSyncPayload.TYPE, RegionSyncPayload.STREAM_CODEC,
                 (payload, context) -> es.boffmedia.teras.client.ClientNetHandler.onRegionSync(payload, context));
+        event.registrar("1").optional().playToClient(es.boffmedia.teras.karts.vehicle.RoadGarageSync.Update.TYPE,
+                es.boffmedia.teras.karts.vehicle.RoadGarageSync.Update.CODEC,
+                (payload, context) -> context.enqueueWork(() ->
+                        es.boffmedia.teras.client.roads.RoadParking.receive(payload.json())));
         registrar.playToClient(GpsPayload.TYPE, GpsPayload.STREAM_CODEC,
                 (payload, context) -> es.boffmedia.teras.client.ClientNetHandler.onGps(payload, context));
         registrar.playToClient(RaceHudPayload.TYPE, RaceHudPayload.STREAM_CODEC,

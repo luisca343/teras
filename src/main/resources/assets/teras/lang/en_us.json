@@ -186,5 +186,18 @@
   "subtitles.teras.taser": "Taser discharges",
   "subtitles.teras.latigo_numeril": "Whip cracks",
   "death.attack.teras.taser": "%1$s was electrocuted",
-  "death.attack.teras.taser.player": "%1$s was electrocuted by %2$s"
+  "death.attack.teras.taser.player": "%1$s was electrocuted by %2$s",
+  "teras.roads.hud.state.waiting": "GPS on hold",
+  "teras.roads.hud.state.noRoute": "No route",
+  "teras.roads.hud.state.closed": "Road closed",
+  "teras.roads.hud.state.offRoad": "Get near the road",
+  "teras.roads.hud.state.arrived": "Arrived",
+  "teras.roads.hud.state.walk": "Continue on foot",
+  "teras.roads.hud.maneuver.straight": "Straight on",
+  "teras.roads.hud.maneuver.left": "Turn left",
+  "teras.roads.hud.maneuver.right": "Turn right",
+  "teras.roads.hud.maneuver.turnAround": "U-turn",
+  "teras.roads.hud.maneuver.roundabout": "Roundabout, exit %1$s",
+  "teras.roads.hud.maneuver.arrive": "Destination"
+
 }

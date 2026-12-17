@@ -36,6 +36,19 @@ public class TerasJourneyMapPlugin implements IClientPlugin {
     public void initialize(IClientAPI api) {
         this.api = api;
         instance = this;
+        es.boffmedia.teras.client.roads.RoadParking.onMarker(RouteDrawer::park);
+        es.boffmedia.teras.client.roads.RoadGps.onRoute(RouteDrawer::drawRoad);
+        journeymap.api.v2.common.event.FullscreenEventRegistry.FULLSCREEN_POPUP_MENU_EVENT.subscribe(
+                Teras.MOD_ID, event -> {
+                    var mc = net.minecraft.client.Minecraft.getInstance();
+                    if (mc.level == null || mc.level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
+                    event.getPopupMenu().addMenuItemScreen("GPS · Destinos",
+                            new es.boffmedia.teras.client.roads.RoadPhone(mc.screen, true));
+                    if (es.boffmedia.teras.client.roads.RoadGps.active()) {
+                        event.getPopupMenu().addMenuItem("GPS · Detener ruta",
+                                pos -> es.boffmedia.teras.client.roads.RoadGps.stop());
+                    }
+                });
         // The login sync may have landed before JourneyMap initialized, so draw once immediately.
         ClientRegionStore.addListener(RegionMapDrawer::refresh);
         RegionMapDrawer.refresh();

@@ -20,6 +20,9 @@ enum QueryType {
     GET_USER_DATA,
     GET_WAYPOINTS,
     OPEN_PC,
+    OPEN_GARAGE,
+    ROAD_MAP_GET,
+    ROAD_MAP_APPLY,
     GET_SPAWNS,
     SET_CALL,
     LEAVE_CALL,
@@ -34,7 +37,14 @@ enum QueryType {
     SET_FLASHLIGHT,
     GET_PLAYER_POSITION,
     /** Mojang identity handshake, step 2. See {@code client.auth.MinecraftJoinQueries}. */
-    MC_JOIN_SERVER;
+    MC_JOIN_SERVER,
+    ROAD_CAPABILITIES,
+    ROAD_GARAGE_GET,
+    ROAD_MARK_SET,
+    ROAD_ROUTE_PREVIEW,
+    ROAD_ROUTE_START,
+    ROAD_ROUTE_STATE,
+    ROAD_ROUTE_STOP;
 
     /** Normalized constant name -> constant. Built once; the enum is fixed at class-load. */
     private static final Map<String, QueryType> BY_NORMALIZED_NAME = new HashMap<>();

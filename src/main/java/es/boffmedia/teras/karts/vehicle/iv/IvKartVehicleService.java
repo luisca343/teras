@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The only class in Teras allowed to import {@code minecrafttransportsimulator.*} or
+ * Apart from the optional client mixin shadowing IV’s translation vector, the only class importing {@code minecrafttransportsimulator.*} or
  * {@code mcinterface1211.*} — same isolation rule as {@code WorldEditBridge} and the battle
  * providers. Callers reach it through {@code KartVehicles.get()}, which constructs it only behind a
  * {@code ModList.isLoaded("mts")} guard, so it never links on a server without Immersive Vehicles.
@@ -44,6 +44,82 @@ import java.util.Optional;
  * karts, and a chunk unload or an admin {@code /kill} must not break a running race.</p>
  */
 public final class IvKartVehicleService implements KartVehicleService {
+    /** Called only on IV's client reconciliation branch. Never touch motion, Y, rotation or packets. */
+    public static void smoothCamaro(Object vehicle, Point3D correction) {
+        if (!(vehicle instanceof EntityVehicleF_Physics car) || car.definition == null
+                || !"oamp".equals(car.definition.packID) || !"camaro".equals(car.definition.systemName)
+                || Math.abs(car.speedFactor - .15) > .0001) return;
+        double scale = es.boffmedia.teras.karts.vehicle.RoadCorrection.scale(correction.x, correction.z);
+        correction.x *= scale;
+        correction.z *= scale;
+    }
+
+    /** Apply once per pack load on both logical sides. IV uses this coefficient for torque and fuel. */
+    public static synchronized void tuneRoadEngine() {
+        var item = PackParser.getItem("oamp", "enginecamarov8");
+        if (item != null && item.definition instanceof minecrafttransportsimulator.jsondefs.JSONPart part
+                && part.engine != null && part.engine.fuelConsumption == 1.4f
+                && Math.abs(ConfigSystem.settings.general.carSpeedFactor.value - 0.15) < .001) {
+            part.engine.fuelConsumption = .94f;
+            Teras.LOGGER.info("Wingull Dev: Camaro V8 coefficient 1.40 -> 0.94");
+        }
+    }
+
+    public static es.boffmedia.teras.karts.vehicle.RoadDrive snapshot(net.minecraft.world.entity.Entity rider) {
+        if (!(rider.getVehicle() instanceof BuilderEntityLinkedSeat seat)
+                || !(seat.entity instanceof APart part) || part.vehicleOn == null) return null;
+        if (!(part instanceof PartSeat driver) || driver.placementDefinition == null
+                || !driver.placementDefinition.isController) return null;
+        return describe(part.vehicleOn);
+    }
+
+    private static es.boffmedia.teras.karts.vehicle.RoadDrive describe(EntityVehicleF_Physics car) {
+        if (!"oamp".equals(car.definition.packID)) return null;
+        String name = switch (car.definition.systemName) {
+            case "vwbus" -> "Hippo";
+            case "escargot" -> "Escargot";
+            case "camaro" -> "Camaro";
+            default -> null;
+        };
+        if (name == null || car.engines.isEmpty()) return null;
+        var engine = car.engines.iterator().next();
+        var heading = new Point3D(0,0,1).rotate(car.orientation);
+        return new es.boffmedia.teras.karts.vehicle.RoadDrive(car.uniqueUUID,name,
+            (int)engine.currentGearVar.currentValue, Math.round(car.fuelTank.getFluidLevel()),
+            car.damageVar.currentValue,car.position.x,car.position.z,
+            Math.hypot(car.motion.x,car.motion.z)*car.speedFactor*72,heading.x,heading.z);
+    }
+
+
+    // IV 25 exposes the name but only stores the UUID privately. Never call bindKey:
+    // on an unbound vehicle it would assign ownership to the caller.
+    private static class KeyOwner {
+        static final java.lang.reflect.Field FIELD = find();
+        static java.lang.reflect.Field find() {
+            try {
+                var f = Class.forName("minecrafttransportsimulator.entities.instances.AEntityVehicleD_Moving")
+                        .getDeclaredField("keyOwnerID");
+                if (f.trySetAccessible()) return f;
+            } catch (ReflectiveOperationException | RuntimeException ignored) {}
+            Teras.LOGGER.warn("IV key UUID unavailable, disabling owned vehicle sync");
+            return null;
+        }
+    }
+
+    public static Map<java.util.UUID, es.boffmedia.teras.karts.vehicle.RoadGarage.Entry> loadedCars(ServerLevel level) {
+        var result = new LinkedHashMap<java.util.UUID, es.boffmedia.teras.karts.vehicle.RoadGarage.Entry>();
+        if (KeyOwner.FIELD == null) return result;
+        for (var car : WrapperWorld.getWrapperFor(level).getEntitiesOfType(EntityVehicleF_Physics.class)) {
+            if (!car.isValid || car.ticksExisted < 5) continue;
+            var drive = describe(car);
+            if (drive == null) continue;
+            try {
+                result.put(car.uniqueUUID, new es.boffmedia.teras.karts.vehicle.RoadGarage.Entry(
+                        (java.util.UUID) KeyOwner.FIELD.get(car), drive));
+            } catch (IllegalAccessException ignored) { return Map.of(); }
+        }
+        return result;
+    }
 
     @Override
     public boolean available() {

@@ -186,5 +186,18 @@
   "subtitles.teras.taser": "Descarga del táser",
   "subtitles.teras.latigo_numeril": "Chasquido de látigo",
   "death.attack.teras.taser": "%1$s murió electrocutado",
-  "death.attack.teras.taser.player": "%2$s electrocutó a %1$s"
+  "death.attack.teras.taser.player": "%2$s electrocutó a %1$s",
+  "teras.roads.hud.state.waiting": "GPS en espera",
+  "teras.roads.hud.state.noRoute": "Sin ruta",
+  "teras.roads.hud.state.closed": "Tramo cerrado",
+  "teras.roads.hud.state.offRoad": "Acércate a la vía",
+  "teras.roads.hud.state.arrived": "Has llegado",
+  "teras.roads.hud.state.walk": "Continúa a pie",
+  "teras.roads.hud.maneuver.straight": "Recto",
+  "teras.roads.hud.maneuver.left": "Izquierda",
+  "teras.roads.hud.maneuver.right": "Derecha",
+  "teras.roads.hud.maneuver.turnAround": "Cambia de sentido",
+  "teras.roads.hud.maneuver.roundabout": "Rotonda, %1$sª salida",
+  "teras.roads.hud.maneuver.arrive": "Destino"
+
 }

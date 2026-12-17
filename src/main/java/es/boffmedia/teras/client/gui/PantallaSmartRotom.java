@@ -86,6 +86,10 @@ public class PantallaSmartRotom extends Screen {
         super.onClose();
     }
 
+    public void openGarage() {
+        minecraft.setScreen(new es.boffmedia.teras.client.roads.RoadPhone(this, false));
+    }
+
     // ---------------- Mouse ----------------
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {

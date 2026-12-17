@@ -1,0 +1,96 @@
+{
+  "fixture": "red-ensayo",
+  "fixtureVersion": 2,
+  "about": "Red sintética de los pases 80 y 81. Valores de ensayo en bloques. No construir en el mundo compartido. fixtureVersion identifica este ejemplo; view.version imita el campo de la red en juego y no se compara entre ambos. Documentación y croquis en examples/red-ensayo.md.",
+  "view": {
+    "version": "ensayo-1",
+    "nodes": [
+      {"cell": {"x": 0, "z": 40}, "label": "Sur", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+      {"cell": {"x": 0, "z": 0}, "label": "Cruce 0,0", "group": "circle", "code": "", "road": "circle", "advertised": false, "junctionType": "roundabout"},
+      {"cell": {"x": 40, "z": 0}, "label": "Puente", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+      {"cell": {"x": 0, "z": -60}, "label": "Villa", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+      {"cell": {"x": 40, "z": -60}, "label": "Mirador", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""}
+    ],
+    "links": [
+      {"a": 0, "b": 1, "length": 40, "closed": false, "broken": false, "path": [0, 40, 0, 20, 0, 0]},
+      {"a": 1, "b": 2, "length": 40, "closed": false, "broken": false, "path": [0, 0, 20, 0, 40, 0]},
+      {"a": 1, "b": 3, "length": 60, "closed": false, "broken": false, "path": [0, 0, 0, -30, 0, -60]},
+      {"a": 2, "b": 4, "length": 60, "closed": false, "broken": false, "path": [40, 0, 40, -30, 40, -60]},
+      {"a": 4, "b": 3, "length": 40, "closed": false, "broken": false, "path": [40, -60, 20, -60, 0, -60]}
+    ]
+  },
+  "publicNodes": [
+    {"cell": {"x": 0, "z": 40}, "label": "Sur", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+    {"cell": {"x": 0, "z": 0}, "label": "", "group": "", "code": "", "road": "", "advertised": false, "junctionType": "roundabout"},
+    {"cell": {"x": 40, "z": 0}, "label": "Puente", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+    {"cell": {"x": 0, "z": -60}, "label": "Villa", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+    {"cell": {"x": 40, "z": -60}, "label": "Mirador", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""}
+  ],
+  "isolated": {"cell": {"x": 200, "z": 200}, "label": "Aislado", "group": "", "code": "", "road": "", "advertised": true, "junctionType": ""},
+  "states": [
+    {
+      "id": "abierta",
+      "closed": [], "broken": [],
+      "trips": [
+        {"from": 0, "to": 3, "distance": 100, "nodes": [[0, 1, 3]]},
+        {"from": 3, "to": 0, "distance": 100, "nodes": [[3, 1, 0]]},
+        {"from": 0, "to": 0, "distance": 0, "nodes": [[0]]},
+        {"from": 1, "to": 3, "distance": 60, "nodes": [[1, 3]]},
+        {"from": 0, "to": 4, "distance": 140, "nodes": [[0, 1, 2, 4], [0, 1, 3, 4]]},
+        {"from": 0, "to": "isolated", "distance": null},
+        {"from": "isolated", "to": 0, "distance": null}
+      ],
+      "panels": [
+        {"hub": 1, "face": "s", "rows": [["right", "Puente", 40], ["straight", "Villa", 60]]},
+        {"hub": 1, "face": "e", "rows": [["left", "Sur", 40], ["right", "Villa", 60]]}
+      ]
+    },
+    {
+      "id": "rc-cerrado",
+      "closed": [2], "broken": [],
+      "trips": [
+        {"from": 0, "to": 3, "distance": 180, "nodes": [[0, 1, 2, 4, 3]]},
+        {"from": 3, "to": 0, "distance": 180, "nodes": [[3, 4, 2, 1, 0]]},
+        {"from": 1, "to": 3, "distance": 140, "nodes": [[1, 2, 4, 3]]}
+      ],
+      "panels": [
+        {"hub": 1, "face": "s", "rows": [["right", "Puente", 40]]}
+      ]
+    },
+    {
+      "id": "rc-reabierto-roto",
+      "closed": [], "broken": [2],
+      "trips": [
+        {"from": 0, "to": 3, "distance": 180, "nodes": [[0, 1, 2, 4, 3]]}
+      ],
+      "panels": [
+        {"hub": 1, "face": "s", "rows": [["right", "Puente", 40]]}
+      ]
+    },
+    {
+      "id": "rc-roto-bd-roto",
+      "closed": [], "broken": [2, 3],
+      "trips": [
+        {"from": 0, "to": 3, "distance": null},
+        {"from": 0, "to": 2, "distance": 80, "nodes": [[0, 1, 2]]}
+      ],
+      "panels": [
+        {"hub": 1, "face": "s", "rows": [["right", "Puente", 40]]}
+      ]
+    }
+  ],
+  "roundabout": {
+    "about": "GPS-02. Circulación a la derecha: vista desde arriba con el norte arriba, giro antihorario. Desde Sur (0,40) se cruza primero el brazo este (Puente) y después el norte (Villa). Las salidas se cuentan desde la llegada, sin incluirla, también un brazo cerrado o roto lejos del cruce. Los casos valen igual para operador y jugador. La guía resta 13 bloques de radio a la distancia hasta la rotonda.",
+    "cases": [
+      {"id": "villa", "at": [0, 40], "to": 3, "say": "Rotonda · 2ª salida en 27 m", "detail": "Hacia Villa", "remaining": 100},
+      {"id": "puente", "at": [0, 40], "to": 2, "say": "Rotonda · 1ª salida en 27 m", "detail": "Hacia Puente", "remaining": 80},
+      {"id": "villa-rb-cerrado", "closed": [1], "at": [0, 40], "to": 3, "say": "Rotonda · 2ª salida en 27 m", "detail": "Hacia Villa", "remaining": 100},
+      {"id": "villa-rb-roto", "broken": [1], "at": [0, 40], "to": 3, "say": "Rotonda · 2ª salida en 27 m", "detail": "Hacia Villa", "remaining": 100},
+      {"id": "regreso", "at": [0, -60], "to": 0, "say": "Rotonda · 1ª salida en 47 m", "detail": "Hacia Sur", "remaining": 100}
+    ],
+    "compat": {
+      "about": "Servidor anterior sin junctionType: el operador conserva el grupo circle y se numera. Sin dato fiable se indica dirección y destino sin número.",
+      "villaWithoutData": {"at": [0, 40], "to": 3, "say": "Recto en 40 m", "detail": "Hacia Villa", "remaining": 100}
+    }
+  }
+}

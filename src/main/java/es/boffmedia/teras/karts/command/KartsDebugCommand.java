@@ -1,11 +1,13 @@
 package es.boffmedia.teras.karts.command;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import es.boffmedia.teras.karts.vehicle.KartSpec;
+import es.boffmedia.teras.karts.vehicle.RoadFleet;
 import es.boffmedia.teras.karts.vehicle.KartVehicleService;
 import es.boffmedia.teras.karts.vehicle.KartVehicles;
 import es.boffmedia.teras.karts.vehicle.VehicleItemRef;
@@ -45,6 +47,14 @@ public final class KartsDebugCommand {
     static void contribute(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("debug")
                 .requires(source -> source.hasPermission(KartsCommand.PERMISSION_DEBUG))
+                .then(Commands.literal("medir")
+                        .then(Commands.argument("referencia", IntegerArgumentType.integer(0, 300))
+                                .executes(ctx -> RoadMeterHud.start(ctx.getSource().getPlayerOrException(),
+                                        IntegerArgumentType.getInteger(ctx, "referencia")))))
+                .then(Commands.literal("carretera")
+                        .then(Commands.argument("modelo", StringArgumentType.word())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(RoadFleet.PRESETS.keySet(), builder))
+                                .executes(KartsDebugCommand::roadVehicle)))
                 .then(Commands.literal("modelos")
                         .executes(KartsDebugCommand::listModels))
                 .then(Commands.literal("spawn")
@@ -63,6 +73,39 @@ public final class KartsDebugCommand {
                         .executes(KartsDebugCommand::remove))
                 .then(Commands.literal("carrera")
                         .executes(KartsDebugCommand::raceDiagnostics)));
+    }
+
+    private static int roadVehicle(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        var source = context.getSource();
+        var player = source.getPlayerOrException();
+        var service = KartVehicles.get();
+        if (!requireIv(context, service)) return 0;
+        var preset = RoadFleet.PRESETS.get(StringArgumentType.getString(context, "modelo"));
+        if (preset == null || !service.isInstalled(preset.model())) {
+            source.sendFailure(Component.literal("Modelo de carretera no disponible."));
+            return 0;
+        }
+        var previous = LAST_SPAWNED.get(player.getUUID());
+        if (previous != null && service.exists(previous)) {
+            source.sendFailure(Component.literal("Ya tienes un vehículo de prueba activo."));
+            return 0;
+        }
+        var car = service.spawn(player.serverLevel(), preset, player, player.getX(), player.getY(),
+                player.getZ(), player.getYRot());
+        if (car.isEmpty()) {
+            source.sendFailure(Component.literal("No se pudo crear el coche."));
+            return 0;
+        }
+        var ref = car.get();
+        if (service.loadoutOf(ref).filter(actual -> RoadFleet.matches(preset, actual)).isEmpty()) {
+            service.remove(ref);
+            source.sendFailure(Component.literal("Faltan piezas del modelo. Revisa el pack instalado."));
+            return 0;
+        }
+        service.freeze(ref);
+        LAST_SPAWNED.put(player.getUUID(), ref);
+        source.sendSuccess(() -> Component.literal("Coche preparado. Usa /karts debug sentar y /karts debug soltar."), false);
+        return 1;
     }
 
     private static int listModels(CommandContext<CommandSourceStack> context) {

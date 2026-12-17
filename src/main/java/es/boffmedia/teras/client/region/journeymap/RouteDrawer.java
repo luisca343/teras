@@ -33,6 +33,40 @@ public final class RouteDrawer {
 
     /** The last route we drew, kept so we can clear it before drawing a new one. */
     private static PolygonOverlay currentRoute;
+    private static PolygonOverlay parking;
+    static boolean park(es.boffmedia.teras.karts.vehicle.RoadDrive car) {
+        var plugin = TerasJourneyMapPlugin.instance();
+        if (plugin == null || plugin.api() == null) return false;
+        try {
+            if (parking != null) plugin.api().remove(parking);
+            parking = null;
+            if (car == null) return true;
+            int x=(int)Math.floor(car.x()), z=(int)Math.floor(car.z());
+            var outline=List.of(new BlockPos(x-5,64,z),new BlockPos(x,64,z-5),
+                    new BlockPos(x+5,64,z),new BlockPos(x,64,z+5));
+            var style=new ShapeProperties().setStrokeColor(0xffffff).setStrokeWidth(2f)
+                .setFillColor(0x00b993).setFillOpacity(.95f);
+            parking=new PolygonOverlay(Teras.MOD_ID,Level.OVERWORLD,style,new MapPolygon(outline));
+            parking.setTitle("P · "+car.model());
+            parking.setLabel("P · "+car.model());
+            parking.setActiveUIs(Context.UI.Minimap,Context.UI.Fullscreen);
+            plugin.api().show(parking);
+            return true;
+        } catch (Exception ex) { Teras.LOGGER.warn("Parking marker",ex); return false; }
+    }
+    private static List<es.boffmedia.teras.client.roads.RoadNavigator.Cell> previous = List.of();
+    static void drawRoad(List<es.boffmedia.teras.client.roads.RoadNavigator.Cell> points) {
+        if (points.isEmpty()) {
+            if (!previous.isEmpty()) clearRoute();
+            previous = List.of();
+            return;
+        }
+        if (previous.equals(points) && currentRoute != null) return;
+        var plugin = TerasJourneyMapPlugin.instance();
+        if (plugin == null) return;
+        previous = List.copyOf(points);
+        drawRoute(plugin.api(), points.stream().map(p -> new double[]{p.x(), p.z()}).toList());
+    }
 
     /** Removes the currently drawn route overlay, if any. */
     public static void clearRoute() {
@@ -90,7 +124,7 @@ public final class RouteDrawer {
                 Teras.MOD_ID, Level.OVERWORLD, props, new MapPolygon(outline));
         overlay.setTitle("Ruta");
         overlay.setLabel("Ruta");
-        overlay.setActiveUIs(Context.UI.Minimap, Context.UI.Fullscreen, Context.UI.Webmap);
+        overlay.setActiveUIs(Context.UI.Minimap, Context.UI.Fullscreen);
 
         try {
             jmAPI.show(overlay);

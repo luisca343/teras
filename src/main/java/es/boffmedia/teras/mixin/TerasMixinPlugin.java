@@ -41,6 +41,7 @@ public class TerasMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (targetClassName.startsWith("minecrafttransportsimulator.")) return loaded("mts");
         if (targetClassName.startsWith("net.minecraft.")) {
             return true;
         }
