@@ -4,7 +4,7 @@
   "package": "es.boffmedia.teras.mixin",
   "plugin": "es.boffmedia.teras.mixin.TerasMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["RoadSteeringMixin", "RoadCorrectionMixin"],
+  "client": ["RoadSteeringMixin", "RoadCorrectionMixin", "WorldEditCuiReadyMixin"],
   "mixins": [
     "BattleLogMixin",
     "CnpcDialogMixin",
