@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/peluche_zombie"
+    },
+    "facing=east": {
+      "model": "teras:block/peluche_zombie",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "teras:block/peluche_zombie",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "teras:block/peluche_zombie",
+      "y": 270
+    }
+  }
+}

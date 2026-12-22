@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/peluche_creeper",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.0,
+        0.908,
+        0
+      ],
+      "scale": [
+        0.867,
+        0.867,
+        0.867
+      ]
+    }
+  }
+}

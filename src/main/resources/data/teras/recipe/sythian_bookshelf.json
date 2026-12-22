@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bookshelf",
+  "pattern": [
+    "###",
+    "LLL",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:sythian_planks"
+    },
+    "L": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "id": "teras:sythian_bookshelf",
+    "count": 1
+  }
+}

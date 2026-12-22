@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/peluche_alex",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.501,
+        0.651,
+        0
+      ],
+      "scale": [
+        0.787,
+        0.787,
+        0.787
+      ]
+    }
+  }
+}

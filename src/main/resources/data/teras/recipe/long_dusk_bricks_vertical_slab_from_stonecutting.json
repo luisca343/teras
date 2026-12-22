@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdeco"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createdeco:long_dusk_bricks"
+  },
+  "result": {
+    "id": "teras:long_dusk_bricks_vertical_slab",
+    "count": 2
+  }
+}

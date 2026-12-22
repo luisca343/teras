@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:shiny_chiseled_therium"
+    }
+  },
+  "result": {
+    "id": "teras:shiny_chiseled_therium_slab",
+    "count": 6
+  }
+}

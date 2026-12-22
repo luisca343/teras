@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_door",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:green_enchanted_planks"
+    }
+  },
+  "result": {
+    "id": "teras:green_enchanted_door",
+    "count": 3
+  }
+}

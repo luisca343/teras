@@ -1,0 +1,1505 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/peluche/nef_cara",
+    "nef_cara": "teras:block/peluche/nef_cara",
+    "nef_piel": "teras:block/peluche/nef_piel",
+    "nef_ropa": "teras:block/peluche/nef_ropa",
+    "nef_pierna": "teras:block/peluche/nef_pierna",
+    "nef_bota": "teras:block/peluche/nef_bota",
+    "nef_manga": "teras:block/peluche/nef_manga",
+    "nef_mano": "teras:block/peluche/nef_mano",
+    "nef_boton": "teras:block/peluche/nef_boton",
+    "nef_brillo": "teras:block/peluche/nef_brillo",
+    "nef_nariz": "teras:block/peluche/nef_nariz",
+    "nef_correa": "teras:block/peluche/nef_correa"
+  },
+  "elements": [
+    {
+      "name": "nef_cara block",
+      "from": [
+        4.0,
+        6.0,
+        4.4
+      ],
+      "to": [
+        12.0,
+        13.0,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_cara",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        },
+        "down": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_piel board",
+      "from": [
+        4.6,
+        13.0,
+        5.0
+      ],
+      "to": [
+        11.4,
+        13.6,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.6,
+            2.4,
+            11.4,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.6,
+            2.4,
+            11.4,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.0,
+            2.4,
+            11.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.0,
+            2.4,
+            11.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.6,
+            5.0,
+            11.4,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_piel board",
+      "from": [
+        3.5,
+        7.0,
+        5.2
+      ],
+      "to": [
+        4.0,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_piel",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_piel",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "nef_piel board",
+      "from": [
+        12.0,
+        7.0,
+        5.2
+      ],
+      "to": [
+        12.5,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_piel",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_piel",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#nef_piel",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "nef_piel board",
+      "from": [
+        4.8,
+        7.0,
+        11.6
+      ],
+      "to": [
+        11.2,
+        12.2,
+        12.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.8,
+            3.8,
+            11.2,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_piel",
+          "uv": [
+            3.9,
+            3.8,
+            4.4,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_piel",
+          "uv": [
+            11.6,
+            3.8,
+            12.1,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.8,
+            11.6,
+            11.2,
+            12.1
+          ]
+        },
+        "down": {
+          "texture": "#nef_piel",
+          "uv": [
+            4.8,
+            3.9,
+            11.2,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_ropa block",
+      "from": [
+        5.2,
+        1.2,
+        6.0
+      ],
+      "to": [
+        10.8,
+        6.0,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_ropa",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#nef_ropa",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#nef_ropa",
+          "uv": [
+            5.6,
+            10.0,
+            10.0,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#nef_ropa",
+          "uv": [
+            6.0,
+            10.0,
+            10.4,
+            14.8
+          ]
+        },
+        "down": {
+          "texture": "#nef_ropa",
+          "uv": [
+            5.2,
+            5.6,
+            10.8,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_ropa block",
+      "from": [
+        4.8,
+        1.0,
+        6.6
+      ],
+      "to": [
+        11.2,
+        4.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_ropa",
+          "uv": [
+            4.8,
+            12.0,
+            11.2,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_ropa",
+          "uv": [
+            4.8,
+            12.0,
+            11.2,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_ropa",
+          "uv": [
+            6.0,
+            12.0,
+            9.4,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_ropa",
+          "uv": [
+            6.6,
+            12.0,
+            10.0,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_ropa",
+          "uv": [
+            4.8,
+            6.6,
+            11.2,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#nef_ropa",
+          "uv": [
+            4.8,
+            6.0,
+            11.2,
+            9.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_pierna block",
+      "from": [
+        4.4,
+        0.0,
+        3.6
+      ],
+      "to": [
+        7.4,
+        2.6,
+        7.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#nef_pierna",
+          "uv": [
+            4.4,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            12.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_pierna",
+          "uv": [
+            3.6,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_pierna",
+          "uv": [
+            4.4,
+            3.6,
+            7.4,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#nef_pierna",
+          "uv": [
+            4.4,
+            8.6,
+            7.4,
+            12.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "nef_bota board",
+      "from": [
+        4.2,
+        -0.02,
+        1.8
+      ],
+      "to": [
+        7.6,
+        0.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_bota",
+          "uv": [
+            8.4,
+            0.0,
+            11.8,
+            0.02
+          ]
+        },
+        "south": {
+          "texture": "#nef_bota",
+          "uv": [
+            4.2,
+            0.0,
+            7.6,
+            0.02
+          ]
+        },
+        "east": {
+          "texture": "#nef_bota",
+          "uv": [
+            12.2,
+            0.0,
+            14.2,
+            0.02
+          ]
+        },
+        "west": {
+          "texture": "#nef_bota",
+          "uv": [
+            1.8,
+            0.0,
+            3.8,
+            0.02
+          ]
+        },
+        "down": {
+          "texture": "#nef_bota",
+          "uv": [
+            4.2,
+            12.2,
+            7.6,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_bota block",
+      "from": [
+        4.2,
+        0.0,
+        1.8
+      ],
+      "to": [
+        7.6,
+        3.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_bota",
+          "uv": [
+            8.4,
+            13.0,
+            11.8,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_bota",
+          "uv": [
+            4.2,
+            13.0,
+            7.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_bota",
+          "uv": [
+            12.2,
+            13.0,
+            14.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_bota",
+          "uv": [
+            1.8,
+            13.0,
+            3.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_bota",
+          "uv": [
+            4.2,
+            1.8,
+            7.6,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_manga block",
+      "from": [
+        3.2,
+        3.0,
+        5.6
+      ],
+      "to": [
+        5.4,
+        6.0,
+        8.2
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#nef_manga",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_manga",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_manga",
+          "uv": [
+            7.8,
+            10.0,
+            10.4,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_manga",
+          "uv": [
+            5.6,
+            10.0,
+            8.2,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_manga",
+          "uv": [
+            3.2,
+            5.6,
+            5.4,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#nef_manga",
+          "uv": [
+            3.2,
+            7.8,
+            5.4,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_mano block",
+      "from": [
+        3.1,
+        1.4,
+        5.4
+      ],
+      "to": [
+        5.5,
+        3.2,
+        8.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#nef_mano",
+          "uv": [
+            10.5,
+            12.8,
+            12.9,
+            14.6
+          ]
+        },
+        "south": {
+          "texture": "#nef_mano",
+          "uv": [
+            3.1,
+            12.8,
+            5.5,
+            14.6
+          ]
+        },
+        "east": {
+          "texture": "#nef_mano",
+          "uv": [
+            7.6,
+            12.8,
+            10.6,
+            14.6
+          ]
+        },
+        "west": {
+          "texture": "#nef_mano",
+          "uv": [
+            5.4,
+            12.8,
+            8.4,
+            14.6
+          ]
+        },
+        "up": {
+          "texture": "#nef_mano",
+          "uv": [
+            3.1,
+            5.4,
+            5.5,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#nef_mano",
+          "uv": [
+            3.1,
+            7.6,
+            5.5,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_pierna block",
+      "from": [
+        8.6,
+        0.0,
+        3.6
+      ],
+      "to": [
+        11.6,
+        2.6,
+        7.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#nef_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            11.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            12.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_pierna",
+          "uv": [
+            3.6,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_pierna",
+          "uv": [
+            8.6,
+            3.6,
+            11.6,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#nef_pierna",
+          "uv": [
+            8.6,
+            8.6,
+            11.6,
+            12.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "nef_bota board",
+      "from": [
+        8.4,
+        -0.02,
+        1.8
+      ],
+      "to": [
+        11.8,
+        0.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_bota",
+          "uv": [
+            4.2,
+            0.0,
+            7.6,
+            0.02
+          ]
+        },
+        "south": {
+          "texture": "#nef_bota",
+          "uv": [
+            8.4,
+            0.0,
+            11.8,
+            0.02
+          ]
+        },
+        "east": {
+          "texture": "#nef_bota",
+          "uv": [
+            12.2,
+            0.0,
+            14.2,
+            0.02
+          ]
+        },
+        "west": {
+          "texture": "#nef_bota",
+          "uv": [
+            1.8,
+            0.0,
+            3.8,
+            0.02
+          ]
+        },
+        "down": {
+          "texture": "#nef_bota",
+          "uv": [
+            8.4,
+            12.2,
+            11.8,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_bota block",
+      "from": [
+        8.4,
+        0.0,
+        1.8
+      ],
+      "to": [
+        11.8,
+        3.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_bota",
+          "uv": [
+            4.2,
+            13.0,
+            7.6,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_bota",
+          "uv": [
+            8.4,
+            13.0,
+            11.8,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_bota",
+          "uv": [
+            12.2,
+            13.0,
+            14.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_bota",
+          "uv": [
+            1.8,
+            13.0,
+            3.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_bota",
+          "uv": [
+            8.4,
+            1.8,
+            11.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_manga block",
+      "from": [
+        10.6,
+        3.0,
+        5.6
+      ],
+      "to": [
+        12.8,
+        6.0,
+        8.2
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#nef_manga",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#nef_manga",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#nef_manga",
+          "uv": [
+            7.8,
+            10.0,
+            10.4,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#nef_manga",
+          "uv": [
+            5.6,
+            10.0,
+            8.2,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#nef_manga",
+          "uv": [
+            10.6,
+            5.6,
+            12.8,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#nef_manga",
+          "uv": [
+            10.6,
+            7.8,
+            12.8,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_mano block",
+      "from": [
+        10.5,
+        1.4,
+        5.4
+      ],
+      "to": [
+        12.9,
+        3.2,
+        8.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#nef_mano",
+          "uv": [
+            3.1,
+            12.8,
+            5.5,
+            14.6
+          ]
+        },
+        "south": {
+          "texture": "#nef_mano",
+          "uv": [
+            10.5,
+            12.8,
+            12.9,
+            14.6
+          ]
+        },
+        "east": {
+          "texture": "#nef_mano",
+          "uv": [
+            7.6,
+            12.8,
+            10.6,
+            14.6
+          ]
+        },
+        "west": {
+          "texture": "#nef_mano",
+          "uv": [
+            5.4,
+            12.8,
+            8.4,
+            14.6
+          ]
+        },
+        "up": {
+          "texture": "#nef_mano",
+          "uv": [
+            10.5,
+            5.4,
+            12.9,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#nef_mano",
+          "uv": [
+            10.5,
+            7.6,
+            12.9,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_boton board",
+      "from": [
+        5.2,
+        8.4,
+        4.0
+      ],
+      "to": [
+        6.8,
+        10.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_boton",
+          "uv": [
+            9.2,
+            6.0,
+            10.8,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#nef_boton",
+          "uv": [
+            11.5,
+            6.0,
+            12.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#nef_boton",
+          "uv": [
+            4.0,
+            6.0,
+            4.5,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#nef_boton",
+          "uv": [
+            5.2,
+            4.0,
+            6.8,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#nef_boton",
+          "uv": [
+            5.2,
+            11.5,
+            6.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_brillo block",
+      "from": [
+        6.1,
+        9.3,
+        3.9
+      ],
+      "to": [
+        6.6,
+        9.8,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_brillo",
+          "uv": [
+            9.4,
+            6.2,
+            9.9,
+            6.7
+          ]
+        },
+        "east": {
+          "texture": "#nef_brillo",
+          "uv": [
+            11.9,
+            6.2,
+            12.1,
+            6.7
+          ]
+        },
+        "west": {
+          "texture": "#nef_brillo",
+          "uv": [
+            3.9,
+            6.2,
+            4.1,
+            6.7
+          ]
+        },
+        "up": {
+          "texture": "#nef_brillo",
+          "uv": [
+            6.1,
+            3.9,
+            6.6,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#nef_brillo",
+          "uv": [
+            6.1,
+            11.9,
+            6.6,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_boton board",
+      "from": [
+        9.2,
+        8.4,
+        4.0
+      ],
+      "to": [
+        10.8,
+        10.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_boton",
+          "uv": [
+            5.2,
+            6.0,
+            6.8,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#nef_boton",
+          "uv": [
+            11.5,
+            6.0,
+            12.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#nef_boton",
+          "uv": [
+            4.0,
+            6.0,
+            4.5,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#nef_boton",
+          "uv": [
+            9.2,
+            4.0,
+            10.8,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#nef_boton",
+          "uv": [
+            9.2,
+            11.5,
+            10.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_brillo block",
+      "from": [
+        10.1,
+        9.3,
+        3.9
+      ],
+      "to": [
+        10.6,
+        9.8,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_brillo",
+          "uv": [
+            5.4,
+            6.2,
+            5.9,
+            6.7
+          ]
+        },
+        "east": {
+          "texture": "#nef_brillo",
+          "uv": [
+            11.9,
+            6.2,
+            12.1,
+            6.7
+          ]
+        },
+        "west": {
+          "texture": "#nef_brillo",
+          "uv": [
+            3.9,
+            6.2,
+            4.1,
+            6.7
+          ]
+        },
+        "up": {
+          "texture": "#nef_brillo",
+          "uv": [
+            10.1,
+            3.9,
+            10.6,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#nef_brillo",
+          "uv": [
+            10.1,
+            11.9,
+            10.6,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_nariz block",
+      "from": [
+        7.0,
+        6.6,
+        3.0
+      ],
+      "to": [
+        9.0,
+        9.4,
+        4.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nef_nariz",
+          "uv": [
+            7.0,
+            6.6,
+            9.0,
+            9.4
+          ]
+        },
+        "east": {
+          "texture": "#nef_nariz",
+          "uv": [
+            11.6,
+            6.6,
+            13.0,
+            9.4
+          ]
+        },
+        "west": {
+          "texture": "#nef_nariz",
+          "uv": [
+            3.0,
+            6.6,
+            4.4,
+            9.4
+          ]
+        },
+        "up": {
+          "texture": "#nef_nariz",
+          "uv": [
+            7.0,
+            3.0,
+            9.0,
+            4.4
+          ]
+        },
+        "down": {
+          "texture": "#nef_nariz",
+          "uv": [
+            7.0,
+            11.6,
+            9.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "nef_correa post",
+      "from": [
+        5.2,
+        1.2,
+        5.8
+      ],
+      "to": [
+        6.4,
+        6.6,
+        6.05
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          6,
+          2,
+          6
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#nef_correa",
+          "uv": [
+            9.6,
+            9.4,
+            10.8,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#nef_correa",
+          "uv": [
+            9.95,
+            9.4,
+            10.2,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#nef_correa",
+          "uv": [
+            5.8,
+            9.4,
+            6.05,
+            14.8
+          ]
+        },
+        "up": {
+          "texture": "#nef_correa",
+          "uv": [
+            5.2,
+            5.8,
+            6.4,
+            6.05
+          ]
+        },
+        "down": {
+          "texture": "#nef_correa",
+          "uv": [
+            5.2,
+            9.95,
+            6.4,
+            10.2
+          ]
+        }
+      }
+    }
+  ]
+}

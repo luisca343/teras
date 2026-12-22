@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "teras:ether_planks"
+    }
+  ],
+  "result": {
+    "id": "teras:ether_button",
+    "count": 1
+  }
+}

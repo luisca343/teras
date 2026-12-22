@@ -1,0 +1,1383 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "teras:block/pueblo/cristal_0",
+    "crystal": "teras:block/pueblo/cristal_0",
+    "crystal2": "teras:block/pueblo/cristal_1",
+    "crystal3": "teras:block/pueblo/cristal_punta"
+  },
+  "elements": [
+    {
+      "name": "crystal block",
+      "from": [
+        6.3,
+        0.0,
+        6.3
+      ],
+      "to": [
+        9.7,
+        6.58,
+        9.7
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            6.3,
+            4.8,
+            9.7,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            6.3,
+            4.8,
+            9.7,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            6.3,
+            4.8,
+            9.7,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            6.3,
+            4.8,
+            9.7,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            6.3,
+            6.3,
+            9.7,
+            9.7
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            6.3,
+            6.3,
+            9.7,
+            9.7
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        6.878,
+        6.58,
+        6.878
+      ],
+      "to": [
+        9.122,
+        8.178,
+        9.122
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            6.878,
+            2.08,
+            9.122,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            6.878,
+            2.08,
+            9.122,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            6.878,
+            2.08,
+            9.122,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            6.878,
+            2.08,
+            9.122,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            6.878,
+            6.878,
+            9.122,
+            9.122
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            6.878,
+            6.878,
+            9.122,
+            9.122
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        7.49,
+        8.178,
+        7.49
+      ],
+      "to": [
+        8.51,
+        9.4,
+        8.51
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal3",
+          "uv": [
+            7.49,
+            0.0,
+            8.51,
+            2.08
+          ]
+        },
+        "south": {
+          "texture": "#crystal3",
+          "uv": [
+            7.49,
+            0.0,
+            8.51,
+            2.08
+          ]
+        },
+        "east": {
+          "texture": "#crystal3",
+          "uv": [
+            7.49,
+            0.0,
+            8.51,
+            2.08
+          ]
+        },
+        "west": {
+          "texture": "#crystal3",
+          "uv": [
+            7.49,
+            0.0,
+            8.51,
+            2.08
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            7.49,
+            7.49,
+            8.51,
+            8.51
+          ]
+        },
+        "down": {
+          "texture": "#crystal3",
+          "uv": [
+            7.49,
+            7.49,
+            8.51,
+            8.51
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        4.1,
+        0.0,
+        7.5
+      ],
+      "to": [
+        6.7,
+        4.9,
+        10.1
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          5.4,
+          0,
+          8.8
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            9.3,
+            4.8,
+            11.9,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            4.1,
+            4.8,
+            6.7,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            5.9,
+            4.8,
+            8.5,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            7.5,
+            4.8,
+            10.1,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            4.1,
+            7.5,
+            6.7,
+            10.1
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            4.1,
+            5.9,
+            6.7,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        4.542,
+        4.9,
+        7.942
+      ],
+      "to": [
+        6.258,
+        6.09,
+        9.658
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          5.4,
+          0,
+          8.8
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            9.742,
+            2.08,
+            11.458,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            4.542,
+            2.08,
+            6.258,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            6.342,
+            2.08,
+            8.058,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            7.942,
+            2.08,
+            9.658,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            4.542,
+            7.942,
+            6.258,
+            9.658
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            4.542,
+            6.342,
+            6.258,
+            8.058
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        5.01,
+        6.09,
+        8.41
+      ],
+      "to": [
+        5.79,
+        7.0,
+        9.19
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          5.4,
+          0,
+          8.8
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal3",
+          "uv": [
+            10.21,
+            0.0,
+            10.99,
+            2.08
+          ]
+        },
+        "south": {
+          "texture": "#crystal3",
+          "uv": [
+            5.01,
+            0.0,
+            5.79,
+            2.08
+          ]
+        },
+        "east": {
+          "texture": "#crystal3",
+          "uv": [
+            6.81,
+            0.0,
+            7.59,
+            2.08
+          ]
+        },
+        "west": {
+          "texture": "#crystal3",
+          "uv": [
+            8.41,
+            0.0,
+            9.19,
+            2.08
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            5.01,
+            8.41,
+            5.79,
+            9.19
+          ]
+        },
+        "down": {
+          "texture": "#crystal3",
+          "uv": [
+            5.01,
+            6.81,
+            5.79,
+            7.59
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        9.3,
+        0.0,
+        5.9
+      ],
+      "to": [
+        11.9,
+        4.62,
+        8.5
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          10.6,
+          0,
+          7.2
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            4.1,
+            4.8,
+            6.7,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            9.3,
+            4.8,
+            11.9,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            7.5,
+            4.8,
+            10.1,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            5.9,
+            4.8,
+            8.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            9.3,
+            5.9,
+            11.9,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            9.3,
+            7.5,
+            11.9,
+            10.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        9.742,
+        4.62,
+        6.342
+      ],
+      "to": [
+        11.458,
+        5.742,
+        8.058
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          10.6,
+          0,
+          7.2
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            4.542,
+            2.08,
+            6.258,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            9.742,
+            2.08,
+            11.458,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            7.942,
+            2.08,
+            9.658,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            6.342,
+            2.08,
+            8.058,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            9.742,
+            6.342,
+            11.458,
+            8.058
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            9.742,
+            7.942,
+            11.458,
+            9.658
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        10.21,
+        5.742,
+        6.81
+      ],
+      "to": [
+        10.99,
+        6.6,
+        7.59
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          10.6,
+          0,
+          7.2
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal3",
+          "uv": [
+            5.01,
+            0.0,
+            5.79,
+            2.08
+          ]
+        },
+        "south": {
+          "texture": "#crystal3",
+          "uv": [
+            10.21,
+            0.0,
+            10.99,
+            2.08
+          ]
+        },
+        "east": {
+          "texture": "#crystal3",
+          "uv": [
+            8.41,
+            0.0,
+            9.19,
+            2.08
+          ]
+        },
+        "west": {
+          "texture": "#crystal3",
+          "uv": [
+            6.81,
+            0.0,
+            7.59,
+            2.08
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            10.21,
+            6.81,
+            10.99,
+            7.59
+          ]
+        },
+        "down": {
+          "texture": "#crystal3",
+          "uv": [
+            10.21,
+            8.41,
+            10.99,
+            9.19
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        7.7,
+        0.0,
+        4.3
+      ],
+      "to": [
+        9.9,
+        3.92,
+        6.5
+      ],
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8.8,
+          0,
+          5.4
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            6.1,
+            4.8,
+            8.3,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            7.7,
+            4.8,
+            9.9,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            9.5,
+            4.8,
+            11.7,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            4.3,
+            4.8,
+            6.5,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            7.7,
+            4.3,
+            9.9,
+            6.5
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            7.7,
+            9.5,
+            9.9,
+            11.7
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        8.074,
+        3.92,
+        4.674
+      ],
+      "to": [
+        9.526,
+        4.872,
+        6.126
+      ],
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8.8,
+          0,
+          5.4
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            6.474,
+            2.08,
+            7.926,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            8.074,
+            2.08,
+            9.526,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            9.874,
+            2.08,
+            11.326,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            4.674,
+            2.08,
+            6.126,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            8.074,
+            4.674,
+            9.526,
+            6.126
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            8.074,
+            9.874,
+            9.526,
+            11.326
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        8.47,
+        4.872,
+        5.07
+      ],
+      "to": [
+        9.13,
+        5.6,
+        5.73
+      ],
+      "rotation": {
+        "axis": "x",
+        "angle": -22.5,
+        "origin": [
+          8.8,
+          0,
+          5.4
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal3",
+          "uv": [
+            6.87,
+            0.0,
+            7.53,
+            2.08
+          ]
+        },
+        "south": {
+          "texture": "#crystal3",
+          "uv": [
+            8.47,
+            0.0,
+            9.13,
+            2.08
+          ]
+        },
+        "east": {
+          "texture": "#crystal3",
+          "uv": [
+            10.27,
+            0.0,
+            10.93,
+            2.08
+          ]
+        },
+        "west": {
+          "texture": "#crystal3",
+          "uv": [
+            5.07,
+            0.0,
+            5.73,
+            2.08
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            8.47,
+            5.07,
+            9.13,
+            5.73
+          ]
+        },
+        "down": {
+          "texture": "#crystal3",
+          "uv": [
+            8.47,
+            10.27,
+            9.13,
+            10.93
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        6.3,
+        0.0,
+        9.7
+      ],
+      "to": [
+        8.5,
+        3.78,
+        11.9
+      ],
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          7.4,
+          0,
+          10.8
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            7.5,
+            4.8,
+            9.7,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            6.3,
+            4.8,
+            8.5,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            4.1,
+            4.8,
+            6.3,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            9.7,
+            4.8,
+            11.9,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            6.3,
+            9.7,
+            8.5,
+            11.9
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            6.3,
+            4.1,
+            8.5,
+            6.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        6.674,
+        3.78,
+        10.074
+      ],
+      "to": [
+        8.126,
+        4.698,
+        11.526
+      ],
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          7.4,
+          0,
+          10.8
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            7.874,
+            2.08,
+            9.326,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            6.674,
+            2.08,
+            8.126,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            4.474,
+            2.08,
+            5.926,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            10.074,
+            2.08,
+            11.526,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            6.674,
+            10.074,
+            8.126,
+            11.526
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            6.674,
+            4.474,
+            8.126,
+            5.926
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        7.07,
+        4.698,
+        10.47
+      ],
+      "to": [
+        7.73,
+        5.4,
+        11.13
+      ],
+      "rotation": {
+        "axis": "x",
+        "angle": 22.5,
+        "origin": [
+          7.4,
+          0,
+          10.8
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal3",
+          "uv": [
+            8.27,
+            0.0,
+            8.93,
+            2.08
+          ]
+        },
+        "south": {
+          "texture": "#crystal3",
+          "uv": [
+            7.07,
+            0.0,
+            7.73,
+            2.08
+          ]
+        },
+        "east": {
+          "texture": "#crystal3",
+          "uv": [
+            4.87,
+            0.0,
+            5.53,
+            2.08
+          ]
+        },
+        "west": {
+          "texture": "#crystal3",
+          "uv": [
+            10.47,
+            0.0,
+            11.13,
+            2.08
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            7.07,
+            10.47,
+            7.73,
+            11.13
+          ]
+        },
+        "down": {
+          "texture": "#crystal3",
+          "uv": [
+            7.07,
+            4.87,
+            7.73,
+            5.53
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        3.6,
+        0.0,
+        5.2
+      ],
+      "to": [
+        5.2,
+        2.1,
+        6.8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            10.8,
+            4.8,
+            12.4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            3.6,
+            4.8,
+            5.2,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            9.2,
+            4.8,
+            10.8,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            5.2,
+            4.8,
+            6.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            3.6,
+            5.2,
+            5.2,
+            6.8
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            3.6,
+            9.2,
+            5.2,
+            10.8
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        3.872,
+        2.1,
+        5.472
+      ],
+      "to": [
+        4.928,
+        2.61,
+        6.528
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal",
+          "uv": [
+            11.072,
+            2.08,
+            12.128,
+            4.8
+          ]
+        },
+        "south": {
+          "texture": "#crystal2",
+          "uv": [
+            3.872,
+            2.08,
+            4.928,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#crystal",
+          "uv": [
+            9.472,
+            2.08,
+            10.528,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#crystal2",
+          "uv": [
+            5.472,
+            2.08,
+            6.528,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            3.872,
+            5.472,
+            4.928,
+            6.528
+          ]
+        },
+        "down": {
+          "texture": "#crystal",
+          "uv": [
+            3.872,
+            9.472,
+            4.928,
+            10.528
+          ]
+        }
+      }
+    },
+    {
+      "name": "crystal block",
+      "from": [
+        4.16,
+        2.61,
+        5.76
+      ],
+      "to": [
+        4.64,
+        3.0,
+        6.24
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#crystal3",
+          "uv": [
+            11.36,
+            0.0,
+            11.84,
+            2.08
+          ]
+        },
+        "south": {
+          "texture": "#crystal3",
+          "uv": [
+            4.16,
+            0.0,
+            4.64,
+            2.08
+          ]
+        },
+        "east": {
+          "texture": "#crystal3",
+          "uv": [
+            9.76,
+            0.0,
+            10.24,
+            2.08
+          ]
+        },
+        "west": {
+          "texture": "#crystal3",
+          "uv": [
+            5.76,
+            0.0,
+            6.24,
+            2.08
+          ]
+        },
+        "up": {
+          "texture": "#crystal3",
+          "uv": [
+            4.16,
+            5.76,
+            4.64,
+            6.24
+          ]
+        },
+        "down": {
+          "texture": "#crystal3",
+          "uv": [
+            4.16,
+            9.76,
+            4.64,
+            10.24
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "park_bench",
+  "pattern": [
+    "###",
+    "###",
+    "I I"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:blue_enchanted_slab"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "teras:blue_enchanted_park_bench",
+    "count": 2
+  }
+}

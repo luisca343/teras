@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "park_bench",
+  "pattern": [
+    "###",
+    "###",
+    "I I"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:imparius_slab"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "teras:imparius_park_bench",
+    "count": 2
+  }
+}

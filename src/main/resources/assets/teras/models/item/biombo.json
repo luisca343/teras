@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/biombo",
+  "display": {
+    "gui": {
+      "rotation": [
+        15,
+        25,
+        0
+      ],
+      "translation": [
+        -0.02,
+        -2.775,
+        0
+      ],
+      "scale": [
+        0.481,
+        0.481,
+        0.481
+      ]
+    }
+  }
+}

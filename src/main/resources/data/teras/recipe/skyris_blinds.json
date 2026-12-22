@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "blinds",
+  "pattern": [
+    "###",
+    "S#S",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:skyris_slab"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "teras:skyris_blinds",
+    "count": 6
+  }
+}

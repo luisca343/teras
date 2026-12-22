@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "blinds",
+  "pattern": [
+    "###",
+    "S#S",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:witch_hazel_slab"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "teras:witch_hazel_blinds",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "item": "teras:skyris_planks"
+    }
+  ],
+  "result": {
+    "id": "teras:skyris_crafting_table",
+    "count": 1
+  }
+}

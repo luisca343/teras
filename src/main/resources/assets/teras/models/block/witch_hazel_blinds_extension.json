@@ -1,0 +1,10 @@
+{
+  "parent": "teras:block/blue_enchanted_blinds_extension",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/witch_hazel_planks",
+    "wood": "teras:block/witch_hazel_planks",
+    "timber": "teras:block/stripped_witch_hazel_log",
+    "iron": "teras:block/pueblo/forja"
+  }
+}

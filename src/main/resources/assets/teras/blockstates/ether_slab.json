@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/ether_slab"
+    },
+    "type=double": {
+      "model": "teras:block/ether_planks"
+    },
+    "type=top": {
+      "model": "teras:block/ether_slab_top"
+    }
+  }
+}

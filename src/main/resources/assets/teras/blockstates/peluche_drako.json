@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/peluche_drako"
+    },
+    "facing=east": {
+      "model": "teras:block/peluche_drako",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "teras:block/peluche_drako",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "teras:block/peluche_drako",
+      "y": 270
+    }
+  }
+}

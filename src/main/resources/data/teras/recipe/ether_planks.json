@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "teras:ether_logs"
+    }
+  ],
+  "result": {
+    "id": "teras:ether_planks",
+    "count": 4
+  }
+}

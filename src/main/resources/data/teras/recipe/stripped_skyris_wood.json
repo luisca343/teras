@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_skyris_log"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_skyris_wood",
+    "count": 3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bookshelf",
+  "pattern": [
+    "###",
+    "LLL",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:ether_planks"
+    },
+    "L": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "id": "teras:ether_bookshelf",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "furenikusroads"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "furenikusroads:road_block_dark"
+  },
+  "result": {
+    "id": "teras:asphalt_slab",
+    "count": 2
+  }
+}

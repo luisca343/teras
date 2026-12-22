@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "teras:bulbis_planks"
+    }
+  ],
+  "result": {
+    "id": "teras:bulbis_button",
+    "count": 1
+  }
+}

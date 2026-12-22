@@ -1,0 +1,10 @@
+{
+  "parent": "teras:block/blue_enchanted_blinds",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/skyris_planks",
+    "wood": "teras:block/skyris_planks",
+    "timber": "teras:block/stripped_skyris_log",
+    "iron": "teras:block/pueblo/forja"
+  }
+}

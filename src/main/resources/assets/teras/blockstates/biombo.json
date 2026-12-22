@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/biombo",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "teras:block/biombo",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "teras:block/biombo"
+    },
+    "facing=west": {
+      "model": "teras:block/biombo",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "teras:block/chiseled_fungal_imparius"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "teras:block/blue_enchanted_planks"
+  }
+}

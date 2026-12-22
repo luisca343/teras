@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_lament_log"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_lament_wood",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:imparius_planks"
+    }
+  },
+  "result": {
+    "id": "teras:imparius_pressure_plate",
+    "count": 1
+  }
+}

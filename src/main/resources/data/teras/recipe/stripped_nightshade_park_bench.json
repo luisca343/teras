@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "park_bench",
+  "pattern": [
+    "###",
+    "I I"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_nightshade_log"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_nightshade_park_bench",
+    "count": 4
+  }
+}

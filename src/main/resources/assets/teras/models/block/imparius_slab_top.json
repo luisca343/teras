@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "teras:block/imparius_planks",
+    "top": "teras:block/imparius_planks",
+    "side": "teras:block/imparius_planks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/nightshade_slab"
+    },
+    "type=double": {
+      "model": "teras:block/nightshade_planks"
+    },
+    "type=top": {
+      "model": "teras:block/nightshade_slab_top"
+    }
+  }
+}

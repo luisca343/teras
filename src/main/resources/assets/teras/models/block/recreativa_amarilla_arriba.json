@@ -1,0 +1,408 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/televisor_carcasa",
+    "televisor_carcasa": "teras:block/televisor_carcasa",
+    "rec_amarilla_lat": "teras:block/pueblo/rec_amarilla_lat",
+    "rec_amarilla_marq": "teras:block/pueblo/rec_amarilla_marq",
+    "rec_amarilla_pant": "teras:block/pueblo/rec_amarilla_pant",
+    "boton_rojo": "teras:block/boton_rojo",
+    "boton_amarillo": "teras:block/boton_amarillo"
+  },
+  "elements": [
+    {
+      "name": "televisor_carcasa block",
+      "from": [
+        1.0,
+        0.0,
+        8.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        14.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#rec_amarilla_lat",
+          "uv": [
+            2.0,
+            0.0,
+            8.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rec_amarilla_lat",
+          "uv": [
+            2.0,
+            0.0,
+            8.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            8.0
+          ],
+          "rotation": 180,
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "rec_amarilla_marq rail",
+      "from": [
+        1.0,
+        10.5,
+        3.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rec_amarilla_marq",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            11.0
+          ]
+        },
+        "west": {
+          "texture": "#rec_amarilla_lat",
+          "uv": [
+            8.0,
+            0.0,
+            13.0,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#rec_amarilla_lat",
+          "uv": [
+            8.0,
+            0.0,
+            13.0,
+            5.5
+          ]
+        },
+        "up": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            1.0,
+            8.0,
+            15.0,
+            13.0
+          ],
+          "rotation": 180,
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            1.0,
+            8.0,
+            15.0,
+            13.0
+          ],
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "name": "rec_amarilla_pant board",
+      "from": [
+        2.0,
+        0.6,
+        7.4
+      ],
+      "to": [
+        14.0,
+        10.4,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rec_amarilla_pant",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "televisor_carcasa post",
+      "from": [
+        11.2,
+        0.0,
+        3.6
+      ],
+      "to": [
+        12.0,
+        2.4,
+        4.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            4.0,
+            13.6,
+            4.8,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            4.0,
+            13.6,
+            4.8,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            11.6,
+            13.6,
+            12.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            11.6,
+            13.6,
+            12.4,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "boton_rojo block",
+      "from": [
+        10.9,
+        2.4,
+        3.3
+      ],
+      "to": [
+        12.3,
+        3.8,
+        4.7
+      ],
+      "faces": {
+        "south": {
+          "texture": "#boton_rojo",
+          "uv": [
+            3.7,
+            12.2,
+            5.1,
+            13.6
+          ]
+        },
+        "north": {
+          "texture": "#boton_rojo",
+          "uv": [
+            3.7,
+            12.2,
+            5.1,
+            13.6
+          ]
+        },
+        "west": {
+          "texture": "#boton_rojo",
+          "uv": [
+            11.3,
+            12.2,
+            12.7,
+            13.6
+          ]
+        },
+        "east": {
+          "texture": "#boton_rojo",
+          "uv": [
+            11.3,
+            12.2,
+            12.7,
+            13.6
+          ]
+        },
+        "up": {
+          "texture": "#boton_rojo",
+          "uv": [
+            3.7,
+            11.3,
+            5.1,
+            12.7
+          ],
+          "rotation": 180
+        },
+        "down": {
+          "texture": "#boton_rojo",
+          "uv": [
+            3.7,
+            11.3,
+            5.1,
+            12.7
+          ],
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "name": "boton_rojo block",
+      "from": [
+        6.6,
+        0.0,
+        3.6
+      ],
+      "to": [
+        8.0,
+        0.6,
+        5.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#boton_rojo",
+          "uv": [
+            8.0,
+            15.4,
+            9.4,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#boton_rojo",
+          "uv": [
+            8.0,
+            15.4,
+            9.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#boton_rojo",
+          "uv": [
+            11.0,
+            15.4,
+            12.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#boton_rojo",
+          "uv": [
+            11.0,
+            15.4,
+            12.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#boton_rojo",
+          "uv": [
+            8.0,
+            11.0,
+            9.4,
+            12.4
+          ],
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "name": "boton_amarillo block",
+      "from": [
+        4.0,
+        0.0,
+        3.6
+      ],
+      "to": [
+        5.4,
+        0.6,
+        5.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#boton_amarillo",
+          "uv": [
+            10.6,
+            15.4,
+            12.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#boton_amarillo",
+          "uv": [
+            10.6,
+            15.4,
+            12.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#boton_amarillo",
+          "uv": [
+            11.0,
+            15.4,
+            12.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#boton_amarillo",
+          "uv": [
+            11.0,
+            15.4,
+            12.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#boton_amarillo",
+          "uv": [
+            10.6,
+            11.0,
+            12.0,
+            12.4
+          ],
+          "rotation": 180
+        }
+      }
+    }
+  ]
+}

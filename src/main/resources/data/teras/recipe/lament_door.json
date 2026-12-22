@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_door",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:lament_planks"
+    }
+  },
+  "result": {
+    "id": "teras:lament_door",
+    "count": 3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bookshelf",
+  "pattern": [
+    "###",
+    "LLL",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:blue_enchanted_planks"
+    },
+    "L": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "id": "teras:blue_enchanted_bookshelf",
+    "count": 1
+  }
+}

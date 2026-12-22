@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "teras:lament_logs"
+    }
+  ],
+  "result": {
+    "id": "teras:lament_planks",
+    "count": 4
+  }
+}

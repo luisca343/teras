@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "teras:block/overgrown_dacite"
+      },
+      {
+        "model": "teras:block/overgrown_dacite",
+        "y": 90
+      },
+      {
+        "model": "teras:block/overgrown_dacite",
+        "y": 180
+      },
+      {
+        "model": "teras:block/overgrown_dacite",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "teras:block/overgrown_dacite_snow"
+    }
+  }
+}

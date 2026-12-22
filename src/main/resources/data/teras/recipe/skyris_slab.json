@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:skyris_planks"
+    }
+  },
+  "result": {
+    "id": "teras:skyris_slab",
+    "count": 6
+  }
+}

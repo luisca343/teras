@@ -1,0 +1,1108 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/pueblo/chapa_rosa",
+    "chapa_rosa": "teras:block/pueblo/chapa_rosa",
+    "laton": "teras:block/pueblo/laton",
+    "rodillos": "teras:block/pueblo/rodillos",
+    "cera_grana": "teras:block/pueblo/cera_grana",
+    "rotulo_777": "teras:block/pueblo/rotulo_777",
+    "acero": "teras:block/pueblo/acero",
+    "bola_roja": "teras:block/pueblo/bola_roja"
+  },
+  "elements": [
+    {
+      "name": "chapa_rosa block",
+      "from": [
+        1.0,
+        0.0,
+        5.0
+      ],
+      "to": [
+        15.0,
+        11.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            5.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            5.0,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            5.0,
+            11.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            5.0,
+            5.0,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            5.0,
+            15.0,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "laton board",
+      "from": [
+        2.0,
+        0.0,
+        4.4
+      ],
+      "to": [
+        14.0,
+        9.0,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laton",
+          "uv": [
+            2.0,
+            7.0,
+            14.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#laton",
+          "uv": [
+            11.0,
+            7.0,
+            11.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#laton",
+          "uv": [
+            4.4,
+            7.0,
+            5.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#laton",
+          "uv": [
+            2.0,
+            4.4,
+            14.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "rodillos board",
+      "from": [
+        2.8,
+        0.0,
+        4.2
+      ],
+      "to": [
+        13.2,
+        8.2,
+        4.6
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#rodillos",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rodillos",
+          "uv": [
+            11.4,
+            7.8,
+            11.8,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#rodillos",
+          "uv": [
+            4.2,
+            7.8,
+            4.6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#rodillos",
+          "uv": [
+            2.8,
+            4.2,
+            13.2,
+            4.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "cera_grana rail",
+      "from": [
+        2.2,
+        3.7,
+        3.9
+      ],
+      "to": [
+        13.8,
+        4.2,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cera_grana",
+          "uv": [
+            2.2,
+            11.8,
+            13.8,
+            12.3
+          ]
+        },
+        "south": {
+          "texture": "#cera_grana",
+          "uv": [
+            2.2,
+            11.8,
+            13.8,
+            12.3
+          ]
+        },
+        "east": {
+          "texture": "#cera_grana",
+          "uv": [
+            11.7,
+            11.8,
+            12.1,
+            12.3
+          ]
+        },
+        "west": {
+          "texture": "#cera_grana",
+          "uv": [
+            3.9,
+            11.8,
+            4.3,
+            12.3
+          ]
+        },
+        "up": {
+          "texture": "#cera_grana",
+          "uv": [
+            2.2,
+            3.9,
+            13.8,
+            4.3
+          ]
+        },
+        "down": {
+          "texture": "#cera_grana",
+          "uv": [
+            2.2,
+            11.7,
+            13.8,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "chapa_rosa block",
+      "from": [
+        1.6,
+        11.0,
+        4.4
+      ],
+      "to": [
+        14.4,
+        16.0,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.6,
+            0.0,
+            14.4,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.6,
+            0.0,
+            14.4,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            2.0,
+            0.0,
+            11.6,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            4.4,
+            0.0,
+            14.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "laton board",
+      "from": [
+        1.2,
+        10.6,
+        4.0
+      ],
+      "to": [
+        14.8,
+        11.2,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            4.8,
+            14.8,
+            5.4
+          ]
+        },
+        "south": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            4.8,
+            14.8,
+            5.4
+          ]
+        },
+        "east": {
+          "texture": "#laton",
+          "uv": [
+            1.6,
+            4.8,
+            12.0,
+            5.4
+          ]
+        },
+        "west": {
+          "texture": "#laton",
+          "uv": [
+            4.0,
+            4.8,
+            14.4,
+            5.4
+          ]
+        },
+        "up": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            4.0,
+            14.8,
+            14.4
+          ]
+        },
+        "down": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            1.6,
+            14.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "laton board",
+      "from": [
+        1.2,
+        15.6,
+        4.0
+      ],
+      "to": [
+        14.8,
+        16.0,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            0.0,
+            14.8,
+            0.4
+          ]
+        },
+        "south": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            0.0,
+            14.8,
+            0.4
+          ]
+        },
+        "east": {
+          "texture": "#laton",
+          "uv": [
+            1.6,
+            0.0,
+            12.0,
+            0.4
+          ]
+        },
+        "west": {
+          "texture": "#laton",
+          "uv": [
+            4.0,
+            0.0,
+            14.4,
+            0.4
+          ]
+        },
+        "down": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            1.6,
+            14.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "laton board",
+      "from": [
+        1.2,
+        16.0,
+        4.0
+      ],
+      "to": [
+        14.8,
+        16.2,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            15.8,
+            14.8,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            15.8,
+            14.8,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#laton",
+          "uv": [
+            1.6,
+            15.8,
+            12.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#laton",
+          "uv": [
+            4.0,
+            15.8,
+            14.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#laton",
+          "uv": [
+            1.2,
+            4.0,
+            14.8,
+            14.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "rotulo_ rail",
+      "from": [
+        2.0,
+        11.2,
+        3.8
+      ],
+      "to": [
+        14.0,
+        15.6,
+        4.4
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#rotulo_777",
+          "uv": [
+            2.0,
+            0.4,
+            14.0,
+            4.8
+          ]
+        },
+        "east": {
+          "texture": "#rotulo_777",
+          "uv": [
+            11.6,
+            0.4,
+            12.2,
+            4.8
+          ]
+        },
+        "west": {
+          "texture": "#rotulo_777",
+          "uv": [
+            3.8,
+            0.4,
+            4.4,
+            4.8
+          ]
+        },
+        "up": {
+          "texture": "#rotulo_777",
+          "uv": [
+            2.0,
+            3.8,
+            14.0,
+            4.4
+          ]
+        },
+        "down": {
+          "texture": "#rotulo_777",
+          "uv": [
+            2.0,
+            11.6,
+            14.0,
+            12.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "acero block",
+      "from": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "to": [
+        1.0,
+        2.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#acero",
+          "uv": [
+            15.0,
+            14.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#acero",
+          "uv": [
+            0.0,
+            14.0,
+            1.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#acero",
+          "uv": [
+            8.0,
+            14.0,
+            11.0,
+            16.0
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#acero",
+          "uv": [
+            8.0,
+            0.0,
+            11.0,
+            1.0
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "acero post",
+      "from": [
+        -0.8,
+        0.0,
+        8.9
+      ],
+      "to": [
+        0.0,
+        8.0,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#acero",
+          "uv": [
+            0.0,
+            8.0,
+            0.8,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#acero",
+          "uv": [
+            15.2,
+            8.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#acero",
+          "uv": [
+            5.9,
+            8.0,
+            7.1,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#acero",
+          "uv": [
+            8.9,
+            8.0,
+            10.1,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#acero",
+          "uv": [
+            5.9,
+            15.2,
+            7.1,
+            16.0
+          ],
+          "rotation": 90,
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "bola_roja block",
+      "from": [
+        -1.31,
+        7.4,
+        8.59
+      ],
+      "to": [
+        0.0,
+        10.0,
+        10.41
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja board",
+      "from": [
+        0.0,
+        7.4,
+        8.59
+      ],
+      "to": [
+        0.51,
+        10.0,
+        10.41
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja block",
+      "from": [
+        -1.7,
+        7.92,
+        8.642
+      ],
+      "to": [
+        0.0,
+        9.48,
+        10.358
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja block",
+      "from": [
+        0.0,
+        7.92,
+        8.642
+      ],
+      "to": [
+        0.9,
+        9.48,
+        10.358
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja block",
+      "from": [
+        -1.258,
+        7.92,
+        8.2
+      ],
+      "to": [
+        0.0,
+        9.48,
+        8.642
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja post",
+      "from": [
+        0.0,
+        7.92,
+        8.2
+      ],
+      "to": [
+        0.458,
+        9.48,
+        8.642
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja block",
+      "from": [
+        -1.258,
+        7.92,
+        10.358
+      ],
+      "to": [
+        0.0,
+        9.48,
+        10.8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "bola_roja post",
+      "from": [
+        0.0,
+        7.92,
+        10.358
+      ],
+      "to": [
+        0.458,
+        9.48,
+        10.8
+      ],
+      "faces": {
+        "south": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#bola_roja",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        }
+      }
+    }
+  ]
+}

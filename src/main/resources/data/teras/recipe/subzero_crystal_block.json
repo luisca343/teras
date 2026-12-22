@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:subzero_crystal_cluster"
+    }
+  },
+  "result": {
+    "id": "teras:subzero_crystal_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:blue_enchanted_planks"
+    }
+  },
+  "result": {
+    "id": "teras:blue_enchanted_pressure_plate",
+    "count": 1
+  }
+}

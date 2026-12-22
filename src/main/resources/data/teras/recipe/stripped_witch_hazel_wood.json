@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_witch_hazel_log"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_witch_hazel_wood",
+    "count": 3
+  }
+}

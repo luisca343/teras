@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "park_bench",
+  "pattern": [
+    "###",
+    "###",
+    "I I"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:lament_slab"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "teras:lament_park_bench",
+    "count": 2
+  }
+}

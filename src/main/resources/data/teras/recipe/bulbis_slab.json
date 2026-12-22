@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:bulbis_planks"
+    }
+  },
+  "result": {
+    "id": "teras:bulbis_slab",
+    "count": 6
+  }
+}

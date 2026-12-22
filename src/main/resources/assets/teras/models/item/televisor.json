@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/televisor",
+  "display": {
+    "gui": {
+      "rotation": [
+        15,
+        25,
+        0
+      ],
+      "translation": [
+        0.0,
+        -0.138,
+        0
+      ],
+      "scale": [
+        0.629,
+        0.629,
+        0.629
+      ]
+    }
+  }
+}

@@ -1,0 +1,898 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "teras:block/pueblo/therium_marco",
+    "therium_marco": "teras:block/pueblo/therium_marco",
+    "therium_luz": "teras:block/pueblo/therium_luz"
+  },
+  "elements": [
+    {
+      "name": "therium_marco board",
+      "from": [
+        4.6,
+        0.0,
+        4.6
+      ],
+      "to": [
+        11.4,
+        1.0,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            4.6,
+            15.0,
+            11.4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            4.6,
+            15.0,
+            11.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            4.6,
+            15.0,
+            11.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            4.6,
+            15.0,
+            11.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#therium_marco",
+          "uv": [
+            4.6,
+            4.6,
+            11.4,
+            11.4
+          ]
+        },
+        "down": {
+          "texture": "#therium_marco",
+          "uv": [
+            4.6,
+            4.6,
+            11.4,
+            11.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "therium_marco board",
+      "from": [
+        5.2,
+        1.0,
+        5.2
+      ],
+      "to": [
+        10.8,
+        1.8,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            14.2,
+            10.8,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            14.2,
+            10.8,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            14.2,
+            10.8,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            14.2,
+            10.8,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco board",
+      "from": [
+        5.2,
+        7.4,
+        5.2
+      ],
+      "to": [
+        10.8,
+        8.4,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            7.6,
+            10.8,
+            8.6
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            7.6,
+            10.8,
+            8.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            7.6,
+            10.8,
+            8.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            7.6,
+            10.8,
+            8.6
+          ]
+        },
+        "up": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ]
+        },
+        "down": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            5.2,
+            10.8,
+            10.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco board",
+      "from": [
+        6.0,
+        8.4,
+        6.0
+      ],
+      "to": [
+        10.0,
+        9.4,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.0,
+            6.6,
+            10.0,
+            7.6
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.0,
+            6.6,
+            10.0,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.0,
+            6.6,
+            10.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.0,
+            6.6,
+            10.0,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco post",
+      "from": [
+        5.2,
+        1.8,
+        5.2
+      ],
+      "to": [
+        6.0,
+        7.4,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco post",
+      "from": [
+        5.2,
+        1.8,
+        10.0
+      ],
+      "to": [
+        6.0,
+        7.4,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco post",
+      "from": [
+        10.0,
+        1.8,
+        5.2
+      ],
+      "to": [
+        10.8,
+        7.4,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco post",
+      "from": [
+        10.0,
+        1.8,
+        10.0
+      ],
+      "to": [
+        10.8,
+        7.4,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            5.2,
+            8.6,
+            6.0,
+            14.2
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            10.0,
+            8.6,
+            10.8,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_luz block",
+      "from": [
+        6.1,
+        2.4,
+        6.8
+      ],
+      "to": [
+        9.9,
+        6.8,
+        9.2
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.1,
+            9.2,
+            9.9,
+            13.6
+          ]
+        },
+        "south": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.1,
+            9.2,
+            9.9,
+            13.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            9.2,
+            9.2,
+            13.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            9.2,
+            9.2,
+            13.6
+          ]
+        },
+        "up": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.1,
+            6.8,
+            9.9,
+            9.2
+          ]
+        },
+        "down": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.1,
+            6.8,
+            9.9,
+            9.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_luz board",
+      "from": [
+        6.8,
+        2.4,
+        6.1
+      ],
+      "to": [
+        9.2,
+        6.8,
+        6.8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            9.2,
+            9.2,
+            13.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_luz",
+          "uv": [
+            9.2,
+            9.2,
+            9.9,
+            13.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.1,
+            9.2,
+            6.8,
+            13.6
+          ]
+        },
+        "up": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            6.1,
+            9.2,
+            6.8
+          ]
+        },
+        "down": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            9.2,
+            9.2,
+            9.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_luz board",
+      "from": [
+        6.8,
+        2.4,
+        9.2
+      ],
+      "to": [
+        9.2,
+        6.8,
+        9.9
+      ],
+      "shade": false,
+      "faces": {
+        "south": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            9.2,
+            9.2,
+            13.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.1,
+            9.2,
+            6.8,
+            13.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_luz",
+          "uv": [
+            9.2,
+            9.2,
+            9.9,
+            13.6
+          ]
+        },
+        "up": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            9.2,
+            9.2,
+            9.9
+          ]
+        },
+        "down": {
+          "texture": "#therium_luz",
+          "uv": [
+            6.8,
+            6.1,
+            9.2,
+            6.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco block",
+      "from": [
+        7.4,
+        9.4,
+        7.4
+      ],
+      "to": [
+        8.6,
+        10.2,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.4,
+            5.8,
+            8.6,
+            6.6
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.4,
+            5.8,
+            8.6,
+            6.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.4,
+            5.8,
+            8.6,
+            6.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.4,
+            5.8,
+            8.6,
+            6.6
+          ]
+        },
+        "up": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.4,
+            7.4,
+            8.6,
+            8.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco rail",
+      "from": [
+        6.4,
+        10.2,
+        7.6
+      ],
+      "to": [
+        9.6,
+        11.0,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.4,
+            5.0,
+            9.6,
+            5.8
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.4,
+            5.0,
+            9.6,
+            5.8
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.6,
+            5.0,
+            8.4,
+            5.8
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.6,
+            5.0,
+            8.4,
+            5.8
+          ]
+        },
+        "up": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.4,
+            7.6,
+            9.6,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.4,
+            7.6,
+            9.6,
+            8.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco block",
+      "from": [
+        6.4,
+        9.4,
+        7.6
+      ],
+      "to": [
+        7.1,
+        10.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            8.9,
+            5.8,
+            9.6,
+            6.6
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.4,
+            5.8,
+            7.1,
+            6.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.6,
+            5.8,
+            8.4,
+            6.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.6,
+            5.8,
+            8.4,
+            6.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "therium_marco block",
+      "from": [
+        8.9,
+        9.4,
+        7.6
+      ],
+      "to": [
+        9.6,
+        10.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#therium_marco",
+          "uv": [
+            6.4,
+            5.8,
+            7.1,
+            6.6
+          ]
+        },
+        "south": {
+          "texture": "#therium_marco",
+          "uv": [
+            8.9,
+            5.8,
+            9.6,
+            6.6
+          ]
+        },
+        "east": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.6,
+            5.8,
+            8.4,
+            6.6
+          ]
+        },
+        "west": {
+          "texture": "#therium_marco",
+          "uv": [
+            7.6,
+            5.8,
+            8.4,
+            6.6
+          ]
+        }
+      }
+    }
+  ]
+}

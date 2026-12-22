@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "teras:block/skyris_door_bottom",
+    "top": "teras:block/skyris_door_top"
+  }
+}

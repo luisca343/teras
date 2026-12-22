@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "teras:block/green_enchanted_bookshelf",
+    "end": "teras:block/green_enchanted_planks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "teras:block/embur_planks",
+    "top": "teras:block/embur_planks",
+    "side": "teras:block/embur_planks"
+  }
+}

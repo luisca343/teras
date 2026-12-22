@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/skyris_slab"
+    },
+    "type=double": {
+      "model": "teras:block/skyris_planks"
+    },
+    "type=top": {
+      "model": "teras:block/skyris_slab_top"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/mesa_juego_blanca"
+    },
+    "facing=east": {
+      "model": "teras:block/mesa_juego_blanca",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "teras:block/mesa_juego_blanca",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "teras:block/mesa_juego_blanca",
+      "y": 270
+    }
+  }
+}

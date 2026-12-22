@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "teras:block/stripped_imparius_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "teras:block/stripped_imparius_wood"
+    },
+    "axis=z": {
+      "model": "teras:block/stripped_imparius_wood",
+      "x": 90
+    }
+  }
+}

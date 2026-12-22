@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "teras:block/nightshade_log",
+    "end": "teras:block/nightshade_log_top"
+  }
+}

@@ -1,0 +1,1555 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/peluche/skeleton_cara",
+    "skeleton_cara": "teras:block/peluche/skeleton_cara",
+    "skeleton_piel": "teras:block/peluche/skeleton_piel",
+    "skeleton_ropa": "teras:block/peluche/skeleton_ropa",
+    "skeleton_pierna": "teras:block/peluche/skeleton_pierna",
+    "skeleton_bota": "teras:block/peluche/skeleton_bota",
+    "skeleton_manga": "teras:block/peluche/skeleton_manga",
+    "skeleton_mano": "teras:block/peluche/skeleton_mano",
+    "skeleton_boton": "teras:block/peluche/skeleton_boton",
+    "skeleton_brillo": "teras:block/peluche/skeleton_brillo",
+    "skeleton_hueso": "teras:block/peluche/skeleton_hueso"
+  },
+  "elements": [
+    {
+      "name": "skeleton_cara block",
+      "from": [
+        4.0,
+        6.0,
+        4.4
+      ],
+      "to": [
+        12.0,
+        13.0,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_cara",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_piel board",
+      "from": [
+        4.6,
+        13.0,
+        5.0
+      ],
+      "to": [
+        11.4,
+        13.6,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.6,
+            2.4,
+            11.4,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.6,
+            2.4,
+            11.4,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.0,
+            2.4,
+            11.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.0,
+            2.4,
+            11.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.6,
+            5.0,
+            11.4,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_piel board",
+      "from": [
+        3.5,
+        7.0,
+        5.2
+      ],
+      "to": [
+        4.0,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "skeleton_piel board",
+      "from": [
+        12.0,
+        7.0,
+        5.2
+      ],
+      "to": [
+        12.5,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "skeleton_piel board",
+      "from": [
+        4.8,
+        7.0,
+        11.6
+      ],
+      "to": [
+        11.2,
+        12.2,
+        12.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.8,
+            3.8,
+            11.2,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            3.9,
+            3.8,
+            4.4,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            11.6,
+            3.8,
+            12.1,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.8,
+            11.6,
+            11.2,
+            12.1
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_piel",
+          "uv": [
+            4.8,
+            3.9,
+            11.2,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_ropa block",
+      "from": [
+        5.2,
+        1.2,
+        6.0
+      ],
+      "to": [
+        10.8,
+        6.0,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            5.6,
+            10.0,
+            10.0,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            6.0,
+            10.0,
+            10.4,
+            14.8
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            5.2,
+            5.6,
+            10.8,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_ropa block",
+      "from": [
+        4.8,
+        1.0,
+        6.6
+      ],
+      "to": [
+        11.2,
+        4.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            4.8,
+            12.0,
+            11.2,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            4.8,
+            12.0,
+            11.2,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            6.0,
+            12.0,
+            9.4,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            6.6,
+            12.0,
+            10.0,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            4.8,
+            6.6,
+            11.2,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_ropa",
+          "uv": [
+            4.8,
+            6.0,
+            11.2,
+            9.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_pierna block",
+      "from": [
+        4.4,
+        0.0,
+        3.6
+      ],
+      "to": [
+        7.4,
+        2.6,
+        7.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            4.4,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            12.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            3.6,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            4.4,
+            3.6,
+            7.4,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            4.4,
+            8.6,
+            7.4,
+            12.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "skeleton_bota board",
+      "from": [
+        4.2,
+        -0.02,
+        1.8
+      ],
+      "to": [
+        7.6,
+        0.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            8.4,
+            0.0,
+            11.8,
+            0.02
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            4.2,
+            0.0,
+            7.6,
+            0.02
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            12.2,
+            0.0,
+            14.2,
+            0.02
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            1.8,
+            0.0,
+            3.8,
+            0.02
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            4.2,
+            12.2,
+            7.6,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_bota block",
+      "from": [
+        4.2,
+        0.0,
+        1.8
+      ],
+      "to": [
+        7.6,
+        3.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            8.4,
+            13.0,
+            11.8,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            4.2,
+            13.0,
+            7.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            12.2,
+            13.0,
+            14.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            1.8,
+            13.0,
+            3.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            4.2,
+            1.8,
+            7.6,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_manga block",
+      "from": [
+        3.2,
+        3.0,
+        5.6
+      ],
+      "to": [
+        5.4,
+        6.0,
+        8.2
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            7.8,
+            10.0,
+            10.4,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            5.6,
+            10.0,
+            8.2,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            3.2,
+            5.6,
+            5.4,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            3.2,
+            7.8,
+            5.4,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_mano block",
+      "from": [
+        3.1,
+        1.4,
+        5.4
+      ],
+      "to": [
+        5.5,
+        3.2,
+        8.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            10.5,
+            12.8,
+            12.9,
+            14.6
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            3.1,
+            12.8,
+            5.5,
+            14.6
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            7.6,
+            12.8,
+            10.6,
+            14.6
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            5.4,
+            12.8,
+            8.4,
+            14.6
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            3.1,
+            5.4,
+            5.5,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            3.1,
+            7.6,
+            5.5,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_pierna block",
+      "from": [
+        8.6,
+        0.0,
+        3.6
+      ],
+      "to": [
+        11.6,
+        2.6,
+        7.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            11.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            12.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            3.6,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            8.6,
+            3.6,
+            11.6,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_pierna",
+          "uv": [
+            8.6,
+            8.6,
+            11.6,
+            12.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "skeleton_bota board",
+      "from": [
+        8.4,
+        -0.02,
+        1.8
+      ],
+      "to": [
+        11.8,
+        0.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            4.2,
+            0.0,
+            7.6,
+            0.02
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            8.4,
+            0.0,
+            11.8,
+            0.02
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            12.2,
+            0.0,
+            14.2,
+            0.02
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            1.8,
+            0.0,
+            3.8,
+            0.02
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            8.4,
+            12.2,
+            11.8,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_bota block",
+      "from": [
+        8.4,
+        0.0,
+        1.8
+      ],
+      "to": [
+        11.8,
+        3.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            4.2,
+            13.0,
+            7.6,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            8.4,
+            13.0,
+            11.8,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            12.2,
+            13.0,
+            14.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            1.8,
+            13.0,
+            3.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_bota",
+          "uv": [
+            8.4,
+            1.8,
+            11.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_manga block",
+      "from": [
+        10.6,
+        3.0,
+        5.6
+      ],
+      "to": [
+        12.8,
+        6.0,
+        8.2
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            7.8,
+            10.0,
+            10.4,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            5.6,
+            10.0,
+            8.2,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            10.6,
+            5.6,
+            12.8,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_manga",
+          "uv": [
+            10.6,
+            7.8,
+            12.8,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_mano block",
+      "from": [
+        10.5,
+        1.4,
+        5.4
+      ],
+      "to": [
+        12.9,
+        3.2,
+        8.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            3.1,
+            12.8,
+            5.5,
+            14.6
+          ]
+        },
+        "south": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            10.5,
+            12.8,
+            12.9,
+            14.6
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            7.6,
+            12.8,
+            10.6,
+            14.6
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            5.4,
+            12.8,
+            8.4,
+            14.6
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            10.5,
+            5.4,
+            12.9,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_mano",
+          "uv": [
+            10.5,
+            7.6,
+            12.9,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_boton board",
+      "from": [
+        5.2,
+        8.4,
+        4.0
+      ],
+      "to": [
+        6.8,
+        10.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            9.2,
+            6.0,
+            10.8,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            11.5,
+            6.0,
+            12.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            4.0,
+            6.0,
+            4.5,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            5.2,
+            4.0,
+            6.8,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            5.2,
+            11.5,
+            6.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_brillo block",
+      "from": [
+        6.1,
+        9.3,
+        3.9
+      ],
+      "to": [
+        6.6,
+        9.8,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            9.4,
+            6.2,
+            9.9,
+            6.7
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            11.9,
+            6.2,
+            12.1,
+            6.7
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            3.9,
+            6.2,
+            4.1,
+            6.7
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            6.1,
+            3.9,
+            6.6,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            6.1,
+            11.9,
+            6.6,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_boton board",
+      "from": [
+        9.2,
+        8.4,
+        4.0
+      ],
+      "to": [
+        10.8,
+        10.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            5.2,
+            6.0,
+            6.8,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            11.5,
+            6.0,
+            12.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            4.0,
+            6.0,
+            4.5,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            9.2,
+            4.0,
+            10.8,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_boton",
+          "uv": [
+            9.2,
+            11.5,
+            10.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_brillo block",
+      "from": [
+        10.1,
+        9.3,
+        3.9
+      ],
+      "to": [
+        10.6,
+        9.8,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            5.4,
+            6.2,
+            5.9,
+            6.7
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            11.9,
+            6.2,
+            12.1,
+            6.7
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            3.9,
+            6.2,
+            4.1,
+            6.7
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            10.1,
+            3.9,
+            10.6,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_brillo",
+          "uv": [
+            10.1,
+            11.9,
+            10.6,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_hueso rail",
+      "from": [
+        5.8,
+        2.2,
+        5.85
+      ],
+      "to": [
+        10.2,
+        2.8,
+        6.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            13.2,
+            10.2,
+            13.8
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            9.9,
+            13.2,
+            10.15,
+            13.8
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.85,
+            13.2,
+            6.1,
+            13.8
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            5.85,
+            10.2,
+            6.1
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            9.9,
+            10.2,
+            10.15
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_hueso rail",
+      "from": [
+        5.8,
+        3.4,
+        5.85
+      ],
+      "to": [
+        10.2,
+        4.0,
+        6.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            12.0,
+            10.2,
+            12.6
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            9.9,
+            12.0,
+            10.15,
+            12.6
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.85,
+            12.0,
+            6.1,
+            12.6
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            5.85,
+            10.2,
+            6.1
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            9.9,
+            10.2,
+            10.15
+          ]
+        }
+      }
+    },
+    {
+      "name": "skeleton_hueso rail",
+      "from": [
+        5.8,
+        4.6,
+        5.85
+      ],
+      "to": [
+        10.2,
+        5.2,
+        6.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            10.8,
+            10.2,
+            11.4
+          ]
+        },
+        "east": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            9.9,
+            10.8,
+            10.15,
+            11.4
+          ]
+        },
+        "west": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.85,
+            10.8,
+            6.1,
+            11.4
+          ]
+        },
+        "up": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            5.85,
+            10.2,
+            6.1
+          ]
+        },
+        "down": {
+          "texture": "#skeleton_hueso",
+          "uv": [
+            5.8,
+            9.9,
+            10.2,
+            10.15
+          ]
+        }
+      }
+    }
+  ]
+}

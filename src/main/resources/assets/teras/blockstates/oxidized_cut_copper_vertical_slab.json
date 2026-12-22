@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "double=false,facing=north": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab",
+      "uvlock": true
+    },
+    "double=false,facing=east": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab",
+      "y": 90,
+      "uvlock": true
+    },
+    "double=false,facing=south": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab",
+      "y": 180,
+      "uvlock": true
+    },
+    "double=false,facing=west": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab",
+      "y": 270,
+      "uvlock": true
+    },
+    "double=true,facing=north": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab_double"
+    },
+    "double=true,facing=east": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab_double"
+    },
+    "double=true,facing=south": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab_double"
+    },
+    "double=true,facing=west": {
+      "model": "teras:block/oxidized_cut_copper_vertical_slab_double"
+    }
+  }
+}

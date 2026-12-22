@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:skyris_planks"
+    }
+  },
+  "result": {
+    "id": "teras:skyris_stairs",
+    "count": 4
+  }
+}

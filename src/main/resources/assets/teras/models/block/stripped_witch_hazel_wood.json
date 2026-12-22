@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "teras:block/stripped_witch_hazel_log",
+    "end": "teras:block/stripped_witch_hazel_log"
+  }
+}

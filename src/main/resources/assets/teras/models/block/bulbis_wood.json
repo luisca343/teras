@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "teras:block/bulbis_log",
+    "end": "teras:block/bulbis_log"
+  }
+}

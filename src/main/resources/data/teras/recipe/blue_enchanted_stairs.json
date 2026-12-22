@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:blue_enchanted_planks"
+    }
+  },
+  "result": {
+    "id": "teras:blue_enchanted_stairs",
+    "count": 4
+  }
+}

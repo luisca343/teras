@@ -1,0 +1,934 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/peluche/asian_ojo",
+    "asian_ojo": "teras:block/peluche/asian_ojo",
+    "asian_lunares": "teras:block/peluche/asian_lunares",
+    "asian_negro": "teras:block/peluche/asian_negro",
+    "asian_mano": "teras:block/peluche/asian_mano"
+  },
+  "elements": [
+    {
+      "name": "asian_ojo block",
+      "from": [
+        4.0,
+        6.0,
+        4.4
+      ],
+      "to": [
+        12.0,
+        13.0,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_ojo",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        },
+        "down": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_lunares board",
+      "from": [
+        4.6,
+        13.0,
+        5.0
+      ],
+      "to": [
+        11.4,
+        13.6,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.6,
+            2.4,
+            11.4,
+            3.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.6,
+            2.4,
+            11.4,
+            3.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.0,
+            2.4,
+            11.0,
+            3.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.0,
+            2.4,
+            11.0,
+            3.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.6,
+            5.0,
+            11.4,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#asian_lunares",
+          "uv": [
+            4.6,
+            5.0,
+            11.4,
+            11.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_lunares board",
+      "from": [
+        3.5,
+        7.0,
+        5.2
+      ],
+      "to": [
+        4.0,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_lunares",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_lunares",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "asian_lunares board",
+      "from": [
+        12.0,
+        7.0,
+        5.2
+      ],
+      "to": [
+        12.5,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_lunares",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_lunares",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#asian_lunares",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        5.2,
+        1.2,
+        6.0
+      ],
+      "to": [
+        10.8,
+        6.0,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.6,
+            10.0,
+            10.0,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            6.0,
+            10.0,
+            10.4,
+            14.8
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.2,
+            6.0,
+            10.8,
+            10.4
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.2,
+            5.6,
+            10.8,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        3.9,
+        0.0,
+        5.4
+      ],
+      "to": [
+        6.9,
+        3.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.1,
+            12.6,
+            12.1,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.9,
+            12.6,
+            6.9,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            7.4,
+            12.6,
+            10.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.4,
+            12.6,
+            8.6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.9,
+            5.4,
+            6.9,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.9,
+            7.4,
+            6.9,
+            10.6
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        3.8,
+        0.03,
+        3.4
+      ],
+      "to": [
+        7.0,
+        1.6,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.0,
+            14.4,
+            12.2,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.8,
+            14.4,
+            7.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            10.4,
+            14.4,
+            12.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.4,
+            14.4,
+            5.6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.8,
+            3.4,
+            7.0,
+            5.6
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.8,
+            10.4,
+            7.0,
+            12.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        3.2,
+        3.0,
+        4.8
+      ],
+      "to": [
+        5.4,
+        6.0,
+        7.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            8.6,
+            10.0,
+            11.2,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            4.8,
+            10.0,
+            7.4,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.2,
+            4.8,
+            5.4,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.2,
+            8.6,
+            5.4,
+            11.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_mano block",
+      "from": [
+        3.1,
+        2.0,
+        3.4
+      ],
+      "to": [
+        5.5,
+        3.8,
+        5.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#asian_mano",
+          "uv": [
+            10.5,
+            12.2,
+            12.9,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_mano",
+          "uv": [
+            3.1,
+            12.2,
+            5.5,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_mano",
+          "uv": [
+            10.6,
+            12.2,
+            12.6,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_mano",
+          "uv": [
+            3.4,
+            12.2,
+            5.4,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_mano",
+          "uv": [
+            3.1,
+            3.4,
+            5.5,
+            5.4
+          ]
+        },
+        "down": {
+          "texture": "#asian_mano",
+          "uv": [
+            3.1,
+            10.6,
+            5.5,
+            12.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        9.1,
+        0.0,
+        5.4
+      ],
+      "to": [
+        12.1,
+        3.4,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.9,
+            12.6,
+            6.9,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.1,
+            12.6,
+            12.1,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            7.4,
+            12.6,
+            10.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            5.4,
+            12.6,
+            8.6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.1,
+            5.4,
+            12.1,
+            8.6
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.1,
+            7.4,
+            12.1,
+            10.6
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        9.0,
+        0.03,
+        3.4
+      ],
+      "to": [
+        12.2,
+        1.6,
+        5.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.8,
+            14.4,
+            7.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.0,
+            14.4,
+            12.2,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            10.4,
+            14.4,
+            12.6,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.4,
+            14.4,
+            5.6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.0,
+            3.4,
+            12.2,
+            5.6
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            9.0,
+            10.4,
+            12.2,
+            12.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_negro block",
+      "from": [
+        10.6,
+        3.0,
+        4.8
+      ],
+      "to": [
+        12.8,
+        6.0,
+        7.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#asian_negro",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_negro",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_negro",
+          "uv": [
+            8.6,
+            10.0,
+            11.2,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_negro",
+          "uv": [
+            4.8,
+            10.0,
+            7.4,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_negro",
+          "uv": [
+            10.6,
+            4.8,
+            12.8,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#asian_negro",
+          "uv": [
+            10.6,
+            8.6,
+            12.8,
+            11.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "asian_mano block",
+      "from": [
+        10.5,
+        2.0,
+        3.4
+      ],
+      "to": [
+        12.9,
+        3.8,
+        5.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#asian_mano",
+          "uv": [
+            3.1,
+            12.2,
+            5.5,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#asian_mano",
+          "uv": [
+            10.5,
+            12.2,
+            12.9,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#asian_mano",
+          "uv": [
+            10.6,
+            12.2,
+            12.6,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#asian_mano",
+          "uv": [
+            3.4,
+            12.2,
+            5.4,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#asian_mano",
+          "uv": [
+            10.5,
+            3.4,
+            12.9,
+            5.4
+          ]
+        },
+        "down": {
+          "texture": "#asian_mano",
+          "uv": [
+            10.5,
+            10.6,
+            12.9,
+            12.6
+          ]
+        }
+      }
+    }
+  ]
+}

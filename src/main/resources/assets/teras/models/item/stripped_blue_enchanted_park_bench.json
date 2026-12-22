@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/stripped_blue_enchanted_park_bench",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.219,
+        -0.373,
+        0
+      ],
+      "scale": [
+        0.619,
+        0.619,
+        0.619
+      ]
+    }
+  }
+}

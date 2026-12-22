@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "teras:block/skyris_crafting_table_front",
+    "up": "teras:block/skyris_crafting_table_top",
+    "down": "teras:block/skyris_planks",
+    "north": "teras:block/skyris_crafting_table_front",
+    "south": "teras:block/skyris_crafting_table_front",
+    "east": "teras:block/skyris_crafting_table_side",
+    "west": "teras:block/skyris_crafting_table_side"
+  }
+}

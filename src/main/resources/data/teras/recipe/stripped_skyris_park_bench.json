@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "park_bench",
+  "pattern": [
+    "###",
+    "I I"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_skyris_log"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_skyris_park_bench",
+    "count": 4
+  }
+}

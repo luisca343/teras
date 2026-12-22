@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/bulbis_slab"
+    },
+    "type=double": {
+      "model": "teras:block/bulbis_planks"
+    },
+    "type=top": {
+      "model": "teras:block/bulbis_slab_top"
+    }
+  }
+}

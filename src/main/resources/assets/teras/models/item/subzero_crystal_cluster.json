@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/subzero_crystal_cluster",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.0,
+        1.314,
+        0
+      ],
+      "scale": [
+        0.893,
+        0.893,
+        0.893
+      ]
+    }
+  }
+}

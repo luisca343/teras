@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_trapdoor",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:witch_hazel_planks"
+    }
+  },
+  "result": {
+    "id": "teras:witch_hazel_trapdoor",
+    "count": 2
+  }
+}

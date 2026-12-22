@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "teras:block/lament_planks",
+    "top": "teras:block/lament_planks",
+    "side": "teras:block/lament_planks"
+  }
+}

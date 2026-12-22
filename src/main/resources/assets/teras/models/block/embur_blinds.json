@@ -1,0 +1,10 @@
+{
+  "parent": "teras:block/blue_enchanted_blinds",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/embur_planks",
+    "wood": "teras:block/embur_planks",
+    "timber": "teras:block/stripped_embur_log",
+    "iron": "teras:block/pueblo/forja"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:black_ice"
+    }
+  },
+  "result": {
+    "id": "teras:packed_black_ice",
+    "count": 1
+  }
+}

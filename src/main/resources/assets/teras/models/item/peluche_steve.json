@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/peluche_steve",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.419,
+        0.696,
+        0
+      ],
+      "scale": [
+        0.791,
+        0.791,
+        0.791
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "blinds",
+  "pattern": [
+    "###",
+    "S#S",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:ether_slab"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "teras:ether_blinds",
+    "count": 6
+  }
+}

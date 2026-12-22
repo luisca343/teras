@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/peluche_flammango",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.569,
+        0.424,
+        0
+      ],
+      "scale": [
+        0.766,
+        0.766,
+        0.766
+      ]
+    }
+  }
+}

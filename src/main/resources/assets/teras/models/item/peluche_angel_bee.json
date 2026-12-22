@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/peluche_angel_bee",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.389,
+        0.678,
+        0
+      ],
+      "scale": [
+        0.787,
+        0.787,
+        0.787
+      ]
+    }
+  }
+}

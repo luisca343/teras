@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "blinds",
+  "pattern": [
+    "###",
+    "S#S",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:lament_slab"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "teras:lament_blinds",
+    "count": 6
+  }
+}

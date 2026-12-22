@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/peluche_steve"
+    },
+    "facing=east": {
+      "model": "teras:block/peluche_steve",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "teras:block/peluche_steve",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "teras:block/peluche_steve",
+      "y": 270
+    }
+  }
+}

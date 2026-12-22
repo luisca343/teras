@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_sythian_log"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_sythian_wood",
+    "count": 3
+  }
+}

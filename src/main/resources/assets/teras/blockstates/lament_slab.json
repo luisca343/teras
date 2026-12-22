@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/lament_slab"
+    },
+    "type=double": {
+      "model": "teras:block/lament_planks"
+    },
+    "type=top": {
+      "model": "teras:block/lament_slab_top"
+    }
+  }
+}

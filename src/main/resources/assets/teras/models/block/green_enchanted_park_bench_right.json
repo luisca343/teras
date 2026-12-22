@@ -1,0 +1,9 @@
+{
+  "parent": "teras:block/blue_enchanted_park_bench_right",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/green_enchanted_planks",
+    "wood": "teras:block/green_enchanted_planks",
+    "iron": "teras:block/pueblo/forja"
+  }
+}

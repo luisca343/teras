@@ -64,6 +64,7 @@ public class Teras {
         // running Teras for regions or starbank should not need a trinket mod for a system it does
         // not use. Charms fall back to the offhand there.
         event.enqueueWork(es.boffmedia.teras.dungeon.gear.GearCurios::register);
+        event.enqueueWork(es.boffmedia.teras.init.BloquesPueblo::setFlammable);
         event.enqueueWork(() -> {
             // Quest system: no-op unless CustomNPCs is installed. QuestBridge is the only class named
             // here, so no `noppes` class is loaded on a server without it.

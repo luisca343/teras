@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "teras:nightshade_logs"
+    }
+  ],
+  "result": {
+    "id": "teras:nightshade_planks",
+    "count": 4
+  }
+}

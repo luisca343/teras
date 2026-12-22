@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "teras:block/bulbis_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "teras:block/bulbis_wood"
+    },
+    "axis=z": {
+      "model": "teras:block/bulbis_wood",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:nightshade_planks"
+    }
+  },
+  "result": {
+    "id": "teras:nightshade_stairs",
+    "count": 4
+  }
+}

@@ -4,7 +4,9 @@ import es.boffmedia.teras.Teras;
 import es.boffmedia.teras.blocks.BloqueAguasTermales;
 import es.boffmedia.teras.blocks.BloqueTeras;
 import es.boffmedia.teras.blocks.Funko;
+import es.boffmedia.teras.blocks.Mueble;
 import es.boffmedia.teras.blocks.PictureFrame;
+import es.boffmedia.teras.blocks.Recreativa;
 import es.boffmedia.teras.items.ObjetoColocable;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
@@ -63,6 +65,33 @@ public final class BlockInit {
     public static final DeferredBlock<FlowerBlock> LAVENDER = registerWithItem("lavender",
             () -> new FlowerBlock(MobEffects.NIGHT_VISION, LAVENDER_STEW_SECONDS,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY)));
+
+    /**
+     * Three pieces the 1.16.5 towns were furnished with and the 1.21.1 pack has nothing close to.
+     * Scenery only: the television shows nothing (that is {@link #PICTURE_FRAME}'s job) and the
+     * arcade plays nothing.
+     */
+    public static final DeferredBlock<Mueble> TELEVISOR = registerWithItem("televisor",
+            () -> new Mueble(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .sound(SoundType.METAL)
+                    .strength(0.8F)
+                    .noOcclusion(), 3, 16));
+
+    public static final DeferredBlock<Mueble> BIOMBO = registerWithItem("biombo",
+            () -> new Mueble(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .sound(SoundType.WOOD)
+                    .strength(0.8F)
+                    .ignitedByLava()
+                    .noOcclusion(), 2, 28));
+
+    public static final DeferredBlock<Recreativa> RECREATIVA = registerWithItem("recreativa",
+            () -> new Recreativa(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .sound(SoundType.METAL)
+                    .strength(1.5F)
+                    .noOcclusion()));
 
     /**
      * The wall a secret room hides behind. Its own block rather than vanilla cracked bricks so a
@@ -125,6 +154,10 @@ public final class BlockInit {
     /** One block plus one {@link ObjetoColocable} per {@link ComidasTeras#COMIDAS} entry. */
     public static final List<DeferredBlock<BloqueTeras>> COMIDAS = registerComidas();
 
+    static {
+        BloquesPueblo.init();
+    }
+
     private static DeferredBlock<Block> marca(String name, MapColor color) {
         return registerWithItem(name, () -> new Block(BlockBehaviour.Properties.of()
                 .mapColor(color)
@@ -163,7 +196,7 @@ public final class BlockInit {
         return blocks;
     }
 
-    private static <B extends Block> DeferredBlock<B> registerWithItem(String name, Supplier<B> block) {
+    static <B extends Block> DeferredBlock<B> registerWithItem(String name, Supplier<B> block) {
         DeferredBlock<B> registered = BLOCKS.register(name, block);
         ItemInit.ITEMS.registerSimpleBlockItem(registered);
         return registered;

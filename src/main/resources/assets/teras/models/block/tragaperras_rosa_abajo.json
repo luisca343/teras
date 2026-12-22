@@ -1,0 +1,987 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/pueblo/chapa_rosa",
+    "chapa_rosa": "teras:block/pueblo/chapa_rosa",
+    "televisor_carcasa": "teras:block/televisor_carcasa",
+    "acero": "teras:block/pueblo/acero",
+    "oro_viejo": "teras:block/pueblo/oro_viejo",
+    "cera_grana": "teras:block/pueblo/cera_grana",
+    "laton": "teras:block/pueblo/laton",
+    "boton_azul": "teras:block/pueblo/boton_azul",
+    "rodillos": "teras:block/pueblo/rodillos"
+  },
+  "elements": [
+    {
+      "name": "chapa_rosa block",
+      "from": [
+        1.0,
+        0.03,
+        3.0
+      ],
+      "to": [
+        15.0,
+        12.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            4.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            4.0,
+            15.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            4.0,
+            13.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            3.0,
+            4.0,
+            15.0,
+            16.0
+          ]
+        },
+        "down": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "televisor_carcasa board",
+      "from": [
+        0.6,
+        0.0,
+        2.6
+      ],
+      "to": [
+        15.4,
+        1.6,
+        15.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            0.6,
+            14.4,
+            15.4,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            0.6,
+            14.4,
+            15.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            0.6,
+            14.4,
+            13.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            2.6,
+            14.4,
+            15.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            0.6,
+            2.6,
+            15.4,
+            15.4
+          ]
+        },
+        "down": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            0.6,
+            0.6,
+            15.4,
+            13.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "televisor_carcasa board",
+      "from": [
+        3.0,
+        3.0,
+        2.2
+      ],
+      "to": [
+        13.0,
+        8.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            3.0,
+            8.0,
+            13.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            13.0,
+            8.0,
+            13.8,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            2.2,
+            8.0,
+            3.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            3.0,
+            2.2,
+            13.0,
+            3.0
+          ]
+        },
+        "down": {
+          "texture": "#televisor_carcasa",
+          "uv": [
+            3.0,
+            13.0,
+            13.0,
+            13.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "acero rail",
+      "from": [
+        3.6,
+        3.03,
+        1.0
+      ],
+      "to": [
+        12.4,
+        4.0,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#acero",
+          "uv": [
+            3.6,
+            12.0,
+            12.4,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#acero",
+          "uv": [
+            13.0,
+            12.0,
+            15.0,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#acero",
+          "uv": [
+            1.0,
+            12.0,
+            3.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#acero",
+          "uv": [
+            3.6,
+            1.0,
+            12.4,
+            3.0
+          ]
+        },
+        "down": {
+          "texture": "#acero",
+          "uv": [
+            3.6,
+            13.0,
+            12.4,
+            15.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "acero rail",
+      "from": [
+        3.6,
+        4.0,
+        1.0
+      ],
+      "to": [
+        12.4,
+        4.8,
+        1.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#acero",
+          "uv": [
+            3.6,
+            11.2,
+            12.4,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#acero",
+          "uv": [
+            3.6,
+            11.2,
+            12.4,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#acero",
+          "uv": [
+            14.5,
+            11.2,
+            15.0,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#acero",
+          "uv": [
+            1.0,
+            11.2,
+            1.5,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#acero",
+          "uv": [
+            3.6,
+            1.0,
+            12.4,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "oro_viejo board",
+      "from": [
+        5.0,
+        4.0,
+        1.6
+      ],
+      "to": [
+        6.1,
+        4.3,
+        2.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oro_viejo",
+          "uv": [
+            9.9,
+            11.7,
+            11.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#oro_viejo",
+          "uv": [
+            13.4,
+            11.7,
+            14.4,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#oro_viejo",
+          "uv": [
+            1.6,
+            11.7,
+            2.6,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#oro_viejo",
+          "uv": [
+            5.0,
+            1.6,
+            6.1,
+            2.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "oro_viejo board",
+      "from": [
+        7.2,
+        4.0,
+        1.7
+      ],
+      "to": [
+        8.3,
+        4.3,
+        2.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oro_viejo",
+          "uv": [
+            7.7,
+            11.7,
+            8.8,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#oro_viejo",
+          "uv": [
+            13.3,
+            11.7,
+            14.3,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#oro_viejo",
+          "uv": [
+            1.7,
+            11.7,
+            2.7,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#oro_viejo",
+          "uv": [
+            7.2,
+            1.7,
+            8.3,
+            2.7
+          ]
+        }
+      }
+    },
+    {
+      "name": "oro_viejo board",
+      "from": [
+        9.6,
+        4.0,
+        1.5
+      ],
+      "to": [
+        10.7,
+        4.3,
+        2.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#oro_viejo",
+          "uv": [
+            13.5,
+            11.7,
+            14.5,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#oro_viejo",
+          "uv": [
+            1.5,
+            11.7,
+            2.5,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#oro_viejo",
+          "uv": [
+            9.6,
+            1.5,
+            10.7,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "oro_viejo board",
+      "from": [
+        6.2,
+        4.3,
+        1.8
+      ],
+      "to": [
+        7.3,
+        4.6,
+        2.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#oro_viejo",
+          "uv": [
+            8.7,
+            11.4,
+            9.8,
+            11.7
+          ]
+        },
+        "east": {
+          "texture": "#oro_viejo",
+          "uv": [
+            13.2,
+            11.4,
+            14.2,
+            11.7
+          ]
+        },
+        "west": {
+          "texture": "#oro_viejo",
+          "uv": [
+            1.8,
+            11.4,
+            2.8,
+            11.7
+          ]
+        },
+        "up": {
+          "texture": "#oro_viejo",
+          "uv": [
+            6.2,
+            1.8,
+            7.3,
+            2.8
+          ]
+        },
+        "down": {
+          "texture": "#oro_viejo",
+          "uv": [
+            6.2,
+            13.2,
+            7.3,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "chapa_rosa board",
+      "from": [
+        1.0,
+        12.0,
+        1.6
+      ],
+      "to": [
+        15.0,
+        14.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            2.0,
+            15.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            2.0,
+            14.4,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.6,
+            2.0,
+            15.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            1.6,
+            15.0,
+            15.0
+          ]
+        },
+        "down": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            14.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "cera_grana block",
+      "from": [
+        4.0,
+        14.0,
+        2.4
+      ],
+      "to": [
+        5.6,
+        14.5,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cera_grana",
+          "uv": [
+            10.4,
+            1.5,
+            12.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#cera_grana",
+          "uv": [
+            4.0,
+            1.5,
+            5.6,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#cera_grana",
+          "uv": [
+            12.2,
+            1.5,
+            13.6,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#cera_grana",
+          "uv": [
+            2.4,
+            1.5,
+            3.8,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#cera_grana",
+          "uv": [
+            4.0,
+            2.4,
+            5.6,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "laton block",
+      "from": [
+        7.2,
+        14.0,
+        2.4
+      ],
+      "to": [
+        8.8,
+        14.5,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laton",
+          "uv": [
+            7.2,
+            1.5,
+            8.8,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#laton",
+          "uv": [
+            7.2,
+            1.5,
+            8.8,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#laton",
+          "uv": [
+            12.2,
+            1.5,
+            13.6,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#laton",
+          "uv": [
+            2.4,
+            1.5,
+            3.8,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#laton",
+          "uv": [
+            7.2,
+            2.4,
+            8.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "boton_azul block",
+      "from": [
+        10.4,
+        14.0,
+        2.4
+      ],
+      "to": [
+        12.0,
+        14.5,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#boton_azul",
+          "uv": [
+            4.0,
+            1.5,
+            5.6,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#boton_azul",
+          "uv": [
+            10.4,
+            1.5,
+            12.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#boton_azul",
+          "uv": [
+            12.2,
+            1.5,
+            13.6,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#boton_azul",
+          "uv": [
+            2.4,
+            1.5,
+            3.8,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#boton_azul",
+          "uv": [
+            10.4,
+            2.4,
+            12.0,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "chapa_rosa board",
+      "from": [
+        1.0,
+        14.0,
+        5.0
+      ],
+      "to": [
+        15.0,
+        16.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "south": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            1.0,
+            0.0,
+            11.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#chapa_rosa",
+          "uv": [
+            5.0,
+            0.0,
+            15.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "laton rail",
+      "from": [
+        2.0,
+        15.0,
+        4.4
+      ],
+      "to": [
+        14.0,
+        16.0,
+        5.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#laton",
+          "uv": [
+            2.0,
+            0.0,
+            14.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#laton",
+          "uv": [
+            11.0,
+            0.0,
+            11.6,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#laton",
+          "uv": [
+            4.4,
+            0.0,
+            5.0,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#laton",
+          "uv": [
+            2.0,
+            11.0,
+            14.0,
+            11.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "rodillos rail",
+      "from": [
+        2.8,
+        15.8,
+        4.2
+      ],
+      "to": [
+        13.2,
+        16.0,
+        4.6
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#rodillos",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#rodillos",
+          "uv": [
+            11.4,
+            0.0,
+            11.8,
+            0.2
+          ]
+        },
+        "west": {
+          "texture": "#rodillos",
+          "uv": [
+            4.2,
+            0.0,
+            4.6,
+            0.2
+          ]
+        },
+        "down": {
+          "texture": "#rodillos",
+          "uv": [
+            2.8,
+            11.4,
+            13.2,
+            11.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "acero rail",
+      "from": [
+        0.0,
+        15.0,
+        8.0
+      ],
+      "to": [
+        1.0,
+        16.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#acero",
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#acero",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#acero",
+          "uv": [
+            8.0,
+            0.0,
+            11.0,
+            1.0
+          ],
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#acero",
+          "uv": [
+            5.0,
+            0.0,
+            8.0,
+            1.0
+          ],
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

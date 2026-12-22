@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:stripped_bulbis_log"
+    }
+  },
+  "result": {
+    "id": "teras:stripped_bulbis_wood",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:nightshade_planks"
+    }
+  },
+  "result": {
+    "id": "teras:nightshade_slab",
+    "count": 6
+  }
+}

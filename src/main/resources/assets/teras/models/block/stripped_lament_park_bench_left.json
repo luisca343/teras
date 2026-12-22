@@ -1,0 +1,9 @@
+{
+  "parent": "teras:block/stripped_blue_enchanted_park_bench_left",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/stripped_lament_log",
+    "timber": "teras:block/stripped_lament_log",
+    "iron": "teras:block/pueblo/forja"
+  }
+}

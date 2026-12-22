@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/peluche_asian_half"
+    },
+    "facing=east": {
+      "model": "teras:block/peluche_asian_half",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "teras:block/peluche_asian_half",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "teras:block/peluche_asian_half",
+      "y": 270
+    }
+  }
+}

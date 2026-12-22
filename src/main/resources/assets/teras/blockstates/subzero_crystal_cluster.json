@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "teras:block/subzero_crystal_cluster"
+    },
+    "facing=down": {
+      "model": "teras:block/subzero_crystal_cluster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "teras:block/subzero_crystal_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "teras:block/subzero_crystal_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "teras:block/subzero_crystal_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "teras:block/subzero_crystal_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

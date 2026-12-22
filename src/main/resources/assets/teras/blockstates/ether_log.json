@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "teras:block/ether_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "teras:block/ether_log"
+    },
+    "axis=z": {
+      "model": "teras:block/ether_log",
+      "x": 90
+    }
+  }
+}

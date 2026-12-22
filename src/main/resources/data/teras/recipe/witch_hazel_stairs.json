@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:witch_hazel_planks"
+    }
+  },
+  "result": {
+    "id": "teras:witch_hazel_stairs",
+    "count": 4
+  }
+}

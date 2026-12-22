@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "teras:block/televisor",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "teras:block/televisor",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "teras:block/televisor"
+    },
+    "facing=west": {
+      "model": "teras:block/televisor",
+      "y": 90
+    }
+  }
+}

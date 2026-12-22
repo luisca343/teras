@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/peluche_asian_half",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.308,
+        1.059,
+        0
+      ],
+      "scale": [
+        0.871,
+        0.871,
+        0.871
+      ]
+    }
+  }
+}

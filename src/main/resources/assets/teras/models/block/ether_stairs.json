@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "teras:block/ether_planks",
+    "top": "teras:block/ether_planks",
+    "side": "teras:block/ether_planks"
+  }
+}

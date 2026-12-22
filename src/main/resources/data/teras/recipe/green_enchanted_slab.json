@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:green_enchanted_planks"
+    }
+  },
+  "result": {
+    "id": "teras:green_enchanted_slab",
+    "count": 6
+  }
+}

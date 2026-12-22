@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "teras:witch_hazel_planks"
+    }
+  ],
+  "result": {
+    "id": "teras:witch_hazel_button",
+    "count": 1
+  }
+}

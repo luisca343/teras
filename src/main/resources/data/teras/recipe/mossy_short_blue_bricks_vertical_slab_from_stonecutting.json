@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createdeco"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "createdeco:short_blue_bricks"
+  },
+  "result": {
+    "id": "teras:mossy_short_blue_bricks_vertical_slab",
+    "count": 2
+  }
+}

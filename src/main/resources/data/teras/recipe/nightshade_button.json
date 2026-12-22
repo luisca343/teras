@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "teras:nightshade_planks"
+    }
+  ],
+  "result": {
+    "id": "teras:nightshade_button",
+    "count": 1
+  }
+}

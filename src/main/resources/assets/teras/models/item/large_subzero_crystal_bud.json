@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/large_subzero_crystal_bud",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        -0.106,
+        2.734,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

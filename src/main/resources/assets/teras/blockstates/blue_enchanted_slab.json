@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/blue_enchanted_slab"
+    },
+    "type=double": {
+      "model": "teras:block/blue_enchanted_planks"
+    },
+    "type=top": {
+      "model": "teras:block/blue_enchanted_slab_top"
+    }
+  }
+}

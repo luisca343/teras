@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "teras:block/imparius_bookshelf",
+    "end": "teras:block/imparius_planks"
+  }
+}

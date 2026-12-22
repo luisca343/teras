@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "teras:block/embur_gel_vines"
+    },
+    "tip=true": {
+      "model": "teras:block/embur_gel_vines_tip"
+    }
+  }
+}

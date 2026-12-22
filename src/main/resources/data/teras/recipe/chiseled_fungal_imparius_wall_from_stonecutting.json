@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "teras:chiseled_fungal_imparius"
+  },
+  "result": {
+    "id": "teras:chiseled_fungal_imparius_wall",
+    "count": 1
+  }
+}

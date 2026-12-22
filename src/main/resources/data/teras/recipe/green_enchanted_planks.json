@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "teras:green_enchanted_logs"
+    }
+  ],
+  "result": {
+    "id": "teras:green_enchanted_planks",
+    "count": 4
+  }
+}

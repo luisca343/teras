@@ -1,0 +1,2119 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "teras:block/peluche/angel_bee_cara",
+    "angel_bee_cara": "teras:block/peluche/angel_bee_cara",
+    "angel_bee_piel": "teras:block/peluche/angel_bee_piel",
+    "angel_bee_pelo": "teras:block/peluche/angel_bee_pelo",
+    "angel_bee_ropa": "teras:block/peluche/angel_bee_ropa",
+    "angel_bee_pierna": "teras:block/peluche/angel_bee_pierna",
+    "angel_bee_bota": "teras:block/peluche/angel_bee_bota",
+    "angel_bee_manga": "teras:block/peluche/angel_bee_manga",
+    "angel_bee_mano": "teras:block/peluche/angel_bee_mano",
+    "angel_bee_boton": "teras:block/peluche/angel_bee_boton",
+    "angel_bee_brillo": "teras:block/peluche/angel_bee_brillo",
+    "angel_bee_pelo2": "teras:block/peluche/angel_bee_pelo2",
+    "angel_bee_fl": "teras:block/peluche/angel_bee_fl",
+    "angel_bee_fc": "teras:block/peluche/angel_bee_fc",
+    "angel_bee_hojita": "teras:block/peluche/angel_bee_hojita"
+  },
+  "elements": [
+    {
+      "name": "angel_bee_cara block",
+      "from": [
+        4.0,
+        6.0,
+        4.4
+      ],
+      "to": [
+        12.0,
+        13.0,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_cara",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            4.0,
+            3.0,
+            12.0,
+            10.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            4.4,
+            3.0,
+            11.6,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            4.0,
+            4.4,
+            12.0,
+            11.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_piel board",
+      "from": [
+        3.5,
+        7.0,
+        5.2
+      ],
+      "to": [
+        4.0,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            5.2,
+            3.5,
+            10.8,
+            4.0
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "angel_bee_piel board",
+      "from": [
+        12.0,
+        7.0,
+        5.2
+      ],
+      "to": [
+        12.5,
+        12.2,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            3.5,
+            3.8,
+            4.0,
+            9.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            12.0,
+            3.8,
+            12.5,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            5.2,
+            3.8,
+            10.8,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            5.2,
+            12.0,
+            10.8,
+            12.5
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "angel_bee_piel board",
+      "from": [
+        4.8,
+        7.0,
+        11.6
+      ],
+      "to": [
+        11.2,
+        12.2,
+        12.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            4.8,
+            3.8,
+            11.2,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            3.9,
+            3.8,
+            4.4,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            11.6,
+            3.8,
+            12.1,
+            9.0
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_piel",
+          "uv": [
+            4.8,
+            3.9,
+            11.2,
+            4.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo board",
+      "from": [
+        3.7,
+        12.0,
+        4.1
+      ],
+      "to": [
+        12.3,
+        14.1,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.7,
+            1.9,
+            12.3,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.7,
+            1.9,
+            12.3,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            1.9,
+            11.9,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            4.1,
+            1.9,
+            12.2,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.7,
+            4.1,
+            12.3,
+            12.2
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.7,
+            3.8,
+            12.3,
+            11.9
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo board",
+      "from": [
+        4.4,
+        14.1,
+        4.8
+      ],
+      "to": [
+        11.6,
+        14.6,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            4.4,
+            1.4,
+            11.6,
+            1.9
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            4.4,
+            1.4,
+            11.6,
+            1.9
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            4.6,
+            1.4,
+            11.2,
+            1.9
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            4.8,
+            1.4,
+            11.4,
+            1.9
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            4.4,
+            4.8,
+            11.6,
+            11.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo board",
+      "from": [
+        3.2,
+        9.0,
+        7.0
+      ],
+      "to": [
+        3.8,
+        13.0,
+        12.23
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            12.2,
+            3.0,
+            12.8,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.2,
+            3.0,
+            3.8,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            3.0,
+            9.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            7.0,
+            3.0,
+            12.2,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            7.0,
+            3.2,
+            12.2,
+            3.8
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            3.2,
+            9.0,
+            3.8
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo board",
+      "from": [
+        12.2,
+        9.0,
+        7.0
+      ],
+      "to": [
+        12.8,
+        13.0,
+        12.23
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.2,
+            3.0,
+            3.8,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            12.2,
+            3.0,
+            12.8,
+            7.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            3.0,
+            9.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            7.0,
+            3.0,
+            12.2,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            7.0,
+            12.2,
+            12.2,
+            12.8
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            12.2,
+            9.0,
+            12.8
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo board",
+      "from": [
+        3.8,
+        7.6,
+        11.7
+      ],
+      "to": [
+        12.2,
+        12.4,
+        12.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            3.6,
+            12.2,
+            8.4
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            3.6,
+            12.2,
+            8.4
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.3,
+            3.6,
+            4.3,
+            8.4
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            11.7,
+            3.6,
+            12.7,
+            8.4
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            11.7,
+            12.2,
+            12.7
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_pelo",
+          "uv": [
+            3.8,
+            3.3,
+            12.2,
+            4.3
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_ropa block",
+      "from": [
+        5.2,
+        1.2,
+        6.0
+      ],
+      "to": [
+        10.8,
+        6.0,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            5.2,
+            10.0,
+            10.8,
+            14.8
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            5.6,
+            10.0,
+            10.0,
+            14.8
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            6.0,
+            10.0,
+            10.4,
+            14.8
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            5.2,
+            5.6,
+            10.8,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_ropa block",
+      "from": [
+        4.8,
+        1.0,
+        6.6
+      ],
+      "to": [
+        11.2,
+        4.0,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            4.8,
+            12.0,
+            11.2,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            4.8,
+            12.0,
+            11.2,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            6.0,
+            12.0,
+            9.4,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            6.6,
+            12.0,
+            10.0,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            4.8,
+            6.6,
+            11.2,
+            10.0
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_ropa",
+          "uv": [
+            4.8,
+            6.0,
+            11.2,
+            9.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pierna block",
+      "from": [
+        4.4,
+        0.0,
+        3.6
+      ],
+      "to": [
+        7.4,
+        2.6,
+        7.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            4.4,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            12.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            3.6,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            4.4,
+            3.6,
+            7.4,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            4.4,
+            8.6,
+            7.4,
+            12.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "angel_bee_bota board",
+      "from": [
+        4.2,
+        -0.02,
+        1.8
+      ],
+      "to": [
+        7.6,
+        0.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            8.4,
+            0.0,
+            11.8,
+            0.02
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            4.2,
+            0.0,
+            7.6,
+            0.02
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            12.2,
+            0.0,
+            14.2,
+            0.02
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            1.8,
+            0.0,
+            3.8,
+            0.02
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            4.2,
+            12.2,
+            7.6,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_bota block",
+      "from": [
+        4.2,
+        0.0,
+        1.8
+      ],
+      "to": [
+        7.6,
+        3.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            8.4,
+            13.0,
+            11.8,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            4.2,
+            13.0,
+            7.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            12.2,
+            13.0,
+            14.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            1.8,
+            13.0,
+            3.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            4.2,
+            1.8,
+            7.6,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_manga block",
+      "from": [
+        3.2,
+        3.0,
+        5.6
+      ],
+      "to": [
+        5.4,
+        6.0,
+        8.2
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            7.8,
+            10.0,
+            10.4,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            5.6,
+            10.0,
+            8.2,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            3.2,
+            5.6,
+            5.4,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            3.2,
+            7.8,
+            5.4,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_mano block",
+      "from": [
+        3.1,
+        1.4,
+        5.4
+      ],
+      "to": [
+        5.5,
+        3.2,
+        8.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": -22.5,
+        "origin": [
+          5,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            10.5,
+            12.8,
+            12.9,
+            14.6
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            3.1,
+            12.8,
+            5.5,
+            14.6
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            7.6,
+            12.8,
+            10.6,
+            14.6
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            5.4,
+            12.8,
+            8.4,
+            14.6
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            3.1,
+            5.4,
+            5.5,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            3.1,
+            7.6,
+            5.5,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pierna block",
+      "from": [
+        8.6,
+        0.0,
+        3.6
+      ],
+      "to": [
+        11.6,
+        2.6,
+        7.4
+      ],
+      "faces": {
+        "south": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            11.6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            8.6,
+            13.4,
+            12.4,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            3.6,
+            13.4,
+            7.4,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            8.6,
+            3.6,
+            11.6,
+            7.4
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_pierna",
+          "uv": [
+            8.6,
+            8.6,
+            11.6,
+            12.4
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "angel_bee_bota board",
+      "from": [
+        8.4,
+        -0.02,
+        1.8
+      ],
+      "to": [
+        11.8,
+        0.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            4.2,
+            0.0,
+            7.6,
+            0.02
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            8.4,
+            0.0,
+            11.8,
+            0.02
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            12.2,
+            0.0,
+            14.2,
+            0.02
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            1.8,
+            0.0,
+            3.8,
+            0.02
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            8.4,
+            12.2,
+            11.8,
+            14.2
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_bota block",
+      "from": [
+        8.4,
+        0.0,
+        1.8
+      ],
+      "to": [
+        11.8,
+        3.0,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            4.2,
+            13.0,
+            7.6,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            8.4,
+            13.0,
+            11.8,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            12.2,
+            13.0,
+            14.2,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            1.8,
+            13.0,
+            3.8,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_bota",
+          "uv": [
+            8.4,
+            1.8,
+            11.8,
+            3.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_manga block",
+      "from": [
+        10.6,
+        3.0,
+        5.6
+      ],
+      "to": [
+        12.8,
+        6.0,
+        8.2
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            3.2,
+            10.0,
+            5.4,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            10.6,
+            10.0,
+            12.8,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            7.8,
+            10.0,
+            10.4,
+            13.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            5.6,
+            10.0,
+            8.2,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            10.6,
+            5.6,
+            12.8,
+            8.2
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_manga",
+          "uv": [
+            10.6,
+            7.8,
+            12.8,
+            10.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_mano block",
+      "from": [
+        10.5,
+        1.4,
+        5.4
+      ],
+      "to": [
+        12.9,
+        3.2,
+        8.4
+      ],
+      "rotation": {
+        "axis": "z",
+        "angle": 22.5,
+        "origin": [
+          11,
+          6,
+          7
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            3.1,
+            12.8,
+            5.5,
+            14.6
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            10.5,
+            12.8,
+            12.9,
+            14.6
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            7.6,
+            12.8,
+            10.6,
+            14.6
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            5.4,
+            12.8,
+            8.4,
+            14.6
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            10.5,
+            5.4,
+            12.9,
+            8.4
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_mano",
+          "uv": [
+            10.5,
+            7.6,
+            12.9,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_boton board",
+      "from": [
+        5.2,
+        8.4,
+        4.0
+      ],
+      "to": [
+        6.8,
+        10.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            9.2,
+            6.0,
+            10.8,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            11.5,
+            6.0,
+            12.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            4.0,
+            6.0,
+            4.5,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            5.2,
+            4.0,
+            6.8,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            5.2,
+            11.5,
+            6.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_brillo block",
+      "from": [
+        6.1,
+        9.3,
+        3.9
+      ],
+      "to": [
+        6.6,
+        9.8,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            9.4,
+            6.2,
+            9.9,
+            6.7
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            11.9,
+            6.2,
+            12.1,
+            6.7
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            3.9,
+            6.2,
+            4.1,
+            6.7
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            6.1,
+            3.9,
+            6.6,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            6.1,
+            11.9,
+            6.6,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_boton board",
+      "from": [
+        9.2,
+        8.4,
+        4.0
+      ],
+      "to": [
+        10.8,
+        10.0,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            5.2,
+            6.0,
+            6.8,
+            7.6
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            11.5,
+            6.0,
+            12.0,
+            7.6
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            4.0,
+            6.0,
+            4.5,
+            7.6
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            9.2,
+            4.0,
+            10.8,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_boton",
+          "uv": [
+            9.2,
+            11.5,
+            10.8,
+            12.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_brillo block",
+      "from": [
+        10.1,
+        9.3,
+        3.9
+      ],
+      "to": [
+        10.6,
+        9.8,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            5.4,
+            6.2,
+            5.9,
+            6.7
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            11.9,
+            6.2,
+            12.1,
+            6.7
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            3.9,
+            6.2,
+            4.1,
+            6.7
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            10.1,
+            3.9,
+            10.6,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_brillo",
+          "uv": [
+            10.1,
+            11.9,
+            10.6,
+            12.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo post",
+      "from": [
+        3.0,
+        4.0,
+        6.2
+      ],
+      "to": [
+        4.2,
+        11.4,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            11.8,
+            4.6,
+            13.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            3.0,
+            4.6,
+            4.2,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.6,
+            4.6,
+            9.8,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.2,
+            4.6,
+            9.4,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.2,
+            3.0,
+            9.4,
+            4.2
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.6,
+            3.0,
+            9.8,
+            4.2
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo post",
+      "from": [
+        11.8,
+        4.0,
+        6.2
+      ],
+      "to": [
+        13.0,
+        11.4,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            3.0,
+            4.6,
+            4.2,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            11.8,
+            4.6,
+            13.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.6,
+            4.6,
+            9.8,
+            12.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.2,
+            4.6,
+            9.4,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.2,
+            11.8,
+            9.4,
+            13.0
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            6.6,
+            11.8,
+            9.8,
+            13.0
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "angel_bee_pelo board",
+      "from": [
+        4.0,
+        3.4,
+        11.9
+      ],
+      "to": [
+        12.0,
+        8.0,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            4.0,
+            8.0,
+            12.0,
+            12.6
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            4.0,
+            8.0,
+            12.0,
+            12.6
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            3.2,
+            8.0,
+            4.1,
+            12.6
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            11.9,
+            8.0,
+            12.8,
+            12.6
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            4.0,
+            11.9,
+            12.0,
+            12.8
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_pelo2",
+          "uv": [
+            4.0,
+            3.2,
+            12.0,
+            4.1
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_fl rail",
+      "from": [
+        10.4,
+        12.25,
+        3.6
+      ],
+      "to": [
+        12.4,
+        12.95,
+        4.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            3.6,
+            3.05,
+            5.6,
+            3.75
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            10.4,
+            3.05,
+            12.4,
+            3.75
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            11.9,
+            3.05,
+            12.4,
+            3.75
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            3.6,
+            3.05,
+            4.1,
+            3.75
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            10.4,
+            3.6,
+            12.4,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            10.4,
+            11.9,
+            12.4,
+            12.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_fl post",
+      "from": [
+        11.05,
+        11.6,
+        3.57
+      ],
+      "to": [
+        11.75,
+        13.6,
+        4.13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            4.25,
+            2.4,
+            4.95,
+            4.4
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            11.05,
+            2.4,
+            11.75,
+            4.4
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            11.9,
+            2.4,
+            12.4,
+            4.4
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            3.6,
+            2.4,
+            4.1,
+            4.4
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            11.05,
+            3.6,
+            11.75,
+            4.1
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_fl",
+          "uv": [
+            11.05,
+            11.9,
+            11.75,
+            12.4
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_fc block",
+      "from": [
+        11.0,
+        12.2,
+        3.4
+      ],
+      "to": [
+        11.8,
+        13.0,
+        3.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_fc",
+          "uv": [
+            4.2,
+            3.0,
+            5.0,
+            3.8
+          ]
+        },
+        "south": {
+          "texture": "#angel_bee_fc",
+          "uv": [
+            11.0,
+            3.0,
+            11.8,
+            3.8
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_fc",
+          "uv": [
+            12.3,
+            3.0,
+            12.6,
+            3.8
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_fc",
+          "uv": [
+            3.4,
+            3.0,
+            3.7,
+            3.8
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_fc",
+          "uv": [
+            11.0,
+            3.4,
+            11.8,
+            3.7
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_fc",
+          "uv": [
+            11.0,
+            12.3,
+            11.8,
+            12.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "angel_bee_hojita block",
+      "from": [
+        9.4,
+        12.03,
+        3.8
+      ],
+      "to": [
+        10.4,
+        12.8,
+        4.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#angel_bee_hojita",
+          "uv": [
+            5.6,
+            3.2,
+            6.6,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#angel_bee_hojita",
+          "uv": [
+            11.7,
+            3.2,
+            12.2,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#angel_bee_hojita",
+          "uv": [
+            3.8,
+            3.2,
+            4.3,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#angel_bee_hojita",
+          "uv": [
+            9.4,
+            3.8,
+            10.4,
+            4.3
+          ]
+        },
+        "down": {
+          "texture": "#angel_bee_hojita",
+          "uv": [
+            9.4,
+            11.7,
+            10.4,
+            12.2
+          ]
+        }
+      }
+    }
+  ]
+}

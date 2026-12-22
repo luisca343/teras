@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "teras:skyris_logs"
+    }
+  ],
+  "result": {
+    "id": "teras:skyris_planks",
+    "count": 4
+  }
+}

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Entity types. The dungeon's animated enemy is the only one so far. */
+/** Entity types: the dungeon's animated enemy, what it throws, and the seat of a park bench. */
 public final class EntityInit {
     private EntityInit() {}
 
@@ -38,4 +38,14 @@ public final class EntityInit {
                     .clientTrackingRange(6)
                     .updateInterval(2)
                     .build("dungeon_bolt"));
+
+    /** Somebody sitting on a bench. Never saved, see {@link es.boffmedia.teras.blocks.Asiento}. */
+    public static final DeferredHolder<EntityType<?>, EntityType<es.boffmedia.teras.blocks.Asiento>> ASIENTO =
+            ENTITY_TYPES.register("asiento", () -> EntityType.Builder
+                    .<es.boffmedia.teras.blocks.Asiento>of(es.boffmedia.teras.blocks.Asiento::new, MobCategory.MISC)
+                    .sized(0.01f, 0.01f)
+                    .clientTrackingRange(6)
+                    .noSave()
+                    .noSummon()
+                    .build("asiento"));
 }

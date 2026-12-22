@@ -1,0 +1,22 @@
+{
+  "parent": "teras:block/embur_lily",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0.0,
+        3.749,
+        0
+      ],
+      "scale": [
+        0.698,
+        0.698,
+        0.698
+      ]
+    }
+  }
+}

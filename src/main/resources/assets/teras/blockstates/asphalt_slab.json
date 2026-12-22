@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "teras:block/asphalt_slab"
+    },
+    "type=double": {
+      "model": "teras:block/asphalt_slab_double"
+    },
+    "type=top": {
+      "model": "teras:block/asphalt_slab_top"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "teras:block/nightshade_pressure_plate"
+    },
+    "powered=true": {
+      "model": "teras:block/nightshade_pressure_plate_down"
+    }
+  }
+}

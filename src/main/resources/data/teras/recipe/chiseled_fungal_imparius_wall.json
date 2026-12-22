@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:chiseled_fungal_imparius"
+    }
+  },
+  "result": {
+    "id": "teras:chiseled_fungal_imparius_wall",
+    "count": 6
+  }
+}

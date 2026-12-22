@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "teras:block/therium_lantern"
+    },
+    "hanging=true": {
+      "model": "teras:block/therium_lantern_hanging"
+    }
+  }
+}

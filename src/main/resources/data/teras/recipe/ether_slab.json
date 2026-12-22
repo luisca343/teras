@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "wooden_slab",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:ether_planks"
+    }
+  },
+  "result": {
+    "id": "teras:ether_slab",
+    "count": 6
+  }
+}

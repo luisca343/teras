@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "teras:block/green_enchanted_planks",
+    "top": "teras:block/green_enchanted_planks",
+    "side": "teras:block/green_enchanted_planks"
+  }
+}

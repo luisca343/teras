@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "teras:block/stripped_skyris_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "teras:block/stripped_skyris_log"
+    },
+    "axis=z": {
+      "model": "teras:block/stripped_skyris_log",
+      "x": 90
+    }
+  }
+}

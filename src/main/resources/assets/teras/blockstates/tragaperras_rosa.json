@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "teras:block/tragaperras_rosa_abajo"
+    },
+    "facing=north,half=upper": {
+      "model": "teras:block/tragaperras_rosa_arriba"
+    },
+    "facing=east,half=lower": {
+      "model": "teras:block/tragaperras_rosa_abajo",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "teras:block/tragaperras_rosa_arriba",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "teras:block/tragaperras_rosa_abajo",
+      "y": 180
+    },
+    "facing=south,half=upper": {
+      "model": "teras:block/tragaperras_rosa_arriba",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "teras:block/tragaperras_rosa_abajo",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "teras:block/tragaperras_rosa_arriba",
+      "y": 270
+    }
+  }
+}
