@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import es.boffmedia.teras.init.ArbolesUltra;
+import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.RandomSource;
@@ -48,7 +49,8 @@ public class ArboledaPlacement extends PlacementModifier {
         int cellX = Math.floorDiv(x, spacing);
         int cellZ = Math.floorDiv(z, spacing);
         WorldgenRandom cell = new WorldgenRandom(new LegacyRandomSource(0));
-        cell.setLargeFeatureWithSalt(context.getLevel().getSeed(), cellX, cellZ, salt);
+        // Mixed, because salts in a row give the same first number, and every grove would pick the same column.
+        cell.setLargeFeatureWithSalt(context.getLevel().getSeed(), cellX, cellZ, HashCommon.mix(salt));
         // Clear of the border, so that no grove is cut in two by the next square.
         int edge = Math.min((int) Math.ceil(radius), (spacing - 1) / 2);
         int dx = x - cellX * spacing - edge - cell.nextInt(spacing - 2 * edge);
