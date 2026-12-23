@@ -258,17 +258,17 @@ public class PixelmonBattleProvider implements BattleProvider {
     private static void captureTeams(BattleController controller, UUID playerId,
                                      List<TeamMember> team1, List<TeamMember> team2) {
         try {
-            if (controller == null || controller.participants == null) {
+            if (controller == null || controller.participants() == null) {
                 return;
             }
             int playerTeam = -1;
-            for (BattleParticipant p : controller.participants) {
+            for (BattleParticipant p : controller.participants()) {
                 if (playerId.equals(p.getUniqueId())) {
                     playerTeam = p.team;
                     break;
                 }
             }
-            for (BattleParticipant p : controller.participants) {
+            for (BattleParticipant p : controller.participants()) {
                 if (p.team == playerTeam) {
                     if (playerId.equals(p.getUniqueId())) {
                         addMembers(p, team1);

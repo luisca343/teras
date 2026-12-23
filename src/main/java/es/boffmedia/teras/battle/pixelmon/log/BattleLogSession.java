@@ -120,7 +120,7 @@ public final class BattleLogSession {
     /* ================================ Header ================================ */
 
     private void appendHeader() {
-        List<BattleParticipant> participants = bc.participants;
+        List<BattleParticipant> participants = bc.participants();
 
         for (int i = 0; i < participants.size(); i++) {
             line("|player|p" + (i + 1) + "|" + participantName(participants.get(i)));
@@ -490,7 +490,7 @@ public final class BattleLogSession {
 
     /** Emits {@code |switch|} for any slot whose live occupant differs from what was last reported. */
     private void resyncActive() {
-        List<BattleParticipant> participants = bc.participants;
+        List<BattleParticipant> participants = bc.participants();
         for (int i = 0; i < participants.size(); i++) {
             List<PixelmonWrapper> active = participants.get(i).controlledPokemon;
             for (int slot = 0; slot < active.size(); slot++) {
@@ -511,7 +511,7 @@ public final class BattleLogSession {
 
     /** Position string ("p1a") for a wrapper, resolved from live battle state. */
     private String pos(PixelmonWrapper pw) {
-        List<BattleParticipant> participants = bc.participants;
+        List<BattleParticipant> participants = bc.participants();
         for (int i = 0; i < participants.size(); i++) {
             List<PixelmonWrapper> active = participants.get(i).controlledPokemon;
             for (int slot = 0; slot < active.size(); slot++) {
@@ -525,7 +525,7 @@ public final class BattleLogSession {
     }
 
     private String posOfName(String name) {
-        List<BattleParticipant> participants = bc.participants;
+        List<BattleParticipant> participants = bc.participants();
         for (int i = 0; i < participants.size(); i++) {
             List<PixelmonWrapper> active = participants.get(i).controlledPokemon;
             for (int slot = 0; slot < active.size(); slot++) {
@@ -546,7 +546,7 @@ public final class BattleLogSession {
     /** The live active wrapper with this {@code getPokemonName()}, or {@code null}. */
     private PixelmonWrapper liveByName(String name) {
         if (name == null) return null;
-        for (BattleParticipant p : bc.participants) {
+        for (BattleParticipant p : bc.participants()) {
             for (PixelmonWrapper pw : p.controlledPokemon) {
                 if (pw != null && name.equals(pw.getPokemonName())) {
                     return pw;
@@ -560,7 +560,7 @@ public final class BattleLogSession {
     private PixelmonWrapper firstActiveOf(net.minecraft.network.chat.Component participantName) {
         if (participantName == null) return null;
         String target = participantName.getString();
-        for (BattleParticipant p : bc.participants) {
+        for (BattleParticipant p : bc.participants()) {
             if (p.getName() != null && target.equals(p.getName().getString())) {
                 for (PixelmonWrapper pw : p.controlledPokemon) {
                     if (pw != null) return pw;

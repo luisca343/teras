@@ -10,6 +10,7 @@ import com.pixelmonmod.pixelmon.api.pokemon.species.Stats;
 import com.pixelmonmod.pixelmon.api.pokemon.type.Type;
 import com.pixelmonmod.pixelmon.battles.controller.participants.BattleParticipant;
 import com.pixelmonmod.pixelmon.battles.controller.participants.EntityParticipant;
+import com.pixelmonmod.pixelmon.battles.controller.participants.PlayerParticipant;
 import com.pixelmonmod.pixelmon.battles.controller.participants.PixelmonWrapper;
 import es.boffmedia.teras.Teras;
 import net.minecraft.core.Holder;
@@ -23,8 +24,11 @@ import noppes.npcs.api.handler.data.IQuestCategory;
 import noppes.npcs.api.handler.data.IQuestObjective;
 import noppes.npcs.api.wrapper.PlayerWrapper;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 /**
  * Hunt quests: advances CustomNPCs quest objectives when a player defeats or catches Pokémon.
@@ -111,9 +115,16 @@ public final class MisionesCaza {
     public static void onRaidEnd(EndRaidEvent event) {
         if (!event.didRaidersWin() || event.getRaid() == null) return;
         Pokemon pokemon = event.getRaid().getPokemon();
-        if (pokemon == null || event.getRaidParticipant() == null) return;
-        ServerPlayer player = event.getRaidParticipant().getWrapper().getPlayerOwner();
-        advance(CATEGORY_DEFEAT, pokemon.getForm(), player);
+        if (pokemon == null || event.getAllyParticipants() == null) return;
+        // Credit every raider. getRaidParticipant() is the boss, whose wrapper has no player owner,
+        // so reading the player from it credited nobody. Dedupe in case one player holds two slots.
+        Set<UUID> credited = new HashSet<>();
+        for (BattleParticipant ally : event.getAllyParticipants()) {
+            if (ally instanceof PlayerParticipant pp && pp.getPlayer() != null
+                    && credited.add(pp.getPlayer().getUUID())) {
+                advance(CATEGORY_DEFEAT, pokemon.getForm(), pp.getPlayer());
+            }
+        }
     }
 
     /**

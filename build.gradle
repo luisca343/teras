@@ -92,10 +92,13 @@ dependencies {
     // --- Battle engines: both compileOnly. Exactly one is present at runtime; the mod detects
     //     which via ModList and selects the matching BattleProvider (see pixelmon/battle/api). ---
 
-    // Pixelmon 9.3.16 for 1.21.1 NeoForge (CurseForge file 8042508). Recent Pixelmon builds want
+    // Pixelmon for 1.21.1 NeoForge. Recent Pixelmon builds want
     // NeoForge >= 21.1.200 at runtime, which the build now compiles against and requires anyway
     // (gradle.properties) — so this is no longer a constraint to remember when provisioning.
-    compileOnly "curse.maven:pixelmon-389487:8042508"
+    // Pixelmon 9.4.3 (Modrinth version GZ62rW3v) - the exact jar the packs run. 9.4 changed
+    // BattleLog.logEvent to take a Supplier, so compiling against 9.3.16 let BattleLogMixin build
+    // and then kill mod loading at runtime. Keep this pinned to the pack's Pixelmon.
+    compileOnly("maven.modrinth:59ZceYlU:GZ62rW3v") { transitive = false }
     // On the dev runtime behind -Pdev_pixelmon=true, off by default. It boots and the battle
     // provider selects correctly, but Pixelmon logs a missing-tag error every time
     // (pixelmon:spawning/drowned wants pixelmon:drowned_crimson/_dark/_warm, which live in its TCG
@@ -103,7 +106,7 @@ dependencies {
     // for battle, starbank, hunt-quest or dex work:
     //     ./gradlew runServer -Pdev_pixelmon=true
     if (Boolean.parseBoolean((project.findProperty('dev_pixelmon') ?: 'false') as String)) {
-        runtimeOnly "curse.maven:pixelmon-389487:8042508"
+        runtimeOnly("maven.modrinth:59ZceYlU:GZ62rW3v") { transitive = false }
     }
 
     // Cobblemon 1.7.3+1.21.1 (CurseForge file 7553231). transitive=false: the fat jar carries the

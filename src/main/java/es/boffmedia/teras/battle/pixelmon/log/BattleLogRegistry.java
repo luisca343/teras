@@ -43,6 +43,6 @@ public final class BattleLogRegistry {
 
     /** Drops sessions for battles that ended or never started, whose end handler never runs. */
     private static void reapStale() {
-        SESSIONS.keySet().removeIf(c -> c.battleEnded || BattleRegistry.getBattle(c.battleIndex) != c);
+        SESSIONS.keySet().removeIf(c -> c.battleEnded() || BattleRegistry.getBattle(c.battleIndex()) != c);
     }
 }
