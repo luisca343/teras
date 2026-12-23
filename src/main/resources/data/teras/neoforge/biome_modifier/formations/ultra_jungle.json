@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:formations/ultra_jungle",
+  "features": [
+    "teras:formations/pink_glowcane",
+    "teras:formations/purple_glowcane",
+    "teras:formations/red_glowcane"
+  ],
+  "step": "vegetal_decoration"
+}

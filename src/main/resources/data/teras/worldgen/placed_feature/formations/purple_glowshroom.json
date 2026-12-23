@@ -1,0 +1,22 @@
+{
+  "feature": "teras:formations/purple_glowshroom",
+  "placement": [
+    {
+      "type": "teras:grove",
+      "spacing": 16,
+      "radius": 0,
+      "count": 2,
+      "salt": 74420005
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

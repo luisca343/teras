@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:therium_shard"
+    }
+  },
+  "result": {
+    "id": "teras:raw_therium",
+    "count": 1
+  }
+}

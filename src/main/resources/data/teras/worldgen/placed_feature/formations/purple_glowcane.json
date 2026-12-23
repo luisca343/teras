@@ -1,0 +1,22 @@
+{
+  "feature": "teras:formations/purple_glowcane",
+  "placement": [
+    {
+      "type": "teras:grove",
+      "spacing": 16,
+      "radius": 0,
+      "count": 4,
+      "salt": 74420007
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

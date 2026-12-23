@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "teras:imparius_slab"
+    }
+  },
+  "result": {
+    "id": "teras:chiseled_fungal_imparius",
+    "count": 1
+  }
+}

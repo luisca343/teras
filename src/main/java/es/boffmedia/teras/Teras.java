@@ -41,6 +41,7 @@ public class Teras {
         // Touch BlockInit first: its static init is what registers the per-Comida blocks *and* items.
         BlockInit.BLOCKS.register(modBus);
         es.boffmedia.teras.init.ArbolesUltra.register(modBus);
+        es.boffmedia.teras.init.FormacionesUltra.register(modBus);
         BlockEntityInit.BLOCK_ENTITIES.register(modBus);
         FluidInit.FLUID_TYPES.register(modBus);
         FluidInit.FLUIDS.register(modBus);

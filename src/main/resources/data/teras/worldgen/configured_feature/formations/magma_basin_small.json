@@ -1,0 +1,153 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "i": {
+        "Name": "teras:black_ice"
+      },
+      "I": {
+        "Name": "teras:packed_black_ice"
+      },
+      "m": {
+        "Name": "teras:frost_magma"
+      }
+    },
+    "root": "I",
+    "shapes": [
+      {
+        "x": 4,
+        "z": 4,
+        "layers": [
+          [
+            "    I",
+            "   III I",
+            "  IIIIII",
+            "IIIImmIII",
+            "IIIImmmI",
+            "I ImmmII",
+            "  IIIIi",
+            "   I I"
+          ],
+          [
+            "",
+            "   III",
+            "  IIIIII",
+            " iim  Ii",
+            " ii    i",
+            "  I   i",
+            "   iii",
+            ""
+          ],
+          [
+            "",
+            "   iiI",
+            "  IIiIi",
+            "   I  i",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "     i",
+            "     i",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 5,
+        "z": 3,
+        "layers": [
+          [
+            " I II",
+            "I IIII I",
+            "I IIImIII",
+            " IIIImmIII",
+            "  IImmmI",
+            "  IIIIII",
+            "  I  II",
+            "      I"
+          ],
+          [
+            "",
+            "  IIII",
+            "  IIm II",
+            "  II   i",
+            "  II   i",
+            "   IIIiI",
+            "     i",
+            ""
+          ],
+          [
+            "",
+            "  IiiI",
+            "  iiI II",
+            "  ii",
+            "  II",
+            "   iI",
+            "",
+            ""
+          ],
+          [
+            "",
+            "     i",
+            "      ii",
+            "",
+            "",
+            "    I",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 4,
+        "layers": [
+          [
+            "     I",
+            "     I",
+            "  IIIIII",
+            "IIImII I",
+            "IIImmI",
+            "IIImIII",
+            "IIIII"
+          ],
+          [
+            "",
+            "",
+            "  IIII",
+            " Im II",
+            " I   i",
+            " Ii Ii",
+            "  iii"
+          ],
+          [
+            "",
+            "",
+            "  IIIi",
+            " II Ii",
+            " I",
+            " i",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   Ii",
+            "  i I",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "s": {
+        "Name": "minecraft:stone"
+      },
+      "S": {
+        "Name": "teras:overgrown_stone",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "root": "s",
+    "shapes": [
+      {
+        "x": 6,
+        "z": 5,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  S ss",
+            "  ssssssssss",
+            " sssssssssss",
+            "sssssssssssss",
+            "sssssssssssss",
+            "ssssssssssss",
+            "ssssssssssss",
+            " sssssssssss",
+            " ssssssssss",
+            "  sssssssss",
+            "     sssss"
+          ],
+          [
+            "    SS",
+            "  SsssssssSS",
+            " Sssssssssss",
+            "ssssssssssssS",
+            "ssssssssssssS",
+            "Ssssssssssss",
+            "SssssssssssS",
+            " ssssssssssS",
+            " Ssssssssss",
+            "  SSssssssS",
+            "     SSssS"
+          ],
+          [
+            "",
+            "   sssssss",
+            "  ssssssssss",
+            "Ssssssssssss",
+            "Ssssssssssss",
+            " sssssssssss",
+            " ssssssssss",
+            " ssssssssss",
+            "  sssssssss",
+            "    ssssss",
+            "       SS"
+          ],
+          [
+            "",
+            "   ssSSSSS",
+            "  SsssssssSS",
+            " SsssssssssS",
+            " SsssssssssS",
+            " ssssssssssS",
+            " sssssssssS",
+            " SSsssssssS",
+            "  SSsssssSS",
+            "    SSssSS",
+            ""
+          ],
+          [
+            "",
+            "   SS",
+            "   sssssss",
+            "  sssssssss",
+            "  sssssssss",
+            " Ssssssssss",
+            " Sssssssss",
+            "   sssssss",
+            "    sssss",
+            "      SS",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   SSSSSSS",
+            "  SSSSSSSSS",
+            "  SssssssSS",
+            "  SssssssSS",
+            "  SssssssS",
+            "   Sssssss",
+            "    SsSSS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "   ssssss",
+            "   ssssss",
+            "   ssssss",
+            "    sssssS",
+            "     S",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "   SSSSSS",
+            "   SsSSSS",
+            "   SSsSSS",
+            "    SsSSS",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "    S",
+            "     S",
+            "     S",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 6,
+        "z": 5,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "    sssss",
+            "  SsssssssS",
+            "  sssssssssS",
+            " sssssssssss",
+            "sssssssssssss",
+            "sssssssssssss",
+            "sssssssssssss",
+            "ssssssssssss",
+            "sssssssssss",
+            "  ssssssss",
+            "   ssssss"
+          ],
+          [
+            "    SsssS",
+            "   sssssss",
+            "  sssssssss",
+            " ssssssssssS",
+            "Sssssssssssss",
+            "sssssssssssss",
+            "ssssssssssssS",
+            "ssssssssssss",
+            "Sssssssssss",
+            "  Ssssssss",
+            "   SSsssS"
+          ],
+          [
+            "     sss",
+            "   sssssss",
+            "  sssssssss",
+            " ssssssssss",
+            " sssssssssssS",
+            "ssssssssssssS",
+            "ssssssssssss",
+            "ssssssssssss",
+            " ssssssssss",
+            "   ssssssS",
+            "     sss"
+          ],
+          [
+            "     SSS",
+            "   ssssssS",
+            "  sssssssss",
+            " Ssssssssss",
+            " ssssssssssS",
+            "Ssssssssssss",
+            "SssssssssssS",
+            "SssssssssssS",
+            " SsssssssSS",
+            "   Ssssss",
+            "     SSS"
+          ],
+          [
+            "",
+            "   SSssss",
+            "  SsssssssS",
+            "  sssssssss",
+            " ssssssssss",
+            " sssssssssss",
+            " ssssssssss",
+            " ssssssssss",
+            "  sssssss",
+            "    ssssS",
+            ""
+          ],
+          [
+            "",
+            "     SSSS",
+            "   sssssSS",
+            "  SssssssSS",
+            " SssssssssS",
+            " SssssSSssSS",
+            " sssssSSSSS",
+            " SssssssSSS",
+            "  SSsssSS",
+            "    SSSS",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   Sssss",
+            "   ssssss",
+            "  sssssssS",
+            "  ssss  ss",
+            " sssss",
+            "  ssssss",
+            "    sss",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    SSSS",
+            "   SSSSSS",
+            "  SSSSSSs",
+            "  SsSS  sS",
+            " sSSSS",
+            "  sSSSsS",
+            "    SSS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "        S",
+            "   s    S",
+            " S",
+            "  S   S",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "   S",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 6,
+        "z": 5,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "     sss",
+            "   ssssssss",
+            " Ssssssssss",
+            " sssssssssss",
+            "sssssssssssss",
+            "sssssssssssss",
+            "sssssssssssss",
+            "sssssssssssss",
+            "Ssssssssssss",
+            "   ssssssss",
+            "      ssss"
+          ],
+          [
+            "     SSS",
+            "   SSssssSS",
+            "  SSssssssS",
+            " SsssssssssS",
+            "SsssssssssssS",
+            "SsssssssssssS",
+            "SsssssssssssS",
+            "SsssssssssssS",
+            " Sssssssssss",
+            "   Ssssssss",
+            "      SSSs"
+          ],
+          [
+            "",
+            "     ssss",
+            "    ssssss",
+            "  sssssssss",
+            " sssssssssss",
+            " sssssssssss",
+            " sssssssssss",
+            " sssssssssss",
+            "  ssssssssss",
+            "    sssssss",
+            "         S"
+          ],
+          [
+            "",
+            "     SSSS",
+            "    SssssS",
+            "  SSsssssss",
+            " SSssssssssS",
+            " SsssssssssS",
+            " sssssssssss",
+            " Sssssssssss",
+            "  SssssssssS",
+            "    SSssssS",
+            ""
+          ],
+          [
+            "",
+            "",
+            "     ssss",
+            "    ssssssS",
+            "   ssssssss",
+            "  sssssssss",
+            " Sssssssssss",
+            "  ssssssssss",
+            "   ssssssss",
+            "      ssss",
+            ""
+          ],
+          [
+            "",
+            "",
+            "     SSSS",
+            "    SSSSSS",
+            "   SsssssSS",
+            "  ssssssssS",
+            "  sssssssssS",
+            "  SssssssssS",
+            "   SSSssssS",
+            "      SSSS",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "    sssss",
+            "  Ssssssss",
+            "  Sssssssss",
+            "   ssssssss",
+            "      ssss",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "    SSSSS",
+            "   sSSSSSS",
+            "   sSSsssSS",
+            "   SSSsssSS",
+            "      SSSS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "   S",
+            "   S  sss",
+            "      Sss",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "      SSS",
+            "       SS",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

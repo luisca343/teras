@@ -139,7 +139,7 @@ public class ArbolFeature extends Feature<ArbolFeature.Config> {
         return true;
     }
 
-    private static BlockPos turn(int x, int y, int z, int wide, Rotation rotation, boolean mirrored) {
+    static BlockPos turn(int x, int y, int z, int wide, Rotation rotation, boolean mirrored) {
         int east = mirrored ? wide - x : x;
         return switch (rotation) {
             case NONE -> new BlockPos(east, y, z);

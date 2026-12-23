@@ -58,7 +58,13 @@ public final class BloquesPuebloGameTests {
     @GameTest(template = TEMPLATE)
     public static void everyBlockDropsItself(GameTestHelper helper) {
         List<String> wrong = new ArrayList<>();
+        // What these give is up to the tool or to luck; FormacionesUltraGameTests looks at them.
+        List<Block> others = List.of(BloquesPueblo.OVERGROWN_STONE.get(), BloquesPueblo.OVERGROWN_DACITE.get(),
+                BloquesPueblo.BLUE_GLOWSHROOM_BLOCK.get(), BloquesPueblo.PURPLE_GLOWSHROOM_BLOCK.get());
         for (Block block : villageBlocks()) {
+            if (others.contains(block)) {
+                continue;
+            }
             BlockState state = block.defaultBlockState();
             ItemStack tool = new ItemStack(block instanceof LeavesBlock ? Items.SHEARS : Items.NETHERITE_PICKAXE);
             List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(MIDDLE), null, null, tool);

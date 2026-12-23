@@ -1,0 +1,32 @@
+{
+  "values": [
+    "#teras:ultra_tree_ground",
+    "#minecraft:base_stone_overworld",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:calcite",
+    "minecraft:snow_block",
+    "teras:overgrown_stone",
+    "teras:overgrown_dacite",
+    {
+      "id": "pixelmon:ultra_deep_stone",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_clay",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_gravel",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_crystal",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_crying_crystal",
+      "required": false
+    }
+  ]
+}

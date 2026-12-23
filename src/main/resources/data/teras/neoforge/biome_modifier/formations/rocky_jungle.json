@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:formations/rocky_jungle",
+  "features": [
+    "teras:formations/stone_tor"
+  ],
+  "step": "local_modifications"
+}

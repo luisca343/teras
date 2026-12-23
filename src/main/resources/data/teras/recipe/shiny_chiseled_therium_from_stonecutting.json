@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "teras:raw_therium"
+  },
+  "result": {
+    "id": "teras:shiny_chiseled_therium",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "feature": "teras:formations/crystal_geode",
+  "placement": [
+    {
+      "type": "teras:grove",
+      "spacing": 16,
+      "radius": 0,
+      "count": 2,
+      "salt": 74420002
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

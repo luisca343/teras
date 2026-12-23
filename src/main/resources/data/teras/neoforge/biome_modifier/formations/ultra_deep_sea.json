@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:formations/ultra_deep_sea",
+  "features": [
+    "teras:formations/ice_spire",
+    "teras:formations/magma_basin",
+    "teras:formations/crystal_geode"
+  ],
+  "step": "vegetal_decoration"
+}

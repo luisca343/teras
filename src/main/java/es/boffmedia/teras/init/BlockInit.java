@@ -157,6 +157,7 @@ public final class BlockInit {
     static {
         BloquesPueblo.init();
         ArbolesUltra.init();
+        FormacionesUltra.init();
     }
 
     private static DeferredBlock<Block> marca(String name, MapColor color) {

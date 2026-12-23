@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:formations/ultra_plant",
+  "features": [
+    "teras:formations/therium_vein"
+  ],
+  "step": "vegetal_decoration"
+}

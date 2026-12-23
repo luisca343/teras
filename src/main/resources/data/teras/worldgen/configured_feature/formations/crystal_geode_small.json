@@ -1,0 +1,306 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "i": {
+        "Name": "teras:black_ice"
+      },
+      "I": {
+        "Name": "teras:packed_black_ice"
+      },
+      "c": {
+        "Name": "teras:subzero_crystal_block"
+      },
+      "b": {
+        "Name": "teras:budding_subzero_crystal"
+      },
+      "0": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "1": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "2": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      "3": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "down",
+          "waterlogged": "false"
+        }
+      },
+      "4": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "5": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "6": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      "7": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "down",
+          "waterlogged": "false"
+        }
+      },
+      "8": {
+        "Name": "teras:medium_subzero_crystal_bud",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "9": {
+        "Name": "teras:medium_subzero_crystal_bud",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "D": {
+        "Name": "teras:small_subzero_crystal_bud",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "root": "I",
+    "shapes": [
+      {
+        "x": 3,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "  III",
+            "  III",
+            "  iIi",
+            "",
+            ""
+          ],
+          [
+            "   I",
+            " IIiII",
+            " IIciI",
+            "IIcccII",
+            " IiciI",
+            " IIIII",
+            "   I"
+          ],
+          [
+            "  IiI",
+            " IbccI",
+            "IbccccI",
+            "Icc cc",
+            "Iccbcc",
+            " Iccb",
+            "  i"
+          ],
+          [
+            " IIIii",
+            "IIcccII",
+            "Ib128c",
+            "Ic",
+            "ic8004",
+            "IIc54",
+            " I"
+          ],
+          [
+            "  IiI",
+            " IcccI",
+            "Icc c",
+            "Ic  6",
+            "Ibc1",
+            " I",
+            ""
+          ],
+          [
+            "   i",
+            " IIIi",
+            " icc",
+            "IIc5",
+            " I",
+            " I",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            " I",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "  IiI",
+            "  iiI",
+            "  III",
+            "",
+            ""
+          ],
+          [
+            "   I",
+            " iIiII",
+            " IIciI",
+            "iIcbbII",
+            " IIcII",
+            " III",
+            "   I"
+          ],
+          [
+            "  III",
+            " IcccI",
+            "IcccccI",
+            "IccDccI",
+            "Iccc1",
+            " Ic",
+            "  i"
+          ],
+          [
+            " iIIIi",
+            "IIcccII",
+            "Ic140cI",
+            "ic   8",
+            "Ic7",
+            "IIc",
+            " Ii"
+          ],
+          [
+            "  III",
+            " IccbI",
+            "icc9bbI",
+            "ic3 62",
+            "icb5",
+            " ic",
+            "  I"
+          ],
+          [
+            "   I",
+            " IiIII",
+            " Iccc",
+            "iic 6",
+            " I",
+            " i",
+            ""
+          ],
+          [
+            "",
+            "   i",
+            "  I",
+            " I",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "  III",
+            "  III",
+            "  III",
+            "",
+            ""
+          ],
+          [
+            "   I",
+            " IIIII",
+            " IIbII",
+            "Iicccii",
+            " iicII",
+            " IiIII",
+            "   I"
+          ],
+          [
+            "  III",
+            " IbccI",
+            "IcccbcI",
+            "IccDccI",
+            "IcccccI",
+            " icccI",
+            "  i"
+          ],
+          [
+            " IIIII",
+            "IicbbII",
+            "Ib3 8cI",
+            "Ic4  bI",
+            "Ic1  c",
+            "iIb5",
+            " I"
+          ],
+          [
+            "  III",
+            " IcccI",
+            "Icb ccI",
+            "ic   c",
+            "icc1",
+            " I",
+            ""
+          ],
+          [
+            "   I",
+            " IiIII",
+            " IcccI",
+            "IIccc",
+            " I 6",
+            "",
+            ""
+          ],
+          [
+            "",
+            "   I",
+            "  II",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

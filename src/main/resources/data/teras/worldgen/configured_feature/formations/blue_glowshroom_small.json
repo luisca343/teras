@@ -1,0 +1,217 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "C": {
+        "Name": "teras:blue_glowshroom_block",
+        "Properties": {
+          "up": "true",
+          "down": "true",
+          "north": "true",
+          "south": "true",
+          "east": "true",
+          "west": "true"
+        }
+      },
+      "P": {
+        "Name": "teras:yellow_glowshroom_stem",
+        "Properties": {
+          "up": "true",
+          "down": "true",
+          "north": "true",
+          "south": "true",
+          "east": "true",
+          "west": "true"
+        }
+      }
+    },
+    "shapes": [
+      {
+        "x": 2,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            " CC",
+            "C  C",
+            "C P C",
+            " C  C",
+            "  CC"
+          ],
+          [
+            " CCC",
+            "CC CC",
+            "C P C",
+            "CC CC",
+            " CCC"
+          ],
+          [
+            "",
+            " CCC",
+            " CCC",
+            " CCC",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  C",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 2,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            " CC",
+            "C  C",
+            "C P C",
+            " C  C",
+            "  CC"
+          ],
+          [
+            " CCC",
+            "CC CC",
+            "C P C",
+            "CC CC",
+            " CCC"
+          ],
+          [
+            "",
+            " CCC",
+            " CCC",
+            " CCC",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  C",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 2,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  P",
+            "",
+            ""
+          ],
+          [
+            " CC",
+            "C  C",
+            "C P C",
+            " C  C",
+            "  CC"
+          ],
+          [
+            " CCC",
+            "CC CC",
+            "C P C",
+            "CC CC",
+            " CCC"
+          ],
+          [
+            "",
+            " CCC",
+            " CCC",
+            " CCC",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  C",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

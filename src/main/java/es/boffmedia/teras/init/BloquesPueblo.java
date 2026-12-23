@@ -51,9 +51,9 @@ import java.util.function.Supplier;
  * What the 1.16.5 towns were built with and no 1.21.1 mod offers: eleven woods, black ice, blue
  * nether brick, crystal, glowing mushrooms, the casino and the shelf of rag dolls.
  *
- * <p>All of it is scenery. Only the woods can be found in the world, on the trees of
- * {@link ArbolesUltra}. Nothing here grows, melts or spreads, even where the block it stands in for
- * did, so a town stays as it was built.
+ * <p>All of it is scenery. The woods are found on the trees of {@link ArbolesUltra}, and the ice,
+ * rock, crystal, mushrooms and canes in {@link FormacionesUltra}. Nothing here grows, melts or
+ * spreads, even where the block it stands in for did, so a town stays as it was built.
  * Light levels are the original ones: the towns were lit with them.</p>
  *
  * <p>Furniture in these woods is not here on purpose. Every Compat makes it, for any wood that has

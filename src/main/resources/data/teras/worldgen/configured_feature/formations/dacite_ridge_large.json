@@ -1,0 +1,367 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "s": {
+        "Name": "create:limestone"
+      },
+      "S": {
+        "Name": "teras:overgrown_dacite",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "root": "s",
+    "shapes": [
+      {
+        "x": 6,
+        "z": 5,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "     Ssssss",
+            "   Sssssssssss",
+            "  sssssssssssss",
+            " ssssssssssssss",
+            "Sssssssssssssss",
+            "sssssssssssssss",
+            "sssssssssssssss",
+            "Ssssssssssssss",
+            "  ssssssssssS",
+            "   SSsssSS"
+          ],
+          [
+            "      Sssss",
+            "    ssssssssss",
+            "  Sssssssssssss",
+            " Ssssssssssssss",
+            " ssssssssssssss",
+            "Sssssssssssssss",
+            "SsssssssssssssS",
+            " SsssssssssssS",
+            "  Ssssssssss",
+            "     SSS"
+          ],
+          [
+            "       SSss",
+            "    Ssssssssss",
+            "   ssssssssssss",
+            "  sssssssssssss",
+            " Ssssssssssssss",
+            " SssssssssssssS",
+            " Sssssssssssss",
+            "  Sssssssssss",
+            "   SSssSSSSS",
+            ""
+          ],
+          [
+            "         SS",
+            "     SsssssssS",
+            "   SssssssssssS",
+            "  SsssssssssssS",
+            "  SsssssssssssS",
+            "  Ssssssssssss",
+            "  SSsssssssssS",
+            "   SSSssssssS",
+            "     SS",
+            ""
+          ],
+          [
+            "",
+            "      SSssssS",
+            "    Ssssssssss",
+            "   Sssssssssss",
+            "   Sssssssssss",
+            "   SSssssssssS",
+            "    SSSsssssS",
+            "      SSSSSS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "        SSSS",
+            "     SSssssssS",
+            "    SssssssssS",
+            "    SssssssssS",
+            "     SSsssssS",
+            "       SsssS",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "       SSSSSS",
+            "     SSsssssS",
+            "     SSsssssS",
+            "       SsssS",
+            "        SSS",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "       SSSSS",
+            "       SSSSS",
+            "        SSS",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 5,
+        "z": 5,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "     Sssss",
+            "  Sssssssssss",
+            " Sssssssssssss",
+            "Ssssssssssssss",
+            "ssssssssssssss",
+            "ssssssssssssss",
+            "ssssssssssssss",
+            "Sssssssssssss",
+            " SSssssssss",
+            "   SssssS"
+          ],
+          [
+            "      Ssss",
+            "   Ssssssssss",
+            "  ssssssssssss",
+            " sssssssssssss",
+            "Ssssssssssssss",
+            "Ssssssssssssss",
+            "SssssssssssssS",
+            " SssssssssssS",
+            "   SssssssS",
+            "    SssS"
+          ],
+          [
+            "       SSS",
+            "    SsssssssS",
+            "  Ssssssssssss",
+            " Sssssssssssss",
+            " Sssssssssssss",
+            " Sssssssssssss",
+            " Ssssssssssss",
+            "  SssssssssS",
+            "    SssssS",
+            "     SS"
+          ],
+          [
+            "",
+            "     SSssssS",
+            "   SsssssssssS",
+            "  Ssssssssssss",
+            "  ssssssssssss",
+            "  sssssssssssS",
+            "  SsssssssssS",
+            "   Ssssssss",
+            "     sssS",
+            ""
+          ],
+          [
+            "",
+            "       SSSS",
+            "    SsssssssS",
+            "   ssssssssssS",
+            "  SssssssssssS",
+            "  Sssssssssss",
+            "   Sssssssss",
+            "    SsssssS",
+            "     SSS",
+            ""
+          ],
+          [
+            "",
+            "",
+            "     SSSSSSS",
+            "   Ssssssssss",
+            "   Ssssssssss",
+            "   SSsssssssS",
+            "    SSsssssS",
+            "     SSsSS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    SSSSSSSSS",
+            "    SSSSSsssS",
+            "     SSSsssS",
+            "      SSsSS",
+            "       S",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "         SSS",
+            "        SSS",
+            "        S",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 6,
+        "z": 5,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "     Ssssss",
+            "   sssssssssss",
+            "  sssssssssssss",
+            " ssssssssssssss",
+            " ssssssssssssss",
+            "Sssssssssssssss",
+            "Sssssssssssssss",
+            " sssssssssssss",
+            " SssssssssssS",
+            "   SssssssS"
+          ],
+          [
+            "      SSsss",
+            "   Sssssssssss",
+            "  Sssssssssssss",
+            " Ssssssssssssss",
+            " ssssssssssssss",
+            " ssssssssssssss",
+            " sssssssssssssS",
+            " SsssssssssssS",
+            "  Ssssssssss",
+            "    SSSsSS"
+          ],
+          [
+            "        Sss",
+            "    Ssssssssss",
+            "   ssssssssssss",
+            "  sssssssssssss",
+            " Ssssssssssssss",
+            " Ssssssssssssss",
+            " Sssssssssssss",
+            "  Sssssssssss",
+            "   SsssssssS",
+            "       S"
+          ],
+          [
+            "         SS",
+            "     SSssssssS",
+            "   SssssssssssS",
+            "  Sssssssssssss",
+            "  Sssssssssssss",
+            "  SsssssssssssS",
+            "  SSsssssssssS",
+            "   SssssssssS",
+            "    SSsssSS",
+            ""
+          ],
+          [
+            "",
+            "       SSsssS",
+            "    SSSssssssS",
+            "   SSsssssssssS",
+            "   SSsssssssssS",
+            "   SSssssssssS",
+            "    SsssssssS",
+            "    SSsssssS",
+            "      SSS",
+            ""
+          ],
+          [
+            "",
+            "         SSS",
+            "       SssssS",
+            "     SSssssssS",
+            "     SSsssssSS",
+            "     SSsssssS",
+            "     SsssssS",
+            "      SssSS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "        SSSS",
+            "       SSssSS",
+            "       SsssS",
+            "       SssSS",
+            "      SSSSS",
+            "       SS",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "         SS",
+            "        SSS",
+            "        SS",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

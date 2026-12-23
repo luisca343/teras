@@ -1,0 +1,131 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "s": {
+        "Name": "create:limestone"
+      },
+      "S": {
+        "Name": "teras:overgrown_dacite",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "root": "s",
+    "shapes": [
+      {
+        "x": 3,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  SSsssS",
+            " Sssssss",
+            "Ssssssss",
+            "Sssssss",
+            " SSssS"
+          ],
+          [
+            "    SSS",
+            "  SSSssS",
+            " SSSSssS",
+            " SSSSSS",
+            "   SS"
+          ],
+          [
+            "",
+            "     SS",
+            "     SS",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  Ssssss",
+            " Sssssss",
+            "Ssssssss",
+            "SssssssS",
+            " SsssS"
+          ],
+          [
+            "   SSsSS",
+            "  SssssS",
+            " SsssssS",
+            " SssssS",
+            "  SSS"
+          ],
+          [
+            "     S",
+            "   SSSS",
+            "  SSSSS",
+            "  SSSS",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "    S",
+            "  sssssS",
+            " Sssssss",
+            "Ssssssss",
+            " SsssssS",
+            "  SSSS"
+          ],
+          [
+            "",
+            "  SSssS",
+            "  SssssS",
+            " SSssssS",
+            "  SSSsS",
+            ""
+          ],
+          [
+            "",
+            "    SS",
+            "   SSSS",
+            "   SSSS",
+            "     S",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

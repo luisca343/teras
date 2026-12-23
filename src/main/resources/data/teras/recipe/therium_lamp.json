@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DSD",
+    "SRS",
+    "DSD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:deepslate"
+    },
+    "S": {
+      "item": "teras:therium_shard"
+    },
+    "R": {
+      "item": "teras:raw_therium"
+    }
+  },
+  "result": {
+    "id": "teras:therium_lamp",
+    "count": 1
+  }
+}

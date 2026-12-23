@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:formations/ultra_forest",
+  "features": [
+    "teras:formations/blue_glowshroom",
+    "teras:formations/purple_glowshroom"
+  ],
+  "step": "vegetal_decoration"
+}

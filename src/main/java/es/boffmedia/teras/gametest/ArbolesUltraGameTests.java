@@ -177,7 +177,7 @@ public final class ArbolesUltraGameTests {
         int groves = 0;
         for (Map.Entry<ResourceKey<BiomeModifier>, BiomeModifier> entry : helper.getLevel().registryAccess()
                 .registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS).entrySet()) {
-            if (!entry.getKey().location().getNamespace().equals(Teras.MOD_ID)
+            if (!entry.getKey().location().toString().startsWith(Teras.MOD_ID + ":ultra/")
                     || !(entry.getValue() instanceof BiomeModifiers.AddFeaturesBiomeModifier added)) {
                 continue;
             }

@@ -1,0 +1,313 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "i": {
+        "Name": "teras:black_ice"
+      },
+      "I": {
+        "Name": "teras:packed_black_ice"
+      },
+      "m": {
+        "Name": "teras:frost_magma"
+      }
+    },
+    "root": "I",
+    "shapes": [
+      {
+        "x": 7,
+        "z": 5,
+        "layers": [
+          [
+            "    IIIII  I",
+            " IIIIImmIIII",
+            "  IImmmmImmII",
+            " IImmmmmImmmII",
+            " IImmImmmmmmmII",
+            "IImmmImmmmmmmII",
+            "IIImmmmmmmmmII",
+            "I ImmmImmmmmI",
+            " IIImmImmmmI I",
+            "   IImmmmIi",
+            "  I  IIIiiI",
+            "         I",
+            "       II"
+          ],
+          [
+            "     IIII",
+            "   III  IIII",
+            "  II    mI II",
+            "  I     m   Ii",
+            " II  mI      i",
+            " I   m       i",
+            " II         ii",
+            "  I   m     i",
+            "  II       i",
+            "   II",
+            "     iii",
+            "",
+            ""
+          ],
+          [
+            "     IIIi",
+            "   III  iIII",
+            "  ii    I  II",
+            "  i",
+            " ii  II",
+            " i   I",
+            " ii",
+            "  i   I",
+            "  iI",
+            "   iI",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "         Iii",
+            "        I  ii",
+            "",
+            "     Im",
+            "     I",
+            "",
+            "",
+            "   I",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     m",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     I",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 6,
+        "z": 7,
+        "layers": [
+          [
+            "     I II",
+            "   I  III I",
+            " I  IIIIIII",
+            "I IImmmmmII I",
+            "IIImmmmImmIII",
+            " ImmmmmImmmI",
+            "IImmImmmmmmI",
+            "IImmImmmmmmI",
+            "IImmmmmmmmmIII",
+            "IImmmImmmmiI I",
+            " IImmImmmmII",
+            "  IIImmmiII",
+            " I IIIIiI",
+            "     I   I"
+          ],
+          [
+            "",
+            "      II",
+            "    iiIIII",
+            "  II     II",
+            " II    mI Ii",
+            " I     m   i",
+            "II  mI     I",
+            "Ii  m      i",
+            "iI         I",
+            " I   m     i",
+            " II",
+            "  III    ii",
+            "    iII I",
+            ""
+          ],
+          [
+            "",
+            "      iI",
+            "      iIII",
+            "  II     II",
+            " Ii    I  I",
+            " I",
+            "I   II",
+            "I   I",
+            " i",
+            " I   I",
+            " iI",
+            "  III",
+            "",
+            ""
+          ],
+          [
+            "",
+            "       i",
+            "       iIi",
+            "  i      iI",
+            " I     I",
+            "",
+            "    Im",
+            "    I",
+            "",
+            "",
+            "  i",
+            "   Ii",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "    m",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "    I",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 8,
+        "z": 6,
+        "layers": [
+          [
+            "       II",
+            "    IIImIII",
+            "   IImmmmmmII",
+            "   ImmmmmImmII",
+            "  ImmmmmmImmmI",
+            "  ImmmImmmmmmII I",
+            " IImmmImmmmmmmIII",
+            "IIImmmmmmmmmmmI",
+            "  IImmmImmmmmiI",
+            " IIIIImImmmmmi I",
+            "  I  IIIIIIIiI",
+            "        IIII",
+            "         I I"
+          ],
+          [
+            "",
+            "    III III",
+            "   II      Ii",
+            "   I     mI II",
+            "  i      m   i",
+            "  i   mI     Ii",
+            " Ii   m       i",
+            " ii           i",
+            "  II   m",
+            "  IIII",
+            "     iIiIIii",
+            "        iiiI",
+            ""
+          ],
+          [
+            "",
+            "    IIi iii",
+            "   Ii",
+            "   I     I  iI",
+            "",
+            "      II",
+            "      I",
+            "",
+            "  II   I",
+            "  iIIi",
+            "      i",
+            "",
+            ""
+          ],
+          [
+            "",
+            "    Ii",
+            "   i",
+            "         I",
+            "",
+            "      Im",
+            "      I",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "      m",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "      I",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

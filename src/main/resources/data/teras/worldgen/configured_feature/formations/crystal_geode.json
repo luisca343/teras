@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.33,
+        "feature": {
+          "feature": "teras:formations/crystal_geode_large",
+          "placement": []
+        }
+      }
+    ],
+    "default": {
+      "feature": "teras:formations/crystal_geode_small",
+      "placement": []
+    }
+  }
+}

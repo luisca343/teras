@@ -1,0 +1,607 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "i": {
+        "Name": "teras:black_ice"
+      },
+      "I": {
+        "Name": "teras:packed_black_ice"
+      },
+      "c": {
+        "Name": "teras:subzero_crystal_block"
+      },
+      "b": {
+        "Name": "teras:budding_subzero_crystal"
+      },
+      "0": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "1": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "2": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      "3": {
+        "Name": "teras:subzero_crystal_cluster",
+        "Properties": {
+          "facing": "down",
+          "waterlogged": "false"
+        }
+      },
+      "4": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "5": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "6": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      "7": {
+        "Name": "teras:large_subzero_crystal_bud",
+        "Properties": {
+          "facing": "down",
+          "waterlogged": "false"
+        }
+      },
+      "8": {
+        "Name": "teras:medium_subzero_crystal_bud",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "9": {
+        "Name": "teras:medium_subzero_crystal_bud",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "A": {
+        "Name": "teras:medium_subzero_crystal_bud",
+        "Properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      "B": {
+        "Name": "teras:medium_subzero_crystal_bud",
+        "Properties": {
+          "facing": "down",
+          "waterlogged": "false"
+        }
+      },
+      "C": {
+        "Name": "teras:small_subzero_crystal_bud",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      },
+      "D": {
+        "Name": "teras:small_subzero_crystal_bud",
+        "Properties": {
+          "facing": "east",
+          "waterlogged": "false"
+        }
+      },
+      "E": {
+        "Name": "teras:small_subzero_crystal_bud",
+        "Properties": {
+          "facing": "south",
+          "waterlogged": "false"
+        }
+      },
+      "F": {
+        "Name": "teras:small_subzero_crystal_bud",
+        "Properties": {
+          "facing": "down",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "root": "I",
+    "shapes": [
+      {
+        "x": 6,
+        "z": 6,
+        "layers": [
+          [
+            "",
+            "",
+            "     IiI",
+            "    IIIII",
+            "   IIicIIi",
+            "  iIIcccIII",
+            "  IIcccccII",
+            "  iIIcccIII",
+            "   IiIcIii",
+            "    IIIiI",
+            "     IIi",
+            "",
+            ""
+          ],
+          [
+            "",
+            "      i",
+            "   IIIIIII",
+            "  IIIcccIII",
+            "  IIcccccii",
+            "  Iccccccci",
+            " iIcccccccII",
+            "  Iccccccci",
+            "  IIccbccII",
+            "  IIIcbciiI",
+            "   IiIiiII",
+            "      i",
+            ""
+          ],
+          [
+            "",
+            "    IIIII",
+            "  IIIccbIII",
+            "  Iccb1cccI",
+            " IIcD60  cII",
+            " icc4    ccI",
+            " ic   4   cI",
+            " Icc0    ccI",
+            " IIc1  8 cI",
+            "  Iccc0cccI",
+            "  iIIcbbII",
+            "    iIiII",
+            ""
+          ],
+          [
+            "      I",
+            "   IIiIIII",
+            "  IicbcccII",
+            " IIc1A 46cII",
+            " Ic6      cI",
+            " Ic1     4ci",
+            "IIb1      c",
+            " Ic8      c",
+            " Ic5",
+            " IIc04   c",
+            "  IibbcbcI",
+            "   iIIiI",
+            ""
+          ],
+          [
+            "     III",
+            "   iIIcIII",
+            "  IbccccccI",
+            " Icc     bcI",
+            " ic      6cI",
+            "IIc       c",
+            "Ibb5",
+            "IIc",
+            " Ib",
+            " Icb9    C",
+            "  Iccccc0",
+            "   IIIc",
+            "     I"
+          ],
+          [
+            "     III",
+            "   IIIcIIi",
+            "  IcccccccI",
+            " IccD  23cbI",
+            " Ic      FbI",
+            "IIb9      2",
+            "Icc5",
+            "Iic",
+            " Ic1",
+            " Icc",
+            "  Iccbc",
+            "   III",
+            ""
+          ],
+          [
+            "",
+            "   IIiIIII",
+            "  iIcbcccII",
+            " IIbc 7EbcII",
+            " Icc5   2bc",
+            " ic1     E",
+            " Ic9",
+            " Ib",
+            " Icc",
+            " Iicc",
+            "  IiccC",
+            "   III",
+            ""
+          ],
+          [
+            "",
+            "    IIIII",
+            "   IIccciI",
+            "  IcccccccI",
+            " IIc   72c",
+            " icc B",
+            " Ibc",
+            " Icc",
+            " iIc",
+            "  Icc",
+            "   II0",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    IIiII",
+            "   IIcccI",
+            "  IIccccc",
+            "  Iccc522",
+            "  Icc9",
+            "  Icc",
+            "  IIc1",
+            "   I",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    IIII",
+            "   IIiI",
+            "   iIc",
+            "   iIc",
+            "   iI",
+            "   I",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "     I",
+            "    I",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 6,
+        "z": 6,
+        "layers": [
+          [
+            "",
+            "",
+            "     iII",
+            "    iiiII",
+            "   iIIcIIi",
+            "  IIibccIiI",
+            "  IIcccccII",
+            "  IIIcccIII",
+            "   IIiciII",
+            "    IIIiI",
+            "     III",
+            "",
+            ""
+          ],
+          [
+            "",
+            "      I",
+            "   IIIIIII",
+            "  IIiccbIII",
+            "  IIcccccII",
+            "  icccccbcI",
+            " IIbccccccIi",
+            "  iccccccci",
+            "  IicccccII",
+            "  IIIbbcIII",
+            "   iiIIiII",
+            "      I",
+            ""
+          ],
+          [
+            "",
+            "    iiIii",
+            "  IIicccIII",
+            "  Iccc ccbI",
+            " IIc0  2 cIi",
+            " icc   04ccI",
+            " Ic8  0   cI",
+            " Icc0    cci",
+            " iic54 0 cII",
+            "  Iccb4bccI",
+            "  IIIcccI",
+            "    IiII",
+            ""
+          ],
+          [
+            "      I",
+            "   IiIIIII",
+            "  IIcccccII",
+            " iicD2   cIi",
+            " IcD     EcI",
+            " Ic0      cI",
+            "IIc       cII",
+            " ic       c",
+            " Ib5",
+            " Iic18 8",
+            "  iIccccc",
+            "   iIiiI",
+            "      I"
+          ],
+          [
+            "     IiI",
+            "   IIiciII",
+            "  IccccccbI",
+            " icc 2  AccI",
+            " Ic1      bI",
+            "IIc       cI",
+            "Icc       4",
+            "IIc",
+            " Ic9",
+            " ibc",
+            "  IbcbccD",
+            "   Iiic",
+            "     I"
+          ],
+          [
+            "     III",
+            "   iIIciiI",
+            "  IcccccccI",
+            " Icb    3ccI",
+            " IcE      c",
+            "IIb",
+            "Icc5",
+            "IIc1",
+            " Ic7",
+            " Icc1",
+            "  Icccc",
+            "   iI",
+            ""
+          ],
+          [
+            "",
+            "   IIiIIiI",
+            "  IIccccbII",
+            " IIbc5 2bc",
+            " Ibc    6",
+            " Ic",
+            " Ic5",
+            " Ic7",
+            " IcbD",
+            " IIbcD",
+            "  IIc",
+            "   i",
+            ""
+          ],
+          [
+            "",
+            "    iiIIi",
+            "   IIccciI",
+            "  Icccccc",
+            " Iib 22E",
+            " Icc3",
+            " Icc3",
+            " Icc7",
+            " iIc",
+            "  Icc5",
+            "   i",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    IIII",
+            "   IibbD",
+            "  IIcc1",
+            "  Iccc5",
+            "  Icc",
+            "  IbcD",
+            "  Ii",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    II",
+            "   III",
+            "   II",
+            "   II",
+            "   i",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 6,
+        "z": 6,
+        "layers": [
+          [
+            "",
+            "",
+            "     III",
+            "    IIIIi",
+            "   iIIcIIi",
+            "  IIIcccIIi",
+            "  iIcccccII",
+            "  IIicbcIII",
+            "   iIIbiII",
+            "    IIiiI",
+            "     III",
+            ""
+          ],
+          [
+            "",
+            "      I",
+            "   IIIIiIi",
+            "  IIicbcIII",
+            "  IibccbcII",
+            "  IcbcccccI",
+            " IIbccccccIi",
+            "  icccccbbI",
+            "  IIbccbcII",
+            "  IiicbcIIi",
+            "   iIIIIII",
+            "      I"
+          ],
+          [
+            "",
+            "    IIIIi",
+            "  iIIcbcIII",
+            "  Ibcc4bbcI",
+            " IIc 2 02cIi",
+            " Icc0C   ccI",
+            " Ic1  08  cI",
+            " Icc    0ccI",
+            " IIcD  8 cI",
+            "  Iccc4ccb",
+            "  IiIbbcI",
+            "    IIII"
+          ],
+          [
+            "      I",
+            "   iiIIIIi",
+            "  IIcccbcII",
+            " iIc6  2 cII",
+            " IcD     4ci",
+            " ic5      ci",
+            "Iic       b",
+            " Ic1     4c",
+            " Ib      0",
+            " IIb     8",
+            "  IIcccc",
+            "   IIIii"
+          ],
+          [
+            "     IiI",
+            "   IIIcIII",
+            "  IccccbbcI",
+            " Icc E 62cbI",
+            " Ic       cI",
+            "Iic1      bi",
+            "icc       c",
+            "IIb5",
+            " Ic",
+            " icc",
+            "  Iccccb1",
+            "   IIIb"
+          ],
+          [
+            "     IiI",
+            "   IIIcIII",
+            "  IbccccccI",
+            " icc6    ccI",
+            " Ic      2cI",
+            "iIc       c",
+            "Icb       4",
+            "IIc",
+            " Ic",
+            " IbcD",
+            "  iccb04",
+            ""
+          ],
+          [
+            "",
+            "   iIiIiiI",
+            "  IicccccII",
+            " IIcc3B2cciI",
+            " Icc1    cc",
+            " Ic1     2",
+            " Ib7",
+            " ic",
+            " Ibc5",
+            " IIbc",
+            "  Ii 4",
+            ""
+          ],
+          [
+            "",
+            "    IIIIi",
+            "   IIcbcII",
+            "  iccccccc",
+            " Iic236EA",
+            " IccDB",
+            " Icc",
+            " iccF",
+            " IIc1",
+            "  Ic",
+            "   I",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    IIiIi",
+            "   iIccci",
+            "  IIcccb",
+            "  Iccc92",
+            "  Icc",
+            "  Icb1",
+            "  II2",
+            "   I",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    IIII",
+            "   IIII",
+            "   IIc",
+            "   iI2",
+            "   i",
+            "   i",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

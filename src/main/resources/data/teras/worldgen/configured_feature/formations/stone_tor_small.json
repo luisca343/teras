@@ -1,0 +1,186 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "s": {
+        "Name": "minecraft:stone"
+      },
+      "S": {
+        "Name": "teras:overgrown_stone",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "root": "s",
+    "shapes": [
+      {
+        "x": 3,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "   ss",
+            " ssssss",
+            "sssssss",
+            "sssssss",
+            " ssssss",
+            "  ssss",
+            "  SS"
+          ],
+          [
+            "   SS",
+            " SSssSS",
+            "SSssssS",
+            "SSssssS",
+            " SssssS",
+            "  SSsS",
+            ""
+          ],
+          [
+            "",
+            "   ss",
+            "  ssss",
+            "  ssss",
+            "  ssss",
+            "    s",
+            ""
+          ],
+          [
+            "",
+            "   SS",
+            "  SSSS",
+            "  SSSS",
+            "  SSSS",
+            "    S",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "    s",
+            " ssssss",
+            "sssssss",
+            "sssssss",
+            " sssss",
+            "   ss"
+          ],
+          [
+            "    S",
+            " SSSSSS",
+            "SSssssS",
+            "SSssssS",
+            " ssssS",
+            "   SS"
+          ],
+          [
+            "",
+            "",
+            "  ssss",
+            "  ssss",
+            " SSss",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  SSSS",
+            "  SSSS",
+            "   SS",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  sss",
+            " sssss",
+            "sssssss",
+            "sssssss",
+            "ssssss",
+            "Sssss"
+          ],
+          [
+            "  SSs",
+            " sssss",
+            "SsssssS",
+            "SsssssS",
+            "SssssS",
+            " SssS"
+          ],
+          [
+            "    S",
+            " ssssS",
+            " sssss",
+            " sssss",
+            " ssss",
+            "  ss"
+          ],
+          [
+            "",
+            " SSSs",
+            " Sssss",
+            " Sssss",
+            " SSSs",
+            "  SS"
+          ],
+          [
+            "",
+            "    S",
+            "  sssS",
+            "  ssSS",
+            "    S",
+            ""
+          ],
+          [
+            "",
+            "",
+            "  SSs",
+            "  Ss",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    S",
+            "   S",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

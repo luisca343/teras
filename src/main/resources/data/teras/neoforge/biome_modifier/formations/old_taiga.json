@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#teras:formations/old_taiga",
+  "features": [
+    "teras:formations/dacite_ridge"
+  ],
+  "step": "local_modifications"
+}

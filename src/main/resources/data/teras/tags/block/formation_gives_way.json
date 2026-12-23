@@ -1,0 +1,43 @@
+{
+  "values": [
+    "#minecraft:flowers",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:sweet_berry_bush",
+    "minecraft:kelp",
+    "minecraft:kelp_plant",
+    "minecraft:sea_pickle",
+    {
+      "id": "pixelmon:ultra_deep_kelp",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_kelp_plant",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_sea_pickle",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_seagrass",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_deep_tall_seagrass",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_forest_flower",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_forest_fallen_leaves",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_jungle_vine",
+      "required": false
+    }
+  ]
+}

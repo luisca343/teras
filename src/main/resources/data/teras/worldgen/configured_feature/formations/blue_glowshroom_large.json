@@ -1,0 +1,553 @@
+{
+  "type": "teras:formation",
+  "config": {
+    "blocks": {
+      "C": {
+        "Name": "teras:blue_glowshroom_block",
+        "Properties": {
+          "up": "true",
+          "down": "true",
+          "north": "true",
+          "south": "true",
+          "east": "true",
+          "west": "true"
+        }
+      },
+      "P": {
+        "Name": "teras:yellow_glowshroom_stem",
+        "Properties": {
+          "up": "true",
+          "down": "true",
+          "north": "true",
+          "south": "true",
+          "east": "true",
+          "west": "true"
+        }
+      }
+    },
+    "shapes": [
+      {
+        "x": 4,
+        "z": 4,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "     P",
+            "   PPP",
+            "    PPP",
+            "    P",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "    PP",
+            "    PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "    CC",
+            "  CC  C",
+            " C",
+            " C      C",
+            "C    PP  C",
+            "C    PP  C",
+            " C      C",
+            "        C",
+            "   C  CC",
+            "    CC"
+          ],
+          [
+            "    CC",
+            "  CC  CC",
+            " C      C",
+            " C      C",
+            "C    P   C",
+            "C        C",
+            " C      C",
+            " C      C",
+            "  CC  CC",
+            "    CC"
+          ],
+          [
+            "",
+            "  CCCCCC",
+            " CC    CC",
+            " C      C",
+            " C   P  C",
+            " C      C",
+            " C      C",
+            " CC    CC",
+            "  CCCCCC",
+            ""
+          ],
+          [
+            "",
+            "   CCCC",
+            "  CCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   CCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    CC",
+            "   CCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            "    CC",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    CC",
+            "   CCCC",
+            "   CCCC",
+            "    CC",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 4,
+        "z": 4,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "     P",
+            "   PPP",
+            "    PPP",
+            "    P",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "    PP",
+            "    PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "    CC",
+            "  CC  C",
+            " C",
+            " C      C",
+            "C    PP  C",
+            "C    PP  C",
+            " C      C",
+            "        C",
+            "   C  CC",
+            "    CC"
+          ],
+          [
+            "    CC",
+            "  CC  CC",
+            " C      C",
+            " C      C",
+            "C    PP  C",
+            "C    PP  C",
+            " C      C",
+            " C      C",
+            "  CC  CC",
+            "    CC"
+          ],
+          [
+            "",
+            "  CCCCCC",
+            " CC    CC",
+            " C      C",
+            " C   PP C",
+            " C   PP C",
+            " C      C",
+            " CC    CC",
+            "  CCCCCC",
+            ""
+          ],
+          [
+            "",
+            "   CCCC",
+            "  CCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   CCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    CC",
+            "   CCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            "    CC",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    CC",
+            "   CCCC",
+            "   CCCC",
+            "    CC",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 4,
+        "z": 4,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "     P",
+            "   PPP",
+            "    PPP",
+            "    P",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "    PP",
+            "    PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     PP",
+            "     PP",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "     P",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "    CC",
+            "  CC  C",
+            " C",
+            " C      C",
+            "C    P   C",
+            "C        C",
+            " C      C",
+            "        C",
+            "   C  CC",
+            "    CC"
+          ],
+          [
+            "    CC",
+            "  CC  CC",
+            " C      C",
+            " C      C",
+            "C    P   C",
+            "C        C",
+            " C      C",
+            " C      C",
+            "  CC  CC",
+            "    CC"
+          ],
+          [
+            "",
+            "  CCCCCC",
+            " CC    CC",
+            " C      C",
+            " C   P  C",
+            " C      C",
+            " C      C",
+            " CC    CC",
+            "  CCCCCC",
+            ""
+          ],
+          [
+            "",
+            "   CCCC",
+            "  CCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            " CCCCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   CCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    CC",
+            "   CCCC",
+            "  CCCCCC",
+            "  CCCCCC",
+            "   CCCC",
+            "    CC",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "    CC",
+            "   CCCC",
+            "   CCCC",
+            "    CC",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}
