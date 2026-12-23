@@ -14,7 +14,7 @@ import java.util.Set;
  * and every mixin here patches an optional dependency. The owner is read off the target's package:
  * {@code com.pixelmonmod.*} needs Pixelmon, {@code noppes.*} needs CustomNPCs,
  * {@code de.lucalabs.fairylights.*} targets Fairy Lights 1.2.4 only,
- * {@code org.enginehub.worldeditcui.*} needs WorldEditCUI, {@code net.minecraft.*}
+ * {@code com.enderio.*} needs EnderIO, {@code org.enginehub.worldeditcui.*} needs WorldEditCUI, {@code net.minecraft.*}
  * needs nothing and always applies. {@link LoadingModList}
  * (not {@code ModList}) is used because mixins apply before {@code ModList} is populated.
  *
@@ -50,6 +50,7 @@ public class TerasMixinPlugin implements IMixinConfigPlugin {
             return mods != null && mods.getMods().stream().anyMatch(mod ->
                     "fairylights".equals(mod.getModId()) && "1.2.4".equals(mod.getVersion().toString()));
         }
+        if (targetClassName.startsWith("com.enderio.")) return loaded("enderio");
         if (targetClassName.startsWith("minecrafttransportsimulator.")) return loaded("mts");
         if (targetClassName.startsWith("org.enginehub.worldeditcui.")) return loaded("worldeditcui");
         if (targetClassName.startsWith("net.minecraft.")) {

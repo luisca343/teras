@@ -11,6 +11,7 @@
     "CnpcScoreListenerMixin",
     "CnpcScoreSyncMixin",
     "CnpcDialogPortraitMixin",
+    "ConduitPasteMixin",
     "FairyLightColorsMixin",
     "GalarShopMixin",
     "PaldeaMoveMixin",
