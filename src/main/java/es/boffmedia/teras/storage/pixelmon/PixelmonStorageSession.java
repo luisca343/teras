@@ -10,7 +10,12 @@ import es.boffmedia.teras.Teras;
 import es.boffmedia.teras.battle.tower.BattleTower;
 import es.boffmedia.teras.storage.api.StorageSession;
 import es.boffmedia.teras.storage.model.PcEntry;
+import es.boffmedia.teras.storage.model.PokemonKey;
 import es.boffmedia.teras.storage.model.StoredMon;
+import com.pixelmonmod.api.parsing.ParseAttempt;
+import com.pixelmonmod.api.pokemon.PokemonSpecification;
+import com.pixelmonmod.api.pokemon.PokemonSpecificationProxy;
+import com.pixelmonmod.pixelmon.api.pokemon.PokemonFactory;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -142,4 +147,33 @@ final class PixelmonStorageSession implements StorageSession {
         return box >= 0 && box < boxCount && index >= 0 && index < PCBox.POKEMON_PER_BOX;
     }
 
+    @Override
+    public String takePokemon(int box, int index, String expectedKey) {
+        if (pc == null || !inRange(pc.getBoxCount(), box, index) || box == PARTY_BOX) {
+            return null;
+        }
+        Pokemon pokemon = pc.get(box, index);
+        if (pokemon == null || pokemon.getSpecies() == null) {
+            return null;
+        }
+        StoredMon stored = PixelmonMons.read(pokemon);
+        if (!PokemonKey.of(stored).equals(expectedKey)) {
+            return null;
+        }
+        String spec = PixelmonSpecs.of(pokemon, stored);
+        // The spec is all the buyer gets, so prove it recreates the same Pokémon BEFORE removing it.
+        ParseAttempt<PokemonSpecification> parsed = PokemonSpecificationProxy.create(spec);
+        if (parsed == null || !parsed.wasSuccess()) {
+            Teras.LOGGER.error("takePokemon: spec '{}' does not parse; nothing taken from {}", spec, player);
+            return null;
+        }
+        Pokemon rebuilt = PokemonFactory.create(parsed.get());
+        if (rebuilt == null || !PokemonKey.of(PixelmonMons.read(rebuilt)).equals(expectedKey)) {
+            Teras.LOGGER.error("takePokemon: spec '{}' does not reproduce the key; nothing taken from {}",
+                    spec, player);
+            return null;
+        }
+        pc.set(box, index, null);
+        return spec;
+    }
 }

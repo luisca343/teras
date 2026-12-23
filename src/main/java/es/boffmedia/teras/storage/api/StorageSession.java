@@ -33,4 +33,14 @@ public interface StorageSession {
      * must succeed; an out-of-range slot must fail rather than clamp.</p>
      */
     boolean swap(int sourceBox, int sourceIndex, int destBox, int destIndex);
+
+    /**
+     * Removes the Pokémon at PC slot ({@code box}, {@code index}) <b>only if</b> it still hashes to
+     * {@code expectedKey} ({@link es.boffmedia.teras.storage.model.PokemonKey}), returning the
+     * pokespec that recreates it, or {@code null} when nothing was removed — an empty or out-of-range
+     * slot, a different Pokémon, or one the engine cannot express as a spec. Nothing is removed unless
+     * the spec is returned: a lost Pokémon is worse than a refused sale. PC only; the party is never
+     * taken from.
+     */
+    String takePokemon(int box, int index, String expectedKey);
 }

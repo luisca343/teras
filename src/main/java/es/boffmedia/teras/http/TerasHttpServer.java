@@ -65,6 +65,8 @@ import java.util.function.Supplier;
  * GET  /quests/user/{uuid} -> {quests:{questId: QuestProgress}, categories:{...}}     (bare)
  * POST /givepokemon        -> {data:{given:true}}      body {uuid, pokespec, sendMessage}
  * POST /giveitems          -> {data:{given:N}}         body {uuid, items:[{id, amount, …}]}
+ * POST /takepokemon       -> {data:{pokespec}}        body {uuid, box, index, expectedKey}  (flag-gated)
+ * POST /takeitems         -> {data:{taken:[{id,amount}]}}  body {uuid, items:[{id, amount}]}  (flag-gated)
  * POST /pc                 -> {data:[{box, index, pokemon}]}   body {uuid}   (occupied slots only)
  * POST /equipo             -> {data:[mon|null × 6]}            body {uuid}
  * POST /pc/move            -> {data:{moved:true}}     body {uuid, sourceBox, sourceIndex,
@@ -132,6 +134,8 @@ public final class TerasHttpServer {
     private static final String QUESTS_USER_PREFIX = "/quests/user/";
     private static final String GIVE_POKEMON_PATH = "/givepokemon";
     private static final String GIVE_ITEMS_PATH = "/giveitems";
+    private static final String TAKE_POKEMON_PATH = "/takepokemon";
+    private static final String TAKE_ITEMS_PATH = "/takeitems";
     private static final String UPDATE_BALANCE_PATH = "/updateBalance";
     private static final String GET_CURRENT_BALANCE_PATH = "/getCurrentBalance";
     private static final String MONEY_PATH = "/money";
@@ -202,13 +206,22 @@ public final class TerasHttpServer {
             // routes and anything else under /quests (which 404s) — the same shape Wungill used.
             server.createContext("/quests", exchange -> handleQuests(exchange, mc));
             // Separate contexts, not one "/give": HttpServer matches by longest prefix, so a shared
-            // prefix would also swallow /givefoo. Anything unrouted 404s — which /takepokemon and
-            // /takeitems RELY on: the backend's ATOMIC custody path uses their 404 to roll an order
-            // back and charge nothing. The game has givePokemon but no takePokemon, so shipping them
-            // would silently arm WIGGLYPOP_ATOMIC_CUSTODY and duplicate the mon. Do not add them here
-            // without reviewing that flag in the same change.
+            // prefix would also swallow /givefoo. Anything unrouted 404s.
             server.createContext(GIVE_POKEMON_PATH, exchange -> handleGivePokemon(exchange, mc));
             server.createContext(GIVE_ITEMS_PATH, exchange -> handleGiveItems(exchange, mc));
+            // /takepokemon and /takeitems are the opposite of give: they REMOVE from a player. They are
+            // registered ONLY when TerasConfig.wigglypopTakeRoutes is true (default false). With it off
+            // they stay unrouted and answer 404, which the backend's ATOMIC custody path
+            // (WIGGLYPOP_ATOMIC_CUSTODY) uses to roll an order back and charge nothing. Turn the flag
+            // on only together with that backend flag, or a sale could hand over the Pokémon twice.
+            if (TerasConfig.isWigglypopTakeRoutes()) {
+                server.createContext(TAKE_POKEMON_PATH, exchange -> handleTakePokemon(exchange, mc));
+                server.createContext(TAKE_ITEMS_PATH, exchange -> handleTakeItems(exchange, mc));
+                Teras.LOGGER.warn("Teras HTTP API: POST /takepokemon and /takeitems are ENABLED "
+                        + "(wigglypopTakeRoutes){}", TerasConfig.getHttpToken().isBlank()
+                        ? " and httpToken is BLANK: anyone who can reach the port can remove a player's "
+                        + "Pokémon and items. Set httpToken." : ".");
+            }
             // Economy bridge: the backend calls these after a starbank-side change (updateBalance) and
             // on trainer defeat (getCurrentBalance). EconomyStore is engine-free and thread-safe, so
             // they register unconditionally and serve on the HTTP thread with no server-thread hop.
@@ -369,6 +382,89 @@ public final class TerasHttpServer {
                 return;
             }
             respond(exchange, 200, "{\"data\":{\"given\":true}}");
+        } catch (JsonBody.BadRequest e) {
+            respond(exchange, 400, error(e.getMessage()));
+        } catch (IllegalStateException e) {
+            Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
+            respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
+        }
+    }
+
+    /**
+     * {@code {data:{pokespec}}}; 422 when nothing was removed (absent, a different Pokémon, offline,
+     * or not expressible as a spec); 503 when the server thread was too busy, nothing removed.
+     */
+    private static void handleTakePokemon(HttpExchange exchange, MinecraftServer mc) throws IOException {
+        if (!beginWrite(exchange)) {
+            return;
+        }
+        if (!TAKE_POKEMON_PATH.equals(exchange.getRequestURI().getPath())) {
+            respond(exchange, 404, error("Not found"));
+            return;
+        }
+        try {
+            TakeRequests.PokemonTake req = TakeRequests.parsePokemon(readBody(exchange));
+            String spec = onServerThreadOrAbandon(mc, () -> {
+                if (mc.getPlayerList().getPlayer(req.uuid()) == null) {
+                    return null;
+                }
+                es.boffmedia.teras.storage.api.StorageProvider provider =
+                        es.boffmedia.teras.storage.api.StorageProviders.get();
+                if (provider == null) {
+                    return null;
+                }
+                try {
+                    // The player is online, so open() returns the in-memory storage without blocking.
+                    es.boffmedia.teras.storage.api.StorageSession session = provider.open(req.uuid());
+                    return session == null ? null
+                            : session.takePokemon(req.box(), req.index(), req.expectedKey());
+                } catch (Exception e) {
+                    throw new IllegalStateException("Could not open storage for a take", e);
+                }
+            }, GIVE_TIMEOUT_SECONDS, null);
+            if (spec == null) {
+                Teras.LOGGER.warn("takePokemon refused for {}: [{},{}] did not match or was unavailable",
+                        req.uuid(), req.box(), req.index());
+                respond(exchange, 422, error("Pokémon not taken"));
+                return;
+            }
+            respond(exchange, 200, data(GSON.toJson(Map.of("pokespec", spec))));
+        } catch (JsonBody.BadRequest e) {
+            respond(exchange, 400, error(e.getMessage()));
+        } catch (IllegalStateException e) {
+            Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
+            respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
+        }
+    }
+
+    /**
+     * {@code {data:{taken:[{id,amount}]}}}; 422 when the player is offline or lacks any item (all or
+     * nothing, nothing removed); 503 when the server thread was too busy, nothing removed.
+     */
+    private static void handleTakeItems(HttpExchange exchange, MinecraftServer mc) throws IOException {
+        if (!beginWrite(exchange)) {
+            return;
+        }
+        if (!TAKE_ITEMS_PATH.equals(exchange.getRequestURI().getPath())) {
+            respond(exchange, 404, error("Not found"));
+            return;
+        }
+        try {
+            TakeRequests.ItemsTake req = TakeRequests.parseItems(readBody(exchange));
+            java.util.List<TakeRequests.TakeItem> taken = onServerThreadOrAbandon(mc,
+                    () -> TakeService.takeItems(mc, req), GIVE_TIMEOUT_SECONDS, null);
+            if (taken == null) {
+                Teras.LOGGER.warn("takeItems refused for {}: offline, unknown id or not enough", req.uuid());
+                respond(exchange, 422, error("Items not taken"));
+                return;
+            }
+            respond(exchange, 200, data(GSON.toJson(Map.of("taken", taken))));
         } catch (JsonBody.BadRequest e) {
             respond(exchange, 400, error(e.getMessage()));
         } catch (IllegalStateException e) {
