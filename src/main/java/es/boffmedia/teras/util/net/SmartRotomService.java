@@ -189,25 +189,33 @@ public final class SmartRotomService {
     private static final String SHOP_BUY = "COMPRA";
     private static final String SHOP_SELL = "VENTA";
 
-    /**
-     * Mirrors one Pixelmon shopkeeper transaction: a buy debits the player into the System sink, a
-     * sell credits them from it. <b>Blocks</b> — call from {@link es.boffmedia.teras.Teras#EXECUTOR}.
-     * The backend charges/pays {@code unitPrice * count} and re-checks balance on a buy; a 409 is
-     * harmless (the in-game trade already completed, the next balance load reconciles).
-     */
-    public static void shopTransaction(UUID playerId, boolean buy, String npcName, String itemName,
-                                       long unitPrice, int count) {
-        if (playerId == null || unitPrice <= 0 || count <= 0) {
-            return;
-        }
-        ShopBody body = new ShopBody(TerasConfig.getId(), playerId.toString(),
-                npcName == null ? "" : npcName, itemName == null ? "" : itemName,
+    /** Only an explicit, matching receipt authorizes a change of inventory. */
+    public record ShopReceipt(boolean accepted, BigDecimal balance) {}
+
+    public static ShopReceipt settleShop(UUID operationId, UUID playerId, boolean buy, String npcName,
+                                         String itemName, long unitPrice, int count) {
+        if (operationId == null || playerId == null || unitPrice <= 0 || count <= 0) return null;
+        ShopBody body = new ShopBody(TerasConfig.getId(), operationId, playerId, npcName, itemName,
                 buy ? SHOP_BUY : SHOP_SELL, unitPrice, count);
         String response = HttpText.postJsonAuthed(
-                TerasConfig.getApiUrl() + "/smartrotom/starbank/shop", GSON.toJson(body));
-        if (response == null) {
-            Teras.LOGGER.warn("Shop {} for {} ({}x {} @ {}) did not reach starbank",
-                    buy ? SHOP_BUY : SHOP_SELL, playerId, count, itemName, unitPrice);
+                TerasConfig.getApiUrl() + "/smartrotom/starbank/shop/settle", GSON.toJson(body));
+        if (response == null || response.isBlank()) return null;
+        try {
+            JsonObject obj = JsonParser.parseString(response).getAsJsonObject();
+            if (obj.has("success") && !obj.get("success").getAsBoolean()) return null;
+            if (obj.has("data")) obj = obj.getAsJsonObject("data");
+            if (!operationId.toString().equals(obj.get("operationId").getAsString())) return null;
+            String decision = obj.get("decision").getAsString();
+            boolean accepted = "accepted".equals(decision);
+            if (!accepted && !"rejected".equals(decision)) return null;
+            JsonElement tx = obj.get("transactionId");
+            if (tx == null || (accepted ? !tx.getAsJsonPrimitive().isNumber()
+                    || tx.getAsBigDecimal().longValueExact() <= 0 : !tx.isJsonNull())) return null;
+            if (!obj.getAsJsonPrimitive("balance").isNumber()) return null;
+            long balance = obj.get("balance").getAsBigDecimal().longValueExact();
+            return balance < 0 ? null : new ShopReceipt(accepted, BigDecimal.valueOf(balance));
+        } catch (RuntimeException invalid) {
+            return null;
         }
     }
 
@@ -249,7 +257,7 @@ public final class SmartRotomService {
             return null;
         }
         String body = HttpText.getAuthed(
-                TerasConfig.getApiUrl() + "/smartrotom/starbank/balance/" + playerId);
+                TerasConfig.getApiUrl() + "/smartrotom/starbank/server/balance/" + playerId);
         if (body == null) {
             return null;
         }
@@ -494,8 +502,8 @@ public final class SmartRotomService {
         }
     }
 
-    /** {@code /shop} body. {@code operation} is {@link #SHOP_BUY}/{@link #SHOP_SELL}. */
-    private record ShopBody(String server, String uuid, String npcName, String itemName,
+    /** {@code /shop/settle} body. {@code operation} is {@link #SHOP_BUY}/{@link #SHOP_SELL}. */
+    private record ShopBody(String server, UUID operationId, UUID uuid, String npcName, String itemName,
                             String operation, long unitPrice, int count) {}
 
     /** {@code /set-balance} body — note: no {@code server} field (excluded route). */

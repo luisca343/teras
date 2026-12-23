@@ -4,17 +4,21 @@
   "package": "es.boffmedia.teras.mixin",
   "plugin": "es.boffmedia.teras.mixin.TerasMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["RoadSteeringMixin", "RoadCorrectionMixin", "WorldEditCuiReadyMixin"],
+  "client": ["ShopkeeperTmMixin", "RoadSteeringMixin", "RoadCorrectionMixin", "WorldEditCuiReadyMixin"],
   "mixins": [
     "BattleLogMixin",
     "CnpcDialogMixin",
     "CnpcScoreListenerMixin",
     "CnpcScoreSyncMixin",
     "CnpcDialogPortraitMixin",
+    "GalarShopMixin",
+    "PaldeaMoveMixin",
+    "PaldeaShopMixin",
     "ParticipantSelectionAccessor",
     "PokemonStorageMixin",
     "SelectStatPacketMixin",
     "ServerScoreboardMixin",
+    "ShopPlayerSave",
     "TeamSelectionMixin"
   ],
   "injectors": {

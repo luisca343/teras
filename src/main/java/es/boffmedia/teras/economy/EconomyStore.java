@@ -36,7 +36,7 @@ public final class EconomyStore {
     /**
      * Single-thread FIFO lane for every starbank write this class and the shop sync originate. Ordering
      * matters: the funnel writes absolute balances ({@code /set-balance}) and the shop writes deltas
-     * ({@code /shop}); a set must not overtake a delta on the wire or the delta applies twice.
+     * ({@code /shop/settle}); a set must not overtake a delta on the wire or the delta applies twice.
      * {@link Teras#EXECUTOR} is a pool and gives no such guarantee.
      */
     private static final ExecutorService SYNC_LANE = Executors.newSingleThreadExecutor(r -> {
@@ -45,22 +45,39 @@ public final class EconomyStore {
         return t;
     });
 
-    /**
-     * Players whose next deposit/withdraw must not be mirrored to starbank because a specific reporter
-     * owns that write ({@code PixelmonShopSync} arms it and posts {@code /shop} itself), with the time
-     * each flag was armed. One-shot: the single mutation a shop transaction performs consumes it.
-     *
-     * <p>Armed at {@code Pre} and cleared at {@code Post}, so a transaction cancelled or thrown between
-     * the two leaves the flag set. {@link #SKIP_TTL_MS} bounds that: an expired flag is ignored rather
-     * than silently eating an unrelated later mutation's ledger sync, which loses that money move.</p>
-     */
-    private static final Map<UUID, Long> SKIP_NEXT_SYNC = new ConcurrentHashMap<>();
+    private record PendingSync(long armedAt, Thread owner) {}
+    private static final Map<UUID, PendingSync> SKIP_NEXT_SYNC = new ConcurrentHashMap<>();
+    private static final Map<UUID, Object> LIVE_TARGETS = new ConcurrentHashMap<>();
+    /** Identity changes on every balance push, even if the numeric value is unchanged. */
+    public record ShopAttempt(UUID operation) {}
+    private static final Map<UUID, ShopAttempt> SHOP_LOCKS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Object> LOADS = new ConcurrentHashMap<>();
 
-    /**
-     * How long an armed skip stays valid. A shop transaction's {@code Pre}, mutation and {@code Post}
-     * all run inline on the server thread, so the real window is microseconds; this only has to be
-     * shorter than the gap to an unrelated mutation.
-     */
+    /** The durable inventory order owns this account until a matching bank receipt arrives. */
+    public static synchronized boolean lockShop(UUID id, UUID operation, boolean recovering) {
+        ShopAttempt locked = SHOP_LOCKS.get(id);
+        if (locked != null) return recovering && locked.operation().equals(operation);
+        if (!recovering && !isLoaded(id)) return false;
+        SHOP_LOCKS.put(id, new ShopAttempt(operation));
+        LOADS.remove(id);
+        LIVE_TARGETS.remove(id);
+        return true;
+    }
+
+    public static ShopAttempt shopAttempt(UUID id) {
+        return SHOP_LOCKS.get(id);
+    }
+
+    /** Compare and release atomically, so a newer push cannot be overwritten by a late receipt. */
+    public static synchronized boolean finishShop(UUID id, ShopAttempt attempt, BigDecimal balance) {
+        if (balance == null || attempt == null || attempt != SHOP_LOCKS.get(id)) return false;
+        BALANCES.put(id, balance);
+        SHOP_LOCKS.remove(id);
+        fireChanged(id);
+        return true;
+    }
+
+    /** Short expiry for an owned non-shop mutation that never ran. */
     private static final long SKIP_TTL_MS = 5_000L;
 
     /** Ledger memos for funnel-synced changes; shown as-is in the starbank web history. */
@@ -117,7 +134,7 @@ public final class EconomyStore {
 
     /** True once this player's balance has been read from starbank and may be spent against. */
     public static boolean isLoaded(UUID playerId) {
-        return playerId != null && BALANCES.containsKey(playerId);
+        return playerId != null && !SHOP_LOCKS.containsKey(playerId) && BALANCES.containsKey(playerId);
     }
 
     /**
@@ -138,7 +155,7 @@ public final class EconomyStore {
             return false;
         }
         BigDecimal balance = BALANCES.get(playerId);
-        return balance != null && balance.compareTo(amount) >= 0;
+        return isLoaded(playerId) && balance != null && balance.compareTo(amount) >= 0;
     }
 
     /**
@@ -146,27 +163,36 @@ public final class EconomyStore {
      * cache is populated once the fetch lands. A failed fetch leaves the player unknown (see the class
      * note) rather than defaulting them to zero.
      */
-    public static void load(UUID playerId) {
+    public static synchronized void load(UUID playerId) {
         if (playerId == null) {
             return;
         }
+        if (SHOP_LOCKS.containsKey(playerId)) return;
+        Object load = new Object();
+        LOADS.put(playerId, load);
         Teras.EXECUTOR.execute(() -> {
             BigDecimal balance = SmartRotomService.fetchBalance(playerId);
+            synchronized (EconomyStore.class) {
+                if (!LOADS.remove(playerId, load)) return;
+                if (balance != null) accept(playerId, balance);
+            }
             if (balance == null) {
                 Teras.LOGGER.error("Could not load the starbank balance for {} — their balance stays "
                         + "unknown and they will be unable to spend until it loads. Retry with "
                         + "/teras economia recargar once starbank is reachable.", playerId);
                 return;
             }
-            BALANCES.put(playerId, balance);
-            fireChanged(playerId);
             Teras.LOGGER.info("Loaded starbank balance for {}: {}", playerId, balance);
         });
     }
 
     /** Drops the cached balance (logout). starbank keeps the authoritative value. */
-    public static void unload(UUID playerId) {
+    public static synchronized void unload(UUID playerId) {
         if (playerId != null) {
+            clearSkipNextSync(playerId);
+            LIVE_TARGETS.remove(playerId);
+            SHOP_LOCKS.remove(playerId);
+            LOADS.remove(playerId);
             BALANCES.remove(playerId);
         }
     }
@@ -175,10 +201,12 @@ public final class EconomyStore {
      * Applies a balance starbank told us about (an out-of-game purchase, an admin edit). Does not
      * write back — this <i>is</i> the write coming in.
      */
-    public static void accept(UUID playerId, BigDecimal balance) {
+    public static synchronized void accept(UUID playerId, BigDecimal balance) {
         if (playerId == null || balance == null) {
             return;
         }
+        LOADS.remove(playerId);
+        SHOP_LOCKS.computeIfPresent(playerId, (id, current) -> new ShopAttempt(current.operation()));
         BALANCES.put(playerId, balance);
         fireChanged(playerId);
     }
@@ -190,15 +218,18 @@ public final class EconomyStore {
      * syncs a {@code /set-balance}. Flows with their own channel opt out via {@link #skipNextSync} or
      * {@link #mirrorDeposit}.
      */
-    public static boolean deposit(UUID playerId, BigDecimal amount) {
+    public static synchronized boolean deposit(UUID playerId, BigDecimal amount) {
         if (!isPositive(amount) || !isLoaded(playerId)) {
             return false;
         }
-        BigDecimal newBalance = BALANCES.merge(playerId, amount, BigDecimal::add);
-        fireChanged(playerId);
+        BigDecimal newBalance = BALANCES.computeIfPresent(playerId, (id, current) -> current.add(amount));
+        if (newBalance == null) {
+            return false;
+        }
         if (!consumeSkip(playerId)) {
             syncDispatcher.sync(playerId, CONCEPT_INCOME, newBalance);
         }
+        fireChanged(playerId);
         return true;
     }
 
@@ -206,7 +237,7 @@ public final class EconomyStore {
      * Credits {@code amount} in the cache without the starbank mirror — for changes the backend
      * originated and already ledgered (mirroring back would double-count).
      */
-    public static boolean mirrorDeposit(UUID playerId, BigDecimal amount) {
+    public static synchronized boolean mirrorDeposit(UUID playerId, BigDecimal amount) {
         if (!isPositive(amount) || !isLoaded(playerId)) {
             return false;
         }
@@ -219,15 +250,18 @@ public final class EconomyStore {
      * Debits {@code amount} in the cache and mirrors it to starbank (see {@link #deposit}); {@code false}
      * with no mutation when the balance is unknown or insufficient.
      */
-    public static boolean withdraw(UUID playerId, BigDecimal amount) {
-        if (!isPositive(amount) || !has(playerId, amount)) {
+    public static synchronized boolean withdraw(UUID playerId, BigDecimal amount) {
+        if (!isLoaded(playerId) || !isPositive(amount)) {
             return false;
         }
-        BigDecimal newBalance = BALANCES.computeIfPresent(playerId, (id, balance) -> balance.subtract(amount));
-        fireChanged(playerId);
+        BigDecimal current = BALANCES.get(playerId);
+        if (current.compareTo(amount) < 0) return false;
+        BigDecimal newBalance = current.subtract(amount);
+        BALANCES.put(playerId, newBalance);
         if (!consumeSkip(playerId)) {
             syncDispatcher.sync(playerId, CONCEPT_EXPENSE, newBalance);
         }
+        fireChanged(playerId);
         return true;
     }
 
@@ -237,19 +271,20 @@ public final class EconomyStore {
      */
     public static void skipNextSync(UUID playerId) {
         if (playerId != null) {
-            SKIP_NEXT_SYNC.put(playerId, clock.getAsLong());
+            SKIP_NEXT_SYNC.put(playerId, new PendingSync(clock.getAsLong(), Thread.currentThread()));
         }
     }
 
     /** Consumes a live skip flag, returning whether this mutation's funnel sync is owned elsewhere. */
     private static boolean consumeSkip(UUID playerId) {
-        Long armedAt = SKIP_NEXT_SYNC.remove(playerId);
-        if (armedAt == null) {
+        PendingSync pending = SKIP_NEXT_SYNC.get(playerId);
+        if (pending == null || pending.owner() != Thread.currentThread()
+                || !SKIP_NEXT_SYNC.remove(playerId, pending)) {
             return false;
         }
-        if (clock.getAsLong() - armedAt > SKIP_TTL_MS) {
+        if (clock.getAsLong() - pending.armedAt() > SKIP_TTL_MS) {
             Teras.LOGGER.warn("Discarding a stale starbank skip flag for {} (armed {} ms ago) — the "
-                    + "shop transaction that armed it never completed", playerId, clock.getAsLong() - armedAt);
+                    + "operation that armed it never completed", playerId, clock.getAsLong() - pending.armedAt());
             return false;
         }
         return true;
@@ -266,7 +301,7 @@ public final class EconomyStore {
      * Requests a funnel sync with a caller-supplied memo — the escape hatch for an owned flow that
      * mutated the cache but could not complete its own backend write.
      */
-    public static void requestSync(UUID playerId, String concept) {
+    public static synchronized void requestSync(UUID playerId, String concept) {
         if (playerId != null && isLoaded(playerId)) {
             syncDispatcher.sync(playerId, concept, get(playerId));
         }
@@ -281,14 +316,15 @@ public final class EconomyStore {
     }
 
     /**
-     * Default dispatcher: posts {@code /set-balance} from {@link #SYNC_LANE}. The target is re-read at
-     * send time — an owned backend flow may have moved the cache between enqueue and send, and a set
-     * from a stale snapshot would undo it. The enqueue-time value only serves a player who logged out
-     * meanwhile.
+     * Only the latest queued absolute write may incorporate a bank push. Freeze earlier writes
+     * before a shop mutation, otherwise the first set can already include the following debit.
      */
     private static void dispatchToBackend(UUID playerId, String concept, BigDecimal fallbackTarget) {
+        Object token = new Object();
+        LIVE_TARGETS.put(playerId, token);
         SYNC_LANE.execute(() -> {
-            BigDecimal target = isLoaded(playerId) ? get(playerId) : fallbackTarget;
+            BigDecimal latest = BALANCES.get(playerId);
+            BigDecimal target = LIVE_TARGETS.remove(playerId, token) && latest != null ? latest : fallbackTarget;
             if (!SmartRotomService.setBalance(playerId, target, concept)) {
                 Teras.LOGGER.warn("Starbank sync failed for {}: '{}' target {} — the ledger is missing "
                         + "this change until the next successful sync or /set-balance", playerId, concept, target);
@@ -302,8 +338,8 @@ public final class EconomyStore {
      * The cache is set optimistically and re-read from starbank if the write is refused, so a rejected
      * set does not leave the game showing a balance the ledger never accepted.
      */
-    public static boolean set(UUID playerId, BigDecimal amount) {
-        if (playerId == null || amount == null || amount.signum() < 0) {
+    public static synchronized boolean set(UUID playerId, BigDecimal amount) {
+        if (playerId == null || SHOP_LOCKS.containsKey(playerId) || amount == null || amount.signum() < 0) {
             return false;
         }
         BALANCES.put(playerId, amount);

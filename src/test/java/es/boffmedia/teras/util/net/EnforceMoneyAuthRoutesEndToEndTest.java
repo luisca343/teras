@@ -59,7 +59,7 @@ class EnforceMoneyAuthRoutesEndToEndTest {
     private static final String TOKEN = "server-token-under-test";
     private static final UUID PLAYER = UUID.fromString("11111111-1111-1111-1111-111111111111");
 
-    private static final String SHOP = "/smartrotom/starbank/shop";
+    private static final String SHOP = "/smartrotom/starbank/shop/settle";
     private static final String TRAINER_DEFEAT = "/smartrotom/starbank/trainerdefeat";
     private static final String POKEDEX = "/smartrotom/pokemon/register";
     private static final String BATTLE_ACHIEVEMENT = "/smartrotom/achievement/battle-achievement";
@@ -67,7 +67,7 @@ class EnforceMoneyAuthRoutesEndToEndTest {
     /** The four calls, each paired with the path it must land on. */
     private static Stream<Arguments> flagSensitiveRoutes() {
         return Stream.of(
-                Arguments.of(SHOP, (Runnable) () -> SmartRotomService.shopTransaction(
+                Arguments.of(SHOP, (Runnable) () -> SmartRotomService.settleShop(UUID.randomUUID(),
                         PLAYER, true, "Tendero", "Poke Ball", 200L, 3)),
                 Arguments.of(TRAINER_DEFEAT, (Runnable) () -> SmartRotomService.defeatTrainer(PLAYER, 750)),
                 Arguments.of(POKEDEX, (Runnable) () -> SmartRotomService.registerPokedex(
