@@ -59,6 +59,8 @@ public final class QueryHelper {
             roadMap(json.get("edit").toString(), cb);
         });
         HANDLERS.put(QueryType.GET_PLAYERS, (json, raw, cb) -> handleGetPlayers(cb));
+        HANDLERS.put(QueryType.GET_NEARBY_PLAYERS, (json, raw, cb) ->
+                es.boffmedia.teras.client.NearbyPlayersQuery.handleGetNearbyPlayers(cb));
         HANDLERS.put(QueryType.CHAT_MESSAGE, (json, raw, cb) -> {
             es.boffmedia.teras.net.TerasNet.sendChatToServer(raw);
             cb.success(SUCCESS);
