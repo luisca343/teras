@@ -13,6 +13,7 @@ import es.boffmedia.teras.battle.team.api.TeamProviders;
 import es.boffmedia.teras.dex.api.DexProvider;
 import es.boffmedia.teras.dex.api.DexProviders;
 import es.boffmedia.teras.dex.api.DexSnapshot;
+import es.boffmedia.teras.dungeon.run.DungeonHealth;
 import es.boffmedia.teras.economy.EconomyStore;
 import es.boffmedia.teras.storage.api.StorageProvider;
 import es.boffmedia.teras.storage.api.StorageProviders;
@@ -149,6 +150,8 @@ public final class TerasHttpServer {
     private static final String KARTS_STATUS_PATH = "/karts/status";
     private static final String TAXI_STOPS_PATH = "/taxi/stops";
     private static final String TAXI_TELEPORT_PATH = "/taxi/teleport";
+    private static final String TAXI_NEARBY_PATH = "/taxi/nearby";
+    private static final String TAXI_TELEPORT_GROUP_PATH = "/taxi/teleport-group";
     private static final String MESSAGE_PATH = "/message";
     private static final String POSITION_PATH = "/position";
     private static final String BEARER_PREFIX = "Bearer ";
@@ -235,6 +238,8 @@ public final class TerasHttpServer {
             // rationale as /regions, and it matters because the taxi page polls this list.
             server.createContext(TAXI_STOPS_PATH, TerasHttpServer::handleTaxiStops);
             server.createContext(TAXI_TELEPORT_PATH, exchange -> handleTaxiTeleport(exchange, mc));
+            server.createContext(TAXI_NEARBY_PATH, exchange -> handleTaxiNearby(exchange, mc));
+            server.createContext(TAXI_TELEPORT_GROUP_PATH, exchange -> handleTaxiTeleportGroup(exchange, mc));
             server.createContext(MESSAGE_PATH, exchange -> handleMessage(exchange, mc));
             server.createContext(POSITION_PATH, exchange -> handlePosition(exchange, mc));
             // Exact contexts for the quest write routes: they out-match the read-only "/quests"
@@ -251,7 +256,8 @@ public final class TerasHttpServer {
                             + "POST /pc, POST /pc/move, POST /equipo, GET /weather, "
                             + "GET /performance, POST /globalchat, POST /updatedex, "
                             + "POST /getallbattleteams, POST /updatebattleteam, POST /stats, "
-                            + "GET /regions, GET /taxi/stops, POST /taxi/teleport, POST /message, "
+                            + "GET /regions, GET /taxi/stops, POST /taxi/teleport, POST /taxi/nearby, "
+                            + "POST /taxi/teleport-group, POST /message, "
                             + "POST /position, POST /quests/start, POST /quests/stop, POST /quests/finish)",
                     TerasConfig.getHttpBind(), TerasConfig.getHttpPort());
             warnAboutExposure();
@@ -642,6 +648,10 @@ public final class TerasHttpServer {
      *
      * <p>Offline is a <b>200 with {@code online:false}</b>, not a 404: to every caller it is an
      * ordinary state of the world, not a failure of the request.</p>
+     *
+     * <p>{@code inDungeonRun} says whether the player is inside a dungeon run, the same predicate
+     * {@code TaxiTeleport.travel} uses to refuse with BUSY, so the web can warn before the player
+     * pays. Absent on offline answers and on jars older than this field.</p>
      */
     private static void handlePosition(HttpExchange exchange, MinecraftServer mc) throws IOException {
         if (!beginWrite(exchange)) {
@@ -662,6 +672,7 @@ public final class TerasHttpServer {
                 json.addProperty("y", player.getY());
                 json.addProperty("z", player.getZ());
                 json.addProperty("dimension", player.level().dimension().location().toString());
+                json.addProperty("inDungeonRun", DungeonHealth.isInRun(player));
                 return json;
             }, WEATHER_TIMEOUT_SECONDS);
             respond(exchange, 200, data(GSON.toJson(position)));
@@ -765,6 +776,141 @@ public final class TerasHttpServer {
             Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
             respond(exchange, 500, error("Internal error"));
         }
+    }
+
+    /**
+     * Players standing near a driver, for the taxi's Acompañantes block. Same level, horizontal
+     * distance, driver excluded. A driver who is not on the server is 422, like every taxi route.
+     */
+    private static void handleTaxiNearby(HttpExchange exchange, MinecraftServer mc) throws IOException {
+        if (!beginWrite(exchange)) {
+            return;
+        }
+        try {
+            JsonObject body = JsonBody.object(readBody(exchange));
+            UUID uuid = JsonBody.uuid(body);
+            int radius = JsonBody.integer(body, "radius");
+            if (radius < 1 || radius > 64) {
+                respond(exchange, 400, error("'radius' must be between 1 and 64"));
+                return;
+            }
+            List<es.boffmedia.teras.taxi.TaxiGroup.Nearby> nearby = onServerThread(mc,
+                    () -> es.boffmedia.teras.taxi.TaxiGroup.nearby(mc, uuid, radius), WEATHER_TIMEOUT_SECONDS);
+            if (nearby == null) {
+                respond(exchange, 422, error("Player not online"));
+                return;
+            }
+            com.google.gson.JsonArray array = new com.google.gson.JsonArray();
+            for (es.boffmedia.teras.taxi.TaxiGroup.Nearby player : nearby) {
+                JsonObject json = new JsonObject();
+                json.addProperty("uuid", player.uuid().toString());
+                json.addProperty("name", player.name());
+                json.addProperty("distance", Math.round(player.distance() * 10.0) / 10.0);
+                json.addProperty("online", true);
+                array.add(json);
+            }
+            respond(exchange, 200, data(GSON.toJson(array)));
+        } catch (JsonBody.BadRequest e) {
+            respond(exchange, 400, error(e.getMessage()));
+        } catch (IllegalStateException e) {
+            Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
+            respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
+        }
+    }
+
+    /**
+     * Moves a driver and their passengers to a stop in one server-thread task.
+     *
+     * <p>The driver is answered exactly like {@code /taxi/teleport} (same statuses and codes, nobody
+     * moves on a refusal). Once the driver has travelled the answer is a 200 with one outcome per
+     * passenger, because a left-behind passenger is not a failed trip: the backend charges only the
+     * ones reported {@code ok}. A 503 stays the one ambiguous answer.</p>
+     */
+    private static void handleTaxiTeleportGroup(HttpExchange exchange, MinecraftServer mc) throws IOException {
+        if (!beginWrite(exchange)) {
+            return;
+        }
+        try {
+            JsonObject body = JsonBody.object(readBody(exchange));
+            UUID driver = UUID.fromString(requireUuid(JsonBody.string(body, "driver"), "driver"));
+            String id = JsonBody.string(body, "id");
+            if (id == null || id.isBlank()) {
+                respond(exchange, 400, error("'id' is required"));
+                return;
+            }
+            int radius = JsonBody.integer(body, "radius");
+            if (radius < 1 || radius > 64) {
+                respond(exchange, 400, error("'radius' must be between 1 and 64"));
+                return;
+            }
+            List<UUID> passengers = new java.util.ArrayList<>();
+            for (String raw : JsonBody.stringList(body, "passengers")) {
+                passengers.add(UUID.fromString(requireUuid(raw, "passengers")));
+            }
+            if (passengers.size() > 8) {
+                respond(exchange, 400, error("too many passengers"));
+                return;
+            }
+            es.boffmedia.teras.taxi.TaxiStop stop = es.boffmedia.teras.taxi.TaxiStore.find(id);
+            if (stop == null) {
+                respond(exchange, 404, error("Unknown taxi stop"));
+                return;
+            }
+            es.boffmedia.teras.taxi.TaxiGroup.GroupResult result = onServerThreadOrAbandon(mc,
+                    () -> es.boffmedia.teras.taxi.TaxiGroup.travel(mc, stop, driver, passengers, radius),
+                    GIVE_TIMEOUT_SECONDS, null);
+            if (result == null) {
+                Teras.LOGGER.warn("taxi/teleport-group for {} to '{}' did not complete in time", driver, stop.id());
+                respond(exchange, 503, error("Server busy"));
+                return;
+            }
+            switch (result.driver()) {
+                case OFFLINE -> respond(exchange, 422, error("Player not online"));
+                case UNSAFE -> {
+                    Teras.LOGGER.error("taxi/teleport-group: stop '{}' has no safe arrival; refusing to "
+                            + "drop {} into it", stop.id(), driver);
+                    respond(exchange, 409, error("No safe arrival at that stop", "unsafe_arrival"));
+                }
+                case BUSY -> respond(exchange, 409,
+                        error("Player is in a dungeon run", "in_dungeon_run"));
+                case OK -> {
+                    com.google.gson.JsonArray array = new com.google.gson.JsonArray();
+                    for (es.boffmedia.teras.taxi.TaxiGroup.PassengerResult passenger : result.passengers()) {
+                        JsonObject json = new JsonObject();
+                        json.addProperty("uuid", passenger.uuid().toString());
+                        json.addProperty("outcome", passenger.outcome().wire());
+                        array.add(json);
+                    }
+                    JsonObject data = new JsonObject();
+                    data.addProperty("driver", "ok");
+                    data.add("passengers", array);
+                    respond(exchange, 200, data(GSON.toJson(data)));
+                }
+            }
+        } catch (JsonBody.BadRequest e) {
+            respond(exchange, 400, error(e.getMessage()));
+        } catch (IllegalStateException e) {
+            Teras.LOGGER.warn("Teras HTTP API: {}", e.getMessage());
+            respond(exchange, 503, error("Server busy"));
+        } catch (Exception e) {
+            Teras.LOGGER.error("Teras HTTP API: unhandled error on {}", exchange.getRequestURI(), e);
+            respond(exchange, 500, error("Internal error"));
+        }
+    }
+
+    private static String requireUuid(String raw, String field) {
+        if (raw == null || raw.isBlank()) {
+            throw new JsonBody.BadRequest("'" + field + "' is required");
+        }
+        try {
+            UUID.fromString(raw);
+        } catch (IllegalArgumentException e) {
+            throw new JsonBody.BadRequest("'" + field + "' is malformed");
+        }
+        return raw;
     }
 
     /**
