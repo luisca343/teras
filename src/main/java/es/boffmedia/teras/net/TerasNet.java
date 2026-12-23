@@ -208,6 +208,7 @@ public final class TerasNet {
             if (es.boffmedia.teras.dungeon.gear.GearSkins.available()) {
                 json.addProperty("cajaSkinDelivery", true);
             }
+            es.boffmedia.teras.util.WorldContext.addTo(json, sp);
             PacketDistributor.sendToPlayer(sp, McefResponsePayload.ok(payload.requestId(), GSON.toJson(json)));
         });
     }
