@@ -1,0 +1,313 @@
+{
+  "type": "teras:ultra_tree",
+  "config": {
+    "blocks": {
+      "T": {
+        "Name": "teras:embur_log",
+        "Properties": {
+          "axis": "y"
+        }
+      },
+      "1": {
+        "Name": "teras:embur_leaves",
+        "Properties": {
+          "distance": "1",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "2": {
+        "Name": "teras:embur_leaves",
+        "Properties": {
+          "distance": "2",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "3": {
+        "Name": "teras:embur_leaves",
+        "Properties": {
+          "distance": "3",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "4": {
+        "Name": "teras:embur_leaves",
+        "Properties": {
+          "distance": "4",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "5": {
+        "Name": "teras:embur_leaves",
+        "Properties": {
+          "distance": "5",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "6": {
+        "Name": "teras:embur_leaves",
+        "Properties": {
+          "distance": "6",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "g": {
+        "Name": "teras:embur_gel_vines",
+        "Properties": {
+          "tip": "false"
+        }
+      },
+      "G": {
+        "Name": "teras:embur_gel_vines",
+        "Properties": {
+          "tip": "true"
+        }
+      },
+      "w": {
+        "Name": "teras:embur_lily"
+      }
+    },
+    "wide": false,
+    "shapes": [
+      {
+        "x": 2,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "    w",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "      G",
+            "",
+            ""
+          ],
+          [
+            "",
+            "     6",
+            "",
+            "  T",
+            "G     g",
+            "   G",
+            ""
+          ],
+          [
+            "   45",
+            "    G5",
+            "      5",
+            "G T",
+            "g     5",
+            " 5 g",
+            "    5"
+          ],
+          [
+            "  434",
+            " 43234",
+            "4321234",
+            "321T123",
+            "4321234",
+            " 43234",
+            "  434"
+          ],
+          [
+            "",
+            "",
+            "   2",
+            "  212",
+            "   2",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 2,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "    w",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  G",
+            "",
+            "",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  g",
+            "",
+            "    G",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "  g 6",
+            "",
+            "    g",
+            "  T",
+            "",
+            " 6",
+            ""
+          ],
+          [
+            "  545",
+            " G   5",
+            "   Gg 5",
+            "4 T",
+            "5",
+            " 5",
+            "  54G"
+          ],
+          [
+            "  434",
+            " 43234",
+            "4321234",
+            "321T123",
+            "4321234",
+            " 43234",
+            "  434"
+          ],
+          [
+            "",
+            "",
+            "   2",
+            "  212",
+            "   2",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 2,
+        "z": 3,
+        "layers": [
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "    w",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "  T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "   G",
+            "",
+            "  T",
+            "   G",
+            "",
+            ""
+          ],
+          [
+            "    6",
+            "   g",
+            "",
+            "  T",
+            "   g",
+            "",
+            ""
+          ],
+          [
+            "  545",
+            "   g",
+            "5",
+            "4 T   4",
+            "5  g  5",
+            "     5",
+            "    5"
+          ],
+          [
+            "  434",
+            " 43234",
+            "4321234",
+            "321T123",
+            "4321234",
+            " 43234",
+            "  434"
+          ],
+          [
+            "",
+            "",
+            "   2",
+            "  212",
+            "   2",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

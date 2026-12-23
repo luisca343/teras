@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:ultra/ultra_crater",
+  "features": [
+    "teras:ultra/embur_grove",
+    "teras:ultra/imparius_grove"
+  ],
+  "step": "vegetal_decoration"
+}

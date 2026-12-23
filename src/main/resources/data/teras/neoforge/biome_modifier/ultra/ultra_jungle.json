@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:ultra/ultra_jungle",
+  "features": [
+    "teras:ultra/ether_grove",
+    "teras:ultra/lament_grove"
+  ],
+  "step": "vegetal_decoration"
+}

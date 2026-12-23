@@ -1,0 +1,37 @@
+{
+  "values": {
+    "teras:blue_enchanted_sapling": {
+      "chance": 0.3
+    },
+    "teras:green_enchanted_sapling": {
+      "chance": 0.3
+    },
+    "teras:lament_sapling": {
+      "chance": 0.3
+    },
+    "teras:skyris_sapling": {
+      "chance": 0.3
+    },
+    "teras:ether_sapling": {
+      "chance": 0.3
+    },
+    "teras:imparius_sapling": {
+      "chance": 0.3
+    },
+    "teras:sythian_sapling": {
+      "chance": 0.3
+    },
+    "teras:bulbis_sapling": {
+      "chance": 0.3
+    },
+    "teras:witch_hazel_sapling": {
+      "chance": 0.3
+    },
+    "teras:nightshade_sapling": {
+      "chance": 0.3
+    },
+    "teras:embur_sapling": {
+      "chance": 0.3
+    }
+  }
+}

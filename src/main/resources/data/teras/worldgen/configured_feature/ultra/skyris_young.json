@@ -1,0 +1,384 @@
+{
+  "type": "teras:ultra_tree",
+  "config": {
+    "blocks": {
+      "T": {
+        "Name": "teras:skyris_log",
+        "Properties": {
+          "axis": "y"
+        }
+      },
+      "X": {
+        "Name": "teras:skyris_log",
+        "Properties": {
+          "axis": "x"
+        }
+      },
+      "1": {
+        "Name": "teras:skyris_leaves",
+        "Properties": {
+          "distance": "1",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "2": {
+        "Name": "teras:skyris_leaves",
+        "Properties": {
+          "distance": "2",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "3": {
+        "Name": "teras:skyris_leaves",
+        "Properties": {
+          "distance": "3",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "4": {
+        "Name": "teras:skyris_leaves",
+        "Properties": {
+          "distance": "4",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "5": {
+        "Name": "teras:skyris_leaves",
+        "Properties": {
+          "distance": "5",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "a": {
+        "Name": "teras:green_apple_skyris_leaves",
+        "Properties": {
+          "distance": "1",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "b": {
+        "Name": "teras:green_apple_skyris_leaves",
+        "Properties": {
+          "distance": "2",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "c": {
+        "Name": "teras:green_apple_skyris_leaves",
+        "Properties": {
+          "distance": "3",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "d": {
+        "Name": "teras:green_apple_skyris_leaves",
+        "Properties": {
+          "distance": "4",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "e": {
+        "Name": "teras:green_apple_skyris_leaves",
+        "Properties": {
+          "distance": "5",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "wide": false,
+    "shapes": [
+      {
+        "x": 3,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   TXX",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "     b2",
+            "    T1123",
+            "    11X12",
+            "    b2123",
+            "     c23"
+          ],
+          [
+            "",
+            "",
+            "   T  2",
+            "     2a2",
+            "      2",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "       3",
+            "",
+            ""
+          ],
+          [
+            "  434e",
+            " 4323d5",
+            "d32a23",
+            "543234",
+            " 54345",
+            ""
+          ],
+          [
+            "",
+            "  43d",
+            " 4323",
+            "  434",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    4",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   TXX",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "      b3",
+            "    T1123",
+            "    11X12",
+            "     212",
+            "     32"
+          ],
+          [
+            "",
+            "",
+            "   T  2",
+            "     b12",
+            "      2",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "      23",
+            "",
+            ""
+          ],
+          [
+            " 5d3d5",
+            "e432345",
+            " 321b34",
+            " 4323d3",
+            " 5434",
+            ""
+          ],
+          [
+            "",
+            "  434",
+            " 43234",
+            "  d34",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    45",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 3,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   TXX",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "       3",
+            "    T11b",
+            "    11X1b",
+            "    2212",
+            "     3"
+          ],
+          [
+            "",
+            "",
+            "   T  2",
+            "     212",
+            "      2",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "       3",
+            "",
+            ""
+          ],
+          [
+            " 5dc4",
+            "5432345",
+            "432123",
+            "54323d5",
+            "  43d5",
+            ""
+          ],
+          [
+            "",
+            "  434",
+            " 43234",
+            "  434",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    45",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

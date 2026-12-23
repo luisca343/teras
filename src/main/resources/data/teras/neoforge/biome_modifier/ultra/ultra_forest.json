@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:ultra/ultra_forest",
+  "features": [
+    "teras:ultra/blue_enchanted_grove",
+    "teras:ultra/green_enchanted_grove",
+    "teras:ultra/witch_hazel_grove"
+  ],
+  "step": "vegetal_decoration"
+}

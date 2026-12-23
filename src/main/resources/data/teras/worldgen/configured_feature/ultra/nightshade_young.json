@@ -1,0 +1,298 @@
+{
+  "type": "teras:ultra_tree",
+  "config": {
+    "blocks": {
+      "T": {
+        "Name": "teras:nightshade_log",
+        "Properties": {
+          "axis": "y"
+        }
+      },
+      "X": {
+        "Name": "teras:nightshade_log",
+        "Properties": {
+          "axis": "x"
+        }
+      },
+      "1": {
+        "Name": "teras:nightshade_leaves",
+        "Properties": {
+          "distance": "1",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "2": {
+        "Name": "teras:nightshade_leaves",
+        "Properties": {
+          "distance": "2",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "3": {
+        "Name": "teras:nightshade_leaves",
+        "Properties": {
+          "distance": "3",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "a": {
+        "Name": "teras:flowering_nightshade_leaves",
+        "Properties": {
+          "distance": "1",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "b": {
+        "Name": "teras:flowering_nightshade_leaves",
+        "Properties": {
+          "distance": "2",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      },
+      "c": {
+        "Name": "teras:flowering_nightshade_leaves",
+        "Properties": {
+          "distance": "3",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "wide": false,
+    "shapes": [
+      {
+        "x": 4,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "    T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   X",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "baX T",
+            "1X1",
+            "212"
+          ],
+          [
+            "",
+            "",
+            "    T",
+            " a",
+            ""
+          ],
+          [
+            "",
+            "",
+            "     XX12",
+            "      1X1",
+            "      2ab"
+          ],
+          [
+            "",
+            "",
+            "    T",
+            "       a",
+            ""
+          ],
+          [
+            "   c2c",
+            "  321bc",
+            "  21T12",
+            "  321bc",
+            "   32c"
+          ],
+          [
+            "",
+            "   323",
+            "   ba2",
+            "   323",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 4,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "    T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   X",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "baX T",
+            "aXa",
+            "2a2"
+          ],
+          [
+            "",
+            "",
+            "    T",
+            " 1",
+            ""
+          ],
+          [
+            "",
+            "",
+            "     XX1b",
+            "      aX1",
+            "      212"
+          ],
+          [
+            "",
+            "",
+            "    T",
+            "       1",
+            ""
+          ],
+          [
+            "   c23",
+            "  c2ab3",
+            "  21T12",
+            "  3ba23",
+            "   c23"
+          ],
+          [
+            "",
+            "   32c",
+            "   2a2",
+            "   c23",
+            ""
+          ]
+        ]
+      },
+      {
+        "x": 4,
+        "z": 2,
+        "layers": [
+          [
+            "",
+            "",
+            "    T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "    T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   T",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "   X",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "baX T",
+            "aX1",
+            "212"
+          ],
+          [
+            "",
+            "",
+            "    T",
+            " 1",
+            ""
+          ],
+          [
+            "",
+            "",
+            "     XX12",
+            "      1Xa",
+            "      21b"
+          ],
+          [
+            "",
+            "",
+            "    T",
+            "       a",
+            ""
+          ],
+          [
+            "   c23",
+            "  32a23",
+            "  21T12",
+            "  3b123",
+            "   c23"
+          ],
+          [
+            "",
+            "   3b3",
+            "   2a2",
+            "   323",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

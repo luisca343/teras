@@ -3,6 +3,7 @@ package es.boffmedia.teras.init;
 import es.boffmedia.teras.Teras;
 import es.boffmedia.teras.blocks.BancoParque;
 import es.boffmedia.teras.blocks.EnredaderaGel;
+import es.boffmedia.teras.blocks.LirioEmbur;
 import es.boffmedia.teras.blocks.LosaVertical;
 import es.boffmedia.teras.blocks.MesaTrabajo;
 import es.boffmedia.teras.blocks.Mueble;
@@ -33,7 +34,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
-import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -51,8 +51,9 @@ import java.util.function.Supplier;
  * What the 1.16.5 towns were built with and no 1.21.1 mod offers: eleven woods, black ice, blue
  * nether brick, crystal, glowing mushrooms, the casino and the shelf of rag dolls.
  *
- * <p>All of it is scenery and none of it generates in the world. Nothing here grows, melts or
- * spreads either, even where the block it stands in for did, so a town stays as it was built.
+ * <p>All of it is scenery. Only the woods can be found in the world, on the trees of
+ * {@link ArbolesUltra}. Nothing here grows, melts or spreads, even where the block it stands in for
+ * did, so a town stays as it was built.
  * Light levels are the original ones: the towns were lit with them.</p>
  *
  * <p>Furniture in these woods is not here on purpose. Every Compat makes it, for any wood that has
@@ -165,8 +166,8 @@ public final class BloquesPueblo {
             () -> new Block(plant(MapColor.COLOR_MAGENTA).lightLevel(state -> 13)));
     public static final DeferredBlock<EnredaderaGel> EMBUR_GEL_VINES = block("embur_gel_vines",
             () -> new EnredaderaGel(plant(MapColor.COLOR_ORANGE)));
-    public static final DeferredBlock<WaterlilyBlock> EMBUR_LILY = BlockInit.BLOCKS.register("embur_lily",
-            () -> new WaterlilyBlock(copy(Blocks.LILY_PAD).mapColor(MapColor.TERRACOTTA_BROWN)));
+    public static final DeferredBlock<LirioEmbur> EMBUR_LILY = BlockInit.BLOCKS.register("embur_lily",
+            () -> new LirioEmbur(copy(Blocks.LILY_PAD).mapColor(MapColor.TERRACOTTA_BROWN)));
 
     // The casino.
 

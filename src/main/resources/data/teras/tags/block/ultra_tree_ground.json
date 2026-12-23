@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "minecraft:farmland",
+    "minecraft:yellow_concrete_powder",
+    {
+      "id": "pixelmon:ultra_space_stone",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_desert_sand",
+      "required": false
+    },
+    {
+      "id": "pixelmon:ultra_desert_sandstone",
+      "required": false
+    }
+  ]
+}

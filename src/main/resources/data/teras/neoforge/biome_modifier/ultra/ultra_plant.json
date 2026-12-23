@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#teras:ultra/ultra_plant",
+  "features": [
+    "teras:ultra/bulbis_grove",
+    "teras:ultra/nightshade_grove"
+  ],
+  "step": "vegetal_decoration"
+}

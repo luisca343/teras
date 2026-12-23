@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": "teras:ultra/green_enchanted_grown",
+          "placement": []
+        }
+      }
+    ],
+    "default": {
+      "feature": "teras:ultra/green_enchanted_young",
+      "placement": []
+    }
+  }
+}
