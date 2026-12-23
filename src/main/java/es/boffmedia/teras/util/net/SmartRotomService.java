@@ -406,9 +406,35 @@ public final class SmartRotomService {
             if (id == null || !id.isJsonPrimitive() || id.getAsString().isEmpty()) {
                 continue;
             }
-            result.add(new ObjetoMC(id.getAsString(), intOrDefault(entry.get("cantidad"), 0)));
+            result.add(new ObjetoMC(id.getAsString(), intOrDefault(entry.get("cantidad"), 0),
+                    parseSkin(entry.get("skin")), stringOrNull(entry.get("name"))));
         }
         return result;
+    }
+
+    /**
+     * An optional {@code skin {id, type}}. Absent (or JSON null) is no skin. Present but incomplete (no
+     * id, no type, not an object) is NOT read as no skin: that would hand over the bare carrier item and
+     * confirm it. It comes back with blank fields ({@link ObjetoMC.SkinRef#complete()} false), and the
+     * delivery refuses the whole grant.
+     */
+    private static ObjetoMC.SkinRef parseSkin(JsonElement skin) {
+        if (skin == null || skin.isJsonNull()) {
+            return null;
+        }
+        if (!skin.isJsonObject()) {
+            return new ObjetoMC.SkinRef("", "");
+        }
+        String id = stringOrNull(skin.getAsJsonObject().get("id"));
+        String type = stringOrNull(skin.getAsJsonObject().get("type"));
+        return new ObjetoMC.SkinRef(id == null ? "" : id, type == null ? "" : type);
+    }
+
+    private static String stringOrNull(JsonElement element) {
+        if (element == null || !element.isJsonPrimitive() || element.getAsString().isBlank()) {
+            return null;
+        }
+        return element.getAsString();
     }
 
     /** Entries missing a {@code spec} are dropped; a missing {@code cantidad} means one. */

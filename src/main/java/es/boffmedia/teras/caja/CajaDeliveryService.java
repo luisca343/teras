@@ -22,12 +22,19 @@ import java.util.UUID;
 public final class CajaDeliveryService {
     private CajaDeliveryService() {}
 
+    /** {@link Runtime#giveItems} result meaning nothing was handed over and the claim must not be confirmed. */
+    public static final int GIVE_FAILED = -1;
+
     /** Game-side effects, so the delivery branches can be exercised without a server. */
     public interface Runtime {
         /** True if the player is still connected and can be handed anything. */
         boolean isOnline(UUID playerId);
 
-        /** Hands over the item stacks (as chests), returning how many stacks were granted. */
+        /**
+         * Hands over the item stacks (as chests), returning how many stacks were granted, or
+         * {@link #GIVE_FAILED} when an item that must carry a skin could not be stamped. A failed give
+         * hands over nothing at all, so a re-claim after the reservation expires cannot duplicate.
+         */
         int giveItems(UUID playerId, CajaGrant grant);
 
         /** Gives each spec to the party (full → PC), returning how many landed. */
@@ -77,6 +84,14 @@ public final class CajaDeliveryService {
         }
 
         int items = runtime.giveItems(playerId, grant);
+        if (items == GIVE_FAILED) {
+            // Nothing was handed over (a skin would not stamp). Not confirming lets the reservation
+            // expire back to claimable; Pokémon are skipped so a retry cannot deliver them twice.
+            Teras.LOGGER.error("DarCaja: item delivery to {} from '{}' failed; reservation {} left to expire",
+                    playerId, source, reservation.reservationId());
+            runtime.replyError(playerId, requestId, "item delivery failed");
+            return;
+        }
         int mons = runtime.givePokemon(playerId, grant.pokemon(), source);
         Teras.LOGGER.info("DarCaja: granted {} item stack(s) and {} Pokémon to {} from '{}'",
                 items, mons, playerId, source);
