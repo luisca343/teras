@@ -471,7 +471,7 @@ public final class TerasConfig {
      * comments. Values are quoted so that tokens YAML reads specially — {@code :} in a URL, a
      * password of digits, {@code no} as a literal — survive a round trip.
      */
-    private static String renderTemplate() {
+    static String renderTemplate() {
         return """
                 # Teras server configuration.
                 # Only the server reads this file; a client uses whatever the server it joined sends.
